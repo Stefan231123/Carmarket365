@@ -52,7 +52,7 @@ export default function FAQ() {
       faqs: [
         {
           question: 'How much does it cost to sell a car?',
-          answer: 'Basic listing is free for private sellers. We also offer premium options with additional features.'
+          answer: 'Nothing. Posting a listing is free for both private sellers and dealers.'
         }
       ]
     },

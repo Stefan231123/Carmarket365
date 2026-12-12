@@ -1450,7 +1450,7 @@ export const enTranslations: TranslationStrings = {
         },
         {
           question: 'Is there a fee for posting listings?',
-          answer: 'Basic listings are free for private sellers. We offer premium listing options with enhanced visibility for a small fee. Dealers have different pricing structures.'
+          answer: 'No. Posting a listing is free for both private sellers and dealers.'
         },
         {
           question: 'How long does it take to sell a car?',

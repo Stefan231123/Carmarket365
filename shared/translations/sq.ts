@@ -1331,7 +1331,7 @@ export const sqTranslations: TranslationStrings = {
             },
             {
               question: 'A ka tarifë për të publikuar një shpallje?',
-              answer: 'Shpalljet bazë janë falas për shitësit privatë. Ne ofrojmë opsione premium me shikueshmëri të rritur për një tarifë të vogël.'
+              answer: 'Jo. Publikimi i një shpalljeje është falas si për shitësit privatë, ashtu edhe për dilerët.'
             },
             {
               question: 'Sa kohë duhet për të shitur një makinë?',
@@ -1411,7 +1411,7 @@ export const sqTranslations: TranslationStrings = {
         },
         {
           question: 'A ka tarifë për të shpallur makinën time?',
-          answer: 'Shpalljet bazë janë falas për shitësit privatë. Ne ofrojmë opsione shpalljevch premium me dukuri të rritur për një tarifë të vogël. Dilerët kanë struktura çmimesh të ndryshme.'
+          answer: 'Jo. Publikimi i një shpalljeje është falas si për shitësit privatë, ashtu edhe për dilerët.'
         },
         {
           question: 'Sa kohë duhet për të shitur një makinë?',
@@ -3886,8 +3886,8 @@ export const sqTranslations: TranslationStrings = {
         {
           id: 'sell-1',
           category: 'selling',
-          question: 'Sa kushton të shish një makinë në CarMarket365?',
-          answer: 'Listimi themelor është falas për shitësit privatë. Oferim gjithashtu opsione premium me karateristika shtesë si ekspozim më i mirë dhe fotografi profesionale. Shitësit profesionalë kanë plane mujore me karakteristika të avancuara.'
+          question: 'Sa kushton të shisni një makinë në CarMarket365?',
+          answer: 'Asgjë. Publikimi i një shpalljeje është falas si për shitësit privatë, ashtu edhe për dilerët.'
         },
         {
           id: 'sell-2',
