@@ -155,10 +155,13 @@ export class CarsService {
       this.logger.warn(`Failed to send listing live email: ${err.message}`),
     );
 
-    // Notify users with matching INSTANT search alerts (fire-and-forget)
-    this.notifyMatchingAlerts(saved).catch(err =>
-      this.logger.warn(`Failed to process search alert notifications: ${err.message}`),
-    );
+    // Notify users with matching INSTANT search alerts (fire-and-forget).
+    // Quick-sale listings are hidden from search, so they never trigger alerts.
+    if (!saved.quickSale) {
+      this.notifyMatchingAlerts(saved).catch(err =>
+        this.logger.warn(`Failed to process search alert notifications: ${err.message}`),
+      );
+    }
 
     return saved;
   }

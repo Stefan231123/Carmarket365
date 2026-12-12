@@ -7,6 +7,7 @@ import { CreateCarInput, UpdateCarInput, CarFilterInput } from './dto/car.input'
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 import { RolesGuard } from '../auth/guards/roles.guard';
 import { Roles } from '../auth/decorators/roles.decorator';
+import { ApprovedDealerGuard } from '../auth/guards/approved-dealer.guard';
 import { CurrentUser } from '../auth/decorators/current-user.decorator';
 import { User, UserRole } from '../users/user.entity';
 import { CAR_MAKES, getModelsForMake } from '../shared/car-data';
@@ -67,8 +68,7 @@ export class CarsResolver {
   }
 
   @Query(() => [Car], { name: 'getExpressSaleOpportunities', description: 'Get express/quick sale listings (dealer-only visibility)' })
-  @UseGuards(JwtAuthGuard, RolesGuard)
-  @Roles(UserRole.DEALER, UserRole.ADMIN)
+  @UseGuards(JwtAuthGuard, ApprovedDealerGuard)
   async getExpressSaleOpportunities(): Promise<Car[]> {
     return this.carsService.findQuickSaleListings();
   }

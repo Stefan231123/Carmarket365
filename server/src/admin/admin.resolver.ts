@@ -2,7 +2,7 @@ import { Resolver, Query, Mutation, Args } from '@nestjs/graphql';
 import { UseGuards } from '@nestjs/common';
 import { AdminService } from './admin.service';
 import { AdminStats, RecentActivity, SystemHealth, UserStats } from './dto/admin-stats.dto';
-import { User, UserRole } from '../users/user.entity';
+import { User, UserRole, DealerStatus } from '../users/user.entity';
 import { Car } from '../cars/car.entity';
 import { CarImage } from '../cars/car-image.entity';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
@@ -51,6 +51,14 @@ export class AdminResolver {
     @Args('status') status: 'active' | 'suspended'
   ): Promise<User> {
     return this.adminService.updateUserStatus(userId, status);
+  }
+
+  @Mutation(() => User, { description: 'Approve, reject or suspend a dealer. Only approved dealers see express-sale listings.' })
+  async updateDealerStatus(
+    @Args('userId') userId: string,
+    @Args('status', { type: () => DealerStatus }) status: DealerStatus,
+  ): Promise<User> {
+    return this.adminService.updateDealerStatus(userId, status);
   }
 
   @Mutation(() => Car, { description: 'Flag a listing for review with a reason.' })

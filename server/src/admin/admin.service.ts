@@ -1,8 +1,8 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, BadRequestException, NotFoundException } from '@nestjs/common';
 import { InjectRepository, InjectDataSource } from '@nestjs/typeorm';
 import { Repository, Between, DataSource } from 'typeorm';
 import * as os from 'os';
-import { User, UserRole } from '../users/user.entity';
+import { User, UserRole, DealerStatus } from '../users/user.entity';
 import { Car } from '../cars/car.entity';
 import { CarImage } from '../cars/car-image.entity';
 import { CarInquiry } from '../cars/car-inquiry.entity';
@@ -291,6 +291,22 @@ export class AdminService {
     
     user.isActive = status === 'active';
     return this.userRepository.save(user);
+  }
+
+  async updateDealerStatus(userId: string, status: DealerStatus): Promise<User> {
+    const user = await this.userRepository.findOne({ where: { id: userId } });
+    if (!user) {
+      throw new NotFoundException('User not found');
+    }
+    if (user.role !== UserRole.DEALER) {
+      throw new BadRequestException('User is not a dealer');
+    }
+
+    await this.userRepository.update(userId, {
+      dealerStatus: status,
+      dealerApprovedAt: status === DealerStatus.APPROVED ? new Date() : null,
+    });
+    return this.userRepository.findOne({ where: { id: userId } });
   }
 
   async flagListing(carId: string, reason: string): Promise<Car> {
