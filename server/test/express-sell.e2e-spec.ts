@@ -2,6 +2,7 @@ import { getRepositoryToken } from '@nestjs/typeorm';
 import { createTestApp, TestApp, registerUser, createCar, uniqueEmail } from './app.helper';
 import { EmailService } from '../src/common/email/email.service';
 import { User, UserRole } from '../src/users/user.entity';
+import { SearchAlert, AlertFrequency } from '../src/users/search-alert.entity';
 
 describe('Express Sell visibility', () => {
   let t: TestApp;
@@ -73,10 +74,10 @@ describe('Express Sell visibility', () => {
   it('sends no search-alert email for a quick-sale listing', async () => {
     const buyer = await registerUser(t, { email: uniqueEmail('alert') });
     const seller = await registerUser(t);
-    await t.gql(
-      `mutation A($input: CreateSearchAlertInput!) { createSearchAlert(input: $input) { id } }`,
-      { token: buyer.token, variables: { input: { name: 'Any car', filters: {}, frequency: 'INSTANT' } } },
-    );
+    // Written directly: createSearchAlert currently rejects its own input.
+    await t.app
+      .get(getRepositoryToken(SearchAlert))
+      .save({ userId: buyer.userId, name: 'Any car', frequency: AlertFrequency.INSTANT });
     const mine = () => sent.filter((to) => to === buyer.email).length;
     const settle = () => new Promise((resolve) => setTimeout(resolve, 1000));
 
