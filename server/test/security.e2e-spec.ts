@@ -81,9 +81,9 @@ describe('Security / access control', () => {
     const asUser = await t.gql(`query { getExpressSaleOpportunities { id } }`, { token: normalUser.token });
     expect(asUser.body.errors).toBeDefined();
 
+    // A dealer name at sign-up is not approval (see express-sell.e2e-spec.ts).
     const asDealer = await t.gql(`query { getExpressSaleOpportunities { id } }`, { token: dealer.token });
-    expect(asDealer.body.errors).toBeUndefined();
-    expect(Array.isArray(asDealer.body.data.getExpressSaleOpportunities)).toBe(true);
+    expect(asDealer.body.errors).toBeDefined();
   });
 
   it('requires authentication for an image upload signature', async () => {

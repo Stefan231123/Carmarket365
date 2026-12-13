@@ -67,6 +67,8 @@ export class UsersService {
       ...registerInput,
       password: hashedPassword,
       role,
+      // Dealers wait for an admin to approve them
+      ...(role === UserRole.DEALER ? { dealerStatus: DealerStatus.PENDING } : {}),
     });
 
     return this.userRepository.save(user);
