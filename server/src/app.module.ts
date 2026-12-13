@@ -90,21 +90,25 @@ import { SubscribersModule } from './common/subscribers/subscribers.module';
     ThrottlerModule.forRoot({
       // Disabled under test so the integration suite can make many auth calls.
       skipIf: () => process.env.NODE_ENV === 'test',
+      // Limits are per operation and per client IP. Only `default` applies to
+      // every route; `auth` and `scrape` apply where a route declares them
+      // (see GqlThrottlerGuard). Keep `default` generous: mobile carriers put
+      // many visitors behind one address.
       throttlers: [
         {
           name: 'default',
           ttl: 60000,
-          limit: 30, // 30 requests per minute per IP (halved from 60)
+          limit: 120,
         },
         {
-          name: 'auth',
+          name: 'auth', // Sign-in, registration, passwords, public forms
           ttl: 60000,
-          limit: 5, // 5 requests per minute per IP (auth endpoints)
+          limit: 5,
         },
         {
-          name: 'scrape', // Very tight limit for bulk listing queries
+          name: 'scrape', // Bulk listing queries
           ttl: 60000,
-          limit: 10,
+          limit: 60,
         },
       ],
     }),
