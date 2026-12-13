@@ -835,3 +835,24 @@ export interface PaginationInput {
   limit?: number;
   offset?: number;
 }
+// Public dealer page. getApprovedDealers returns only approved, active dealers.
+// Request public dealer fields only, never the account email or personal phone.
+export const GET_DEALER_PROFILES = gql`
+  query GetDealerProfiles {
+    getApprovedDealers {
+      id
+      dealerName
+      dealerDescription
+      dealerAddress
+      dealerCity
+      dealerRegion
+      dealerPostalCode
+      dealerCountry
+      dealerLogoUrl
+      dealerPhoneNumber
+      dealerWebsite
+      dealerWorkingHours
+      dealerServices
+    }
+  }
+`;
