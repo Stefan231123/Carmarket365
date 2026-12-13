@@ -11,6 +11,7 @@ import { Badge } from '../components/ui/badge';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '../components/ui/table';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '../components/ui/dropdown-menu';
 import { AdminBreadcrumb } from '../components/AdminBreadcrumb';
+import { AdminDealers } from '../components/AdminDealers';
 
 interface User {
   id: string;
@@ -177,6 +178,7 @@ export default function AdminDashboard() {
 
   const tabConfigs = [
     { value: "overview", icon: TrendingUp, label: t('adminDashboard.tabs.overview') },
+    { value: "dealers", icon: Building2, label: t('adminDashboard.tabs.dealers') },
     { value: "listings", icon: Car, label: t('adminDashboard.tabs.allListings') },
     { value: "users", icon: Users, label: t('adminDashboard.tabs.userManagement') },
     { value: "reports", icon: Shield, label: t('adminDashboard.tabs.reports') }
@@ -402,6 +404,9 @@ export default function AdminDashboard() {
             </div>
           </div>
           )}
+
+          {/* Dealers Tab */}
+          {activeTab === "dealers" && <AdminDealers />}
 
           {/* All Listings Tab */}
           {activeTab === "listings" && (

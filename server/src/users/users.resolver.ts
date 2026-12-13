@@ -1,5 +1,6 @@
 import { Resolver, Query, Mutation, Args } from '@nestjs/graphql';
 import { UseGuards, ForbiddenException } from '@nestjs/common';
+import { SkipThrottle } from '@nestjs/throttler';
 import { GraphQLJSON } from 'graphql-type-json';
 import { User, UserRole } from './user.entity';
 import { UsersService } from './users.service';
@@ -12,6 +13,8 @@ import { CurrentUser } from '../auth/decorators/current-user.decorator';
 export class UsersResolver {
   constructor(private readonly usersService: UsersService) {}
 
+  // Skips the 5/min sign-in limit; the admin dealer list reloads this on each visit.
+  @SkipThrottle({ auth: true, scrape: true })
   @Query(() => [User], { name: 'getUsers', description: 'List all users. Admin only.' })
   @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles(UserRole.ADMIN)

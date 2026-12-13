@@ -3025,11 +3025,28 @@ export interface TranslationStrings {
     // Tab navigation
     tabs: {
       overview: string;
+      dealers: string;
       allListings: string;
       userManagement: string;
       reports: string;
     };
     
+    // Dealer approval tab
+    dealers: {
+      title: string;
+      description: string;
+      waiting: string;
+      loading: string;
+      empty: string;
+      loadError: string;
+      updateError: string;
+      retry: string;
+      signedUp: string;
+      status: { notSet: string; PENDING: string; APPROVED: string; SUSPENDED: string; REJECTED: string };
+      actions: { approve: string; reject: string; suspend: string; cancel: string };
+      confirm: Record<'APPROVED' | 'REJECTED' | 'SUSPENDED', { title: string; description: string }>;
+    };
+
     // Overview tab
     overview: {
       // Stats cards

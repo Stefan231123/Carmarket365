@@ -3311,9 +3311,50 @@ export const sqTranslations: TranslationStrings = {
     // Navigimi i skedave
     tabs: {
       overview: 'Përmbledhje',
+      dealers: 'Dilerët',
       allListings: 'Të Gjitha Shpaljet',
       userManagement: 'Menaxhimi i Përdoruesve',
       reports: 'Raportet',
+    },
+
+    // Dealer approval tab
+    dealers: {
+      title: 'Miratimi i dilerëve',
+      description: 'Dilerët që presin vendimin tuaj shfaqen të parët.',
+      waiting: 'Në pritje të shqyrtimit: {count}',
+      loading: 'Duke ngarkuar dilerët...',
+      empty: 'Ende nuk është regjistruar asnjë diler.',
+      loadError: 'Dilerët nuk mund të ngarkoheshin.',
+      updateError: 'Statusi i dilerit nuk mund të ndryshohej. Provoni përsëri.',
+      retry: 'Provo përsëri',
+      signedUp: 'Regjistruar më {date}',
+      status: {
+        notSet: 'Pa status',
+        PENDING: 'Në pritje',
+        APPROVED: 'I miratuar',
+        SUSPENDED: 'I pezulluar',
+        REJECTED: 'I refuzuar',
+      },
+      actions: {
+        approve: 'Mirato',
+        reject: 'Refuzo',
+        suspend: 'Pezullo',
+        cancel: 'Anulo',
+      },
+      confirm: {
+        APPROVED: {
+          title: 'Të miratohet {name}?',
+          description: 'Dileri do të shfaqet në listën publike të dilerëve dhe do të mund t’i shohë shpalljet e shitjes ekspres.',
+        },
+        REJECTED: {
+          title: 'Të refuzohet {name}?',
+          description: 'Dileri nuk do të shfaqet në listën publike të dilerëve dhe nuk do t’i shohë shpalljet e shitjes ekspres. Mund ta miratoni më vonë.',
+        },
+        SUSPENDED: {
+          title: 'Të pezullohet {name}?',
+          description: 'Dileri hiqet nga lista publike e dilerëve dhe humb qasjen te shpalljet e shitjes ekspres. Mund ta miratoni përsëri më vonë.',
+        },
+      },
     },
     
     // Skeda e përmbledhjes
