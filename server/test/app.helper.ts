@@ -17,10 +17,7 @@ interface GqlOpts {
   token?: string;
 }
 
-/**
- * Boot the real AppModule against the test database. The rate-limiting guard is
- * stubbed out so repeated auth calls in tests don't trip the throttle.
- */
+/** Boot the real AppModule against the test database. */
 export async function createTestApp(configure?: (builder: TestingModuleBuilder) => void): Promise<TestApp> {
   // Rate limiting is disabled under NODE_ENV=test (see ThrottlerModule.skipIf
   // in app.module), so repeated auth calls here aren't throttled.

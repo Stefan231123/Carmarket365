@@ -1,5 +1,6 @@
 import { Resolver, Query, Mutation, Args } from '@nestjs/graphql';
 import { UseGuards, ForbiddenException } from '@nestjs/common';
+import { Throttle } from '@nestjs/throttler';
 import { GraphQLJSON } from 'graphql-type-json';
 import { User, UserRole } from './user.entity';
 import { UsersService } from './users.service';
@@ -132,6 +133,7 @@ export class UsersResolver {
 
   @Mutation(() => Boolean, { description: 'Change the current user\'s password (requires current password).' })
   @UseGuards(JwtAuthGuard)
+  @Throttle({ auth: { ttl: 60000, limit: 5 } })
   async changePassword(
     @Args('currentPassword') currentPassword: string,
     @Args('newPassword') newPassword: string,

@@ -15,7 +15,7 @@ import { CAR_MAKES, getModelsForMake } from '../shared/car-data';
 export class CarsResolver {
   constructor(private readonly carsService: CarsService) {}
 
-  @Throttle({ scrape: { limit: 10, ttl: 60000 } }) // 10 bulk listing fetches per minute
+  @Throttle({ scrape: { limit: 60, ttl: 60000 } }) // Listing, search and car pages all fetch this
   @Query(() => [Car], { name: 'getCars', description: 'Browse available car listings with optional filters' })
   async getCars(
     @Args('filters', { type: () => CarFilterInput, nullable: true }) filters?: CarFilterInput,

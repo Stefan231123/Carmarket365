@@ -1,6 +1,6 @@
 import { Resolver, Mutation, Args, Context } from '@nestjs/graphql';
 import { UnauthorizedException } from '@nestjs/common';
-import { Throttle, SkipThrottle } from '@nestjs/throttler';
+import { Throttle } from '@nestjs/throttler';
 import { Request, Response } from 'express';
 import { AuthService } from './auth.service';
 import { RecaptchaService } from '../common/recaptcha/recaptcha.service';
@@ -101,7 +101,6 @@ export class AuthResolver {
   }
 
   @Mutation(() => Boolean, { description: 'Logout and clear authentication cookie.' })
-  @Throttle({ auth: { ttl: 60000, limit: 5 } })
   async logout(
     @Context() ctx: { res: Response },
   ): Promise<boolean> {
@@ -127,7 +126,6 @@ export class AuthResolver {
     return this.authService.sendContactMessage(name, email, phone, subject, inquiryType, message);
   }
 
-  @SkipThrottle({ auth: true })
   @Mutation(() => Boolean)
   async verifyEmail(
     @Args('token') token: string,
