@@ -1,6 +1,5 @@
 import { Resolver, Query, Mutation, Args } from '@nestjs/graphql';
 import { UseGuards } from '@nestjs/common';
-import { SkipThrottle } from '@nestjs/throttler';
 import { AdminService } from './admin.service';
 import { AdminStats, RecentActivity, SystemHealth, UserStats } from './dto/admin-stats.dto';
 import { User, UserRole, DealerStatus } from '../users/user.entity';
@@ -54,9 +53,6 @@ export class AdminResolver {
     return this.adminService.updateUserStatus(userId, status);
   }
 
-  // Every named throttler applies to every operation unless skipped, so without
-  // this the sign-in limit (5/min) stops an admin after five dealers.
-  @SkipThrottle({ auth: true, scrape: true })
   @Mutation(() => User, { description: 'Approve, reject or suspend a dealer. Only approved dealers see express-sale listings.' })
   async updateDealerStatus(
     @Args('userId') userId: string,

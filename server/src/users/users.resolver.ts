@@ -1,9 +1,10 @@
 import { Resolver, Query, Mutation, Args } from '@nestjs/graphql';
 import { UseGuards, ForbiddenException } from '@nestjs/common';
-import { SkipThrottle } from '@nestjs/throttler';
+import { Throttle } from '@nestjs/throttler';
 import { GraphQLJSON } from 'graphql-type-json';
 import { User, UserRole } from './user.entity';
 import { UsersService } from './users.service';
+import { PublicDealer } from './public-dealer.type';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 import { RolesGuard } from '../auth/guards/roles.guard';
 import { Roles } from '../auth/decorators/roles.decorator';
@@ -13,8 +14,6 @@ import { CurrentUser } from '../auth/decorators/current-user.decorator';
 export class UsersResolver {
   constructor(private readonly usersService: UsersService) {}
 
-  // Skips the 5/min sign-in limit; the admin dealer list reloads this on each visit.
-  @SkipThrottle({ auth: true, scrape: true })
   @Query(() => [User], { name: 'getUsers', description: 'List all users. Admin only.' })
   @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles(UserRole.ADMIN)
@@ -45,8 +44,8 @@ export class UsersResolver {
     return user;
   }
 
-  @Query(() => [User], { name: 'getApprovedDealers', description: 'List all approved dealers visible to the public.' })
-  async getApprovedDealers(): Promise<User[]> {
+  @Query(() => [PublicDealer], { name: 'getApprovedDealers', description: 'List all approved dealers visible to the public.' })
+  async getApprovedDealers(): Promise<PublicDealer[]> {
     return this.usersService.getApprovedDealers();
   }
 
@@ -135,6 +134,7 @@ export class UsersResolver {
 
   @Mutation(() => Boolean, { description: 'Change the current user\'s password (requires current password).' })
   @UseGuards(JwtAuthGuard)
+  @Throttle({ auth: { ttl: 60000, limit: 5 } })
   async changePassword(
     @Args('currentPassword') currentPassword: string,
     @Args('newPassword') newPassword: string,

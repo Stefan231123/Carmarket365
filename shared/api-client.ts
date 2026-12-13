@@ -1328,8 +1328,6 @@ class ApiClient {
           id
           firstName
           lastName
-          email
-          phone
           dealerName
           dealerDescription
           dealerAddress
