@@ -3,6 +3,7 @@ import { UseGuards, ForbiddenException } from '@nestjs/common';
 import { GraphQLJSON } from 'graphql-type-json';
 import { User, UserRole } from './user.entity';
 import { UsersService } from './users.service';
+import { PublicDealer } from './public-dealer.type';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 import { RolesGuard } from '../auth/guards/roles.guard';
 import { Roles } from '../auth/decorators/roles.decorator';
@@ -42,8 +43,8 @@ export class UsersResolver {
     return user;
   }
 
-  @Query(() => [User], { name: 'getApprovedDealers', description: 'List all approved dealers visible to the public.' })
-  async getApprovedDealers(): Promise<User[]> {
+  @Query(() => [PublicDealer], { name: 'getApprovedDealers', description: 'List all approved dealers visible to the public.' })
+  async getApprovedDealers(): Promise<PublicDealer[]> {
     return this.usersService.getApprovedDealers();
   }
 

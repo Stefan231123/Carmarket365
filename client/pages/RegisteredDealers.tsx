@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { ArrowLeft, MapPin, Phone, Mail, Shield, Clock, Star, Loader2 } from "lucide-react";
+import { ArrowLeft, MapPin, Phone, Shield, Clock, Star, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { ImageWithFallback } from '@/components/ImageWithFallback';
@@ -102,9 +102,9 @@ export default function RegisteredDealers() {
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {dealers.map((dealer) => {
-                const displayName = dealer.dealerName || `${dealer.firstName || ''} ${dealer.lastName || ''}`.trim() || dealer.email;
+                const displayName = dealer.dealerName || `${dealer.firstName || ''} ${dealer.lastName || ''}`.trim();
                 const location = [dealer.dealerCity, dealer.dealerCountry].filter(Boolean).join(', ');
-                const phone = dealer.dealerPhoneNumber || dealer.phone;
+                const phone = dealer.dealerPhoneNumber;
                 const verifiedYear = new Date(dealer.createdAt).getFullYear();
 
                 return (
@@ -156,18 +156,12 @@ export default function RegisteredDealers() {
                         </div>
                       )}
 
-                      <div className="space-y-2">
-                        {phone && (
-                          <div className="flex items-center space-x-2 text-sm">
-                            <Phone className="h-4 w-4 text-muted-foreground" />
-                            <span>{phone}</span>
-                          </div>
-                        )}
+                      {phone && (
                         <div className="flex items-center space-x-2 text-sm">
-                          <Mail className="h-4 w-4 text-muted-foreground" />
-                          <span className="truncate">{dealer.email}</span>
+                          <Phone className="h-4 w-4 text-muted-foreground" />
+                          <span>{phone}</span>
                         </div>
-                      </div>
+                      )}
 
                       <Button className="w-full mt-4 bg-black text-white hover:bg-black/90 rounded-full h-12">
                         {t('registeredDealers.viewDealerProfile')}
