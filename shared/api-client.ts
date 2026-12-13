@@ -75,6 +75,22 @@ export interface OAuthLoginInput {
   name?: string;
 }
 
+export type DealerStatus = 'PENDING' | 'APPROVED' | 'SUSPENDED' | 'REJECTED';
+
+/** A dealer account as the admin dashboard sees it. */
+export interface AdminDealer {
+  id: string;
+  email: string;
+  name?: string;
+  phone?: string;
+  createdAt: string;
+  dealerName?: string;
+  dealerPhoneNumber?: string;
+  dealerCity?: string;
+  /** Null on accounts created before new dealers started as PENDING. */
+  dealerStatus: DealerStatus | null;
+}
+
 // This interface should match the backend's FilterCarsInput exactly
 export interface CarFilterInput {
   makeId?: string;
@@ -985,6 +1001,51 @@ class ApiClient {
     } catch (error) {
       console.warn('Backend connection failed for all users:', error);
       return [];
+    }
+  }
+
+  /**
+   * Every dealer account. Admin only. Uses getUsers because getAllUsers stops at
+   * the newest 100 accounts. Throws, so a failed load never reads as "no dealers".
+   */
+  async getDealers(): Promise<AdminDealer[]> {
+    const query = `
+      query GetDealers {
+        getUsers {
+          id
+          role
+          email
+          name
+          phone
+          createdAt
+          dealerName
+          dealerPhoneNumber
+          dealerCity
+          dealerStatus
+        }
+      }
+    `;
+
+    const response = await this.request<{ getUsers: (AdminDealer & { role: User['role'] })[] }>(query);
+    if (response.errors) {
+      throw new Error(response.errors[0].message);
+    }
+    return (response.data?.getUsers ?? []).filter(user => user.role === 'DEALER');
+  }
+
+  async updateDealerStatus(userId: string, status: DealerStatus): Promise<void> {
+    const query = `
+      mutation UpdateDealerStatus($userId: String!, $status: DealerStatus!) {
+        updateDealerStatus(userId: $userId, status: $status) {
+          id
+          dealerStatus
+        }
+      }
+    `;
+
+    const response = await this.request(query, { userId, status });
+    if (response.errors) {
+      throw new Error(response.errors[0].message);
     }
   }
 

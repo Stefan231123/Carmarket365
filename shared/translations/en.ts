@@ -2304,9 +2304,50 @@ export const enTranslations: TranslationStrings = {
     // Tab navigation
     tabs: {
       overview: 'Overview',
+      dealers: 'Dealers',
       allListings: 'All Listings',
       userManagement: 'User Management',
       reports: 'Reports',
+    },
+
+    // Dealer approval tab
+    dealers: {
+      title: 'Dealer approval',
+      description: 'Dealers waiting for your decision are listed first.',
+      waiting: 'Waiting for review: {count}',
+      loading: 'Loading dealers...',
+      empty: 'No dealers have signed up yet.',
+      loadError: 'Could not load the dealers.',
+      updateError: 'Could not update the dealer. Please try again.',
+      retry: 'Retry',
+      signedUp: 'Signed up {date}',
+      status: {
+        notSet: 'Not set',
+        PENDING: 'Pending',
+        APPROVED: 'Approved',
+        SUSPENDED: 'Suspended',
+        REJECTED: 'Rejected',
+      },
+      actions: {
+        approve: 'Approve',
+        reject: 'Reject',
+        suspend: 'Suspend',
+        cancel: 'Cancel',
+      },
+      confirm: {
+        APPROVED: {
+          title: 'Approve {name}?',
+          description: 'The dealer will appear in the public dealer list and can see Express Sell listings.',
+        },
+        REJECTED: {
+          title: 'Reject {name}?',
+          description: 'The dealer will not appear in the public dealer list or see Express Sell listings. You can approve them later.',
+        },
+        SUSPENDED: {
+          title: 'Suspend {name}?',
+          description: 'The dealer is removed from the public dealer list and loses access to Express Sell listings. You can approve them again later.',
+        },
+      },
     },
 
     // Overview tab

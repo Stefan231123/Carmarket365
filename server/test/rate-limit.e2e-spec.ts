@@ -74,6 +74,15 @@ describe('Rate limiting', () => {
     expect(await hit(query, '203.0.113.3', 1)).toBe(1);
   });
 
+  // An admin works through a queue of dealers, so these must not pick up the
+  // sign-in limit. The throttler runs before auth, so no admin token is needed.
+  it.each([
+    ['getUsers', `query { getUsers { id } }`],
+    ['updateDealerStatus', `mutation { updateDealerStatus(userId: "x", status: APPROVED) { id } }`],
+  ])('allows more than 5 %s calls a minute', async (_name, query) => {
+    expect(await hit(query, '203.0.113.6', 30)).toBe(0);
+  });
+
   it('counts each visitor separately', async () => {
     expect(await hit(LOGIN, '203.0.113.4', 6)).toBe(1);
     expect(await hit(LOGIN, '203.0.113.5', 5)).toBe(0);

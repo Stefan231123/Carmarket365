@@ -2476,9 +2476,50 @@ export const mkTranslations: TranslationStrings = {
     // Tab navigation
     tabs: {
       overview: 'Overview',
+      dealers: 'Дилери',
       allListings: 'All Listings',
       userManagement: 'User Management',
       reports: 'Reports',
+    },
+
+    // Dealer approval tab
+    dealers: {
+      title: 'Одобрување дилери',
+      description: 'Дилерите што чекаат ваша одлука се прикажани први.',
+      waiting: 'Чекаат преглед: {count}',
+      loading: 'Се вчитуваат дилерите...',
+      empty: 'Сè уште нема регистрирани дилери.',
+      loadError: 'Дилерите не можеа да се вчитаат.',
+      updateError: 'Статусот на дилерот не можеше да се смени. Обидете се повторно.',
+      retry: 'Обиди се повторно',
+      signedUp: 'Регистриран на {date}',
+      status: {
+        notSet: 'Без статус',
+        PENDING: 'Чека одобрување',
+        APPROVED: 'Одобрен',
+        SUSPENDED: 'Суспендиран',
+        REJECTED: 'Одбиен',
+      },
+      actions: {
+        approve: 'Одобри',
+        reject: 'Одбиј',
+        suspend: 'Суспендирај',
+        cancel: 'Откажи',
+      },
+      confirm: {
+        APPROVED: {
+          title: 'Да се одобри {name}?',
+          description: 'Дилерот ќе се појави во јавната листа на дилери и ќе може да ги гледа огласите за експрес продажба.',
+        },
+        REJECTED: {
+          title: 'Да се одбие {name}?',
+          description: 'Дилерот нема да се појави во јавната листа на дилери и нема да ги гледа огласите за експрес продажба. Можете да го одобрите подоцна.',
+        },
+        SUSPENDED: {
+          title: 'Да се суспендира {name}?',
+          description: 'Дилерот се отстранува од јавната листа на дилери и го губи пристапот до огласите за експрес продажба. Можете повторно да го одобрите подоцна.',
+        },
+      },
     },
 
     // Преглед таб
