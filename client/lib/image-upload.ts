@@ -173,6 +173,28 @@ export async function uploadImage(file: File): Promise<ImageUploadResult> {
   };
 }
 
+const LOGO_MAX_SIZE = 512;
+
+/** Upload a business logo: scaled down, not watermarked, transparency kept. */
+export async function uploadLogo(file: File): Promise<string> {
+  const bitmap = await createImageBitmap(file);
+  const scale = Math.min(1, LOGO_MAX_SIZE / Math.max(bitmap.width, bitmap.height));
+  const canvas = document.createElement('canvas');
+  canvas.width = Math.round(bitmap.width * scale);
+  canvas.height = Math.round(bitmap.height * scale);
+  canvas.getContext('2d')!.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+  bitmap.close();
+
+  // A JPEG has no transparency, so it stays a JPEG; everything else becomes PNG
+  const contentType = file.type === 'image/jpeg' ? 'image/jpeg' : 'image/png';
+  const blob = await new Promise<Blob>((resolve, reject) =>
+    canvas.toBlob((out) => (out ? resolve(out) : reject(new Error('Could not process the image'))), contentType, 0.9),
+  );
+  const { uploadUrl, publicUrl } = await getPresignedUpload(file.name, contentType, 'avatar');
+  await putToS3(uploadUrl, blob, contentType);
+  return publicUrl;
+}
+
 export async function uploadMultipleImages(
   files: File[],
   onProgress?: (completed: number, total: number) => void,

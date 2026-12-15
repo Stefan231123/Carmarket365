@@ -2,6 +2,7 @@ import { ExecutionContext, Injectable } from '@nestjs/common';
 import { ThrottlerGuard, ThrottlerRequest } from '@nestjs/throttler';
 import { THROTTLER_LIMIT } from '@nestjs/throttler/dist/throttler.constants';
 import { GqlExecutionContext } from '@nestjs/graphql';
+import { clientIp } from '../client-ip';
 
 @Injectable()
 export class GqlThrottlerGuard extends ThrottlerGuard {
@@ -35,15 +36,7 @@ export class GqlThrottlerGuard extends ThrottlerGuard {
     return super.handleRequest(props);
   }
 
-  /**
-   * Behind Railway, `req.ip` is the edge proxy and the visitor's address is in
-   * X-Real-IP, which the edge sets itself. The header is only trusted there.
-   */
   protected async getTracker(req: Record<string, any>): Promise<string> {
-    const realIp = req.headers?.['x-real-ip'];
-    if (process.env.RAILWAY_ENVIRONMENT_ID && typeof realIp === 'string' && realIp) {
-      return realIp;
-    }
-    return req.ip;
+    return clientIp(req);
   }
 }

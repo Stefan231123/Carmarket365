@@ -43,7 +43,8 @@ import {
 } from "lucide-react";
 import { useSafeAuth } from "@/contexts/AuthContextSafe";
 import { useActiveListing } from "@/contexts/ActiveListingContext";
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
+import { apiClient } from "@shared/api-client";
 
 export default function CarDetail() {
   const { id } = useParams();
@@ -56,6 +57,15 @@ export default function CarDetail() {
   const [isShareModalOpen, setIsShareModalOpen] = useState(false);
   const { user, isAuthenticated } = useSafeAuth();
   const { setActiveListing, setMessengerOpen } = useActiveListing();
+
+  // Count the visit once per listing shown; a failure must not affect the page
+  const recordedView = useRef<string>();
+  useEffect(() => {
+    if (car?.id && recordedView.current !== car.id) {
+      recordedView.current = car.id;
+      apiClient.recordCarView(car.id).catch(() => {});
+    }
+  }, [car?.id]);
 
   // Tell the floating messenger which listing/seller is being viewed, so it can
   // default to composing a message to this seller. Cleared on leave.

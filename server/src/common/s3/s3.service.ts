@@ -52,6 +52,12 @@ export class S3Service {
     return `https://${this.bucket}.s3.${this.region}.amazonaws.com/${key}`;
   }
 
+  /** Whether a URL is an image stored under this folder, e.g. `avatars/<userId>`. */
+  isUploadIn(folder: string, url: string): boolean {
+    const prefix = this.publicUrlFor(`${folder}/`);
+    return url.startsWith(prefix) && /^[\w-]+\.(jpg|png|webp)$/.test(url.slice(prefix.length));
+  }
+
   /**
    * Create a short-lived presigned PUT URL scoped to a single object key and
    * content type. The caller uploads straight to S3 — bytes never touch us.

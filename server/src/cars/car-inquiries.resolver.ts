@@ -10,7 +10,7 @@ import { Roles } from '../auth/decorators/roles.decorator';
 import { CurrentUser } from '../auth/decorators/current-user.decorator';
 import { User, UserRole } from '../users/user.entity';
 import { InputType } from '@nestjs/graphql';
-import { IsString, IsEmail, IsOptional, IsEnum, IsNotEmpty } from 'class-validator';
+import { IsString, IsEmail, IsOptional, IsEnum, IsNotEmpty, MaxLength } from 'class-validator';
 
 @InputType()
 class CreateCarInquiryInput {
@@ -46,9 +46,14 @@ class CreateCarInquiryInput {
 @InputType()
 class UpdateCarInquiryInput {
   @Field(() => InquiryStatus, { nullable: true })
+  @IsOptional()
+  @IsEnum(InquiryStatus)
   status?: InquiryStatus;
 
   @Field({ nullable: true })
+  @IsOptional()
+  @IsString()
+  @MaxLength(5000)
   response?: string;
 }
 

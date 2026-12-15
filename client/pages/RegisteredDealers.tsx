@@ -119,7 +119,7 @@ export default function RegisteredDealers() {
                           <ImageWithFallback
                             src={dealer.dealerLogoUrl || ''}
                             alt={`${displayName} logo`}
-                            className="w-full h-full object-cover"
+                            className="w-full h-full object-contain"
                           />
                         </div>
                         <div className="flex-1 min-w-0">

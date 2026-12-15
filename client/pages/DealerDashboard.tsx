@@ -23,7 +23,7 @@
 
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Car, Users, Euro, TrendingUp, Plus, Search, Filter, Download, Eye, Edit, Trash2, MoreHorizontal, Zap, Heart, MapPin, Fuel, Gauge, Calendar, MessageSquare } from 'lucide-react';
+import { Car, Users, Euro, TrendingUp, Plus, Search, Filter, Download, Eye, Edit, Trash2, MoreHorizontal, Zap, Heart, MapPin, Fuel, Gauge, Calendar, MessageSquare, Building2 } from 'lucide-react';
 import { useTranslation } from '../hooks/useTranslation';
 import { Button } from '../components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '../components/ui/card';
@@ -42,6 +42,7 @@ import { AdminBreadcrumb } from '../components/AdminBreadcrumb';
 import { useDealerListings, useDealerDashboardData, useExpressSaleOpportunities, useDealerInquiries } from '../hooks/useDealerDashboard';
 import { LoadingSpinner } from '../components/LoadingSpinner';
 import { apiClient } from '@shared/api-client';
+import DealerProfileForm from '../components/dealer/DealerProfileForm';
 import type { CarInquiry } from '../lib/graphql/dealer-operations';
 
 // Types are now imported from dealer-operations.ts
@@ -57,6 +58,7 @@ export default function DealerDashboard() {
   const [respondingInquiry, setRespondingInquiry] = useState<CarInquiry | null>(null);
   const [responseText, setResponseText] = useState('');
   const [isResponding, setIsResponding] = useState(false);
+  const [responseFailed, setResponseFailed] = useState(false);
 
   // GraphQL queries
   const { stats, performance, recentInquiries, popularListings, loading: dashboardLoading, error: dashboardError } = useDealerDashboardData();
@@ -82,6 +84,7 @@ export default function DealerDashboard() {
   const handleRespond = async () => {
     if (!respondingInquiry || !responseText.trim()) return;
     setIsResponding(true);
+    setResponseFailed(false);
     try {
       await apiClient.updateCarInquiry(respondingInquiry.id, { status: 'REPLIED', response: responseText.trim() });
       setRespondingInquiry(null);
@@ -89,6 +92,7 @@ export default function DealerDashboard() {
       refetchInquiries();
     } catch (err) {
       console.error('Failed to send response:', err);
+      setResponseFailed(true);
     } finally {
       setIsResponding(false);
     }
@@ -198,7 +202,8 @@ export default function DealerDashboard() {
     { value: "listings", icon: Car, label: t('dealerDashboard.tabs.myListings') },
     { value: "express", icon: Zap, label: t('dealerDashboard.tabs.expressListings') },
     { value: "inquiries", icon: Users, label: t('dealerDashboard.tabs.inquiries') },
-    { value: "analytics", icon: Eye, label: t('dealerDashboard.tabs.analytics') }
+    { value: "analytics", icon: Eye, label: t('dealerDashboard.tabs.analytics') },
+    { value: "profile", icon: Building2, label: t('dealerDashboard.tabs.profile') }
   ];
 
   return (
@@ -324,14 +329,14 @@ export default function DealerDashboard() {
                 <CardContent>
                   <div className="space-y-4">
                     <div className="flex items-center justify-between">
-                      <span className="text-sm">{t('dealerDashboard.overview.performance.monthlyData.january')}</span>
+                      <span className="text-sm">{t('dealerDashboard.overview.performance.monthlyData.thisMonth')}</span>
                       <div className="flex items-center gap-2">
                         <Progress value={performance?.salesThisMonth ? Math.min((performance.salesThisMonth / 10) * 100, 100) : 0} className="w-20" />
                         <span className="text-sm font-medium">{performance?.salesThisMonth || 0} {t('dealerDashboard.overview.performance.monthlyData.sold')}</span>
                       </div>
                     </div>
                     <div className="flex items-center justify-between">
-                      <span className="text-sm">{t('dealerDashboard.overview.performance.monthlyData.december')}</span>
+                      <span className="text-sm">{t('dealerDashboard.overview.performance.monthlyData.lastMonth')}</span>
                       <div className="flex items-center gap-2">
                         <Progress value={performance?.salesLastMonth ? Math.min((performance.salesLastMonth / 10) * 100, 100) : 0} className="w-20" />
                         <span className="text-sm font-medium">{performance?.salesLastMonth || 0} {t('dealerDashboard.overview.performance.monthlyData.sold')}</span>
@@ -558,6 +563,8 @@ export default function DealerDashboard() {
           </div>
           )}
 
+          {activeTab === "profile" && <DealerProfileForm />}
+
           {/* Inquiries Tab */}
           {activeTab === "inquiries" && (
           <div className="space-y-6">
@@ -595,7 +602,7 @@ export default function DealerDashboard() {
                       <Button
                         size="sm"
                         className="bg-black text-white hover:bg-black/90 rounded-full h-12 shadow-md w-full sm:w-auto"
-                        onClick={() => { setRespondingInquiry(inquiry); setResponseText(''); }}
+                        onClick={() => { setRespondingInquiry(inquiry); setResponseText(''); setResponseFailed(false); }}
                         disabled={inquiry.status === 'RESPONDED' || inquiry.status === 'CLOSED'}
                       >
                         <MessageSquare className="h-4 w-4 mr-2" />
@@ -849,7 +856,7 @@ export default function DealerDashboard() {
 
       {/* Respond to Inquiry Dialog */}
       <Dialog open={!!respondingInquiry} onOpenChange={(open) => { if (!open) { setRespondingInquiry(null); setResponseText(''); } }}>
-        <DialogContent className="sm:max-w-lg">
+        <DialogContent className="sm:max-w-lg bg-white">
           <DialogHeader>
             <DialogTitle>{t('dealerDashboard.inquiries.respondModal.title')}</DialogTitle>
             <DialogDescription>{t('dealerDashboard.inquiries.respondModal.description')}</DialogDescription>
@@ -884,6 +891,9 @@ export default function DealerDashboard() {
                   rows={4}
                   className="resize-none"
                 />
+              {responseFailed && (
+                <p role="alert" className="text-sm text-red-600">{t('dealerDashboard.inquiries.respondModal.error')}</p>
+              )}
               </div>
             </div>
           )}
