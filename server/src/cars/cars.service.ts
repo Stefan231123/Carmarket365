@@ -282,6 +282,7 @@ export class CarsService {
           oldPrice,
           newPrice,
           carId,
+          saved.user.languagePreference,
         ).catch(err => this.logger.warn(`Failed to send price drop email: ${err.message}`));
       }
     }
