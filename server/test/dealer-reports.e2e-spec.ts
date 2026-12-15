@@ -3,6 +3,9 @@ import { createTestApp, TestApp, registerUser, createCar } from './app.helper';
 import { EmailService } from '../src/common/email/email.service';
 import { User, UserRole } from '../src/users/user.entity';
 
+// Logo URLs are checked against the storage address; CI has no storage configured
+process.env.S3_PUBLIC_BASE_URL = 'https://images.test.example';
+
 describe('Dealer reports and profile', () => {
   let t: TestApp;
   const replies: { to: string; response: string }[] = [];
@@ -139,7 +142,7 @@ describe('Dealer reports and profile', () => {
     }`;
 
     const logoFor = (userId: string) =>
-      `https://test-bucket.s3.eu-central-1.amazonaws.com/avatars/${userId}/logo.png`;
+      `${process.env.S3_PUBLIC_BASE_URL}/avatars/${userId}/logo.png`;
 
     async function approvedDealer() {
       const admin = await registerUser(t);
