@@ -479,7 +479,7 @@ export default function SellCar() {
             const errMsg = imgError instanceof Error ? imgError.message : String(imgError);
             console.error(`[SellCar] Image ${i + 1} upload failed:`, errMsg, imgError);
             failedImages.push(i + 1);
-            imageErrors.push(`Image ${i + 1}: ${errMsg}`);
+            imageErrors.push(`${t('sell.photoFailed', { number: i + 1 })}: ${errMsg}`);
           }
         }
       } else {
@@ -494,14 +494,14 @@ export default function SellCar() {
       });
 
       if (failedImages.length > 0) {
-        setSubmitError(`Listing created, but ${failedImages.length} image(s) failed: ${imageErrors.join('; ')}. You can add them later from your dashboard.`);
+        setSubmitError(t('sell.photosFailedToUpload', { count: failedImages.length, errors: imageErrors.join('; ') }));
       } else if (vehicleDetails.images.length > 0 && imagesToUpload.length === 0) {
-        setSubmitError('Listing created, but images could not be processed. Please add images from your dashboard.');
+        setSubmitError(t('sell.photosNotProcessed'));
       } else {
         navigate('/private-dashboard');
       }
     } catch (error) {
-      setSubmitError(error instanceof Error ? error.message : 'Failed to create listing');
+      setSubmitError(error instanceof Error ? error.message : t('sell.createFailed'));
     } finally {
       setIsSubmitting(false);
       setUploadProgress('');
@@ -856,7 +856,7 @@ export default function SellCar() {
                         <label className="block text-sm font-medium text-gray-700 mb-2">{t('sell.fields.horsePower')}</label>
                         <Input
                           type="number"
-                          placeholder="e.g. 150"
+                          placeholder={`${t('common.eg')} 150`}
                           value={vehicleDetails.horsePower}
                           onChange={(e) => setVehicleDetails({...vehicleDetails, horsePower: e.target.value})}
                         />
@@ -1011,7 +1011,7 @@ export default function SellCar() {
                   <div className="space-y-6">
                     <div>
                       <h2 className="text-xl font-semibold text-gray-900 mb-2">{t('sell.headers.additionalDetails')}</h2>
-                      <p className="text-gray-600">{t('sell.headers.additionalDetailsDescription').replace('{vehicleType}', vehicleDetails.type || t('common.vehicle'))}</p>
+                      <p className="text-gray-600">{t('sell.headers.additionalDetailsDescription').replace('{vehicleType}', vehicleDetails.type ? t(`sell.vehicleTypes.${vehicleDetails.type}.name`).toLowerCase() : t('common.vehicle'))}</p>
                     </div>
 
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -1148,7 +1148,7 @@ export default function SellCar() {
                         <Input
                           type="number"
                           step="0.1"
-                          placeholder="e.g. 7.5 L/100km"
+                          placeholder={`${t('common.eg')} 7.5`}
                           value={vehicleDetails.fuelConsumption}
                           onChange={(e) => setVehicleDetails({...vehicleDetails, fuelConsumption: e.target.value})}
                         />
@@ -1158,7 +1158,7 @@ export default function SellCar() {
                         <label className="block text-sm font-medium text-gray-700 mb-2">{t('sell.fields.warrantyMonths')}</label>
                         <Input
                           type="number"
-                          placeholder="e.g. 12"
+                          placeholder={`${t('common.eg')} 12`}
                           value={vehicleDetails.warrantyMonths}
                           onChange={(e) => setVehicleDetails({...vehicleDetails, warrantyMonths: e.target.value})}
                         />

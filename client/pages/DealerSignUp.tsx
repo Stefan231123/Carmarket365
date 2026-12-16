@@ -171,7 +171,7 @@ export default function DealerSignUp({ onBackToSignIn, onSignUpSuccess }: Dealer
       trackEvent('sign_up', { method: 'email_dealer' });
       navigate('/dealer-dashboard');
     } catch (err) {
-      setSubmitError(err instanceof Error ? err.message : 'Registration failed');
+      setSubmitError(err instanceof Error ? err.message : t('auth.registrationFailed'));
     } finally {
       setIsLoading(false);
     }

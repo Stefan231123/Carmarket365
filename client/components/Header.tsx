@@ -154,7 +154,7 @@ export function Header({
                   variant="ghost"
                   size="sm"
                   onClick={() => navigate('/messages')}
-                  aria-label="Messages"
+                  aria-label={t('header.messages')}
                   className="relative text-white hover:bg-white/10 hover:text-white rounded-full px-3"
                 >
                   <MessageSquare className="h-4 w-4" />
@@ -200,8 +200,8 @@ export function Header({
                         <p className="text-xs leading-none text-muted-foreground">
                           {user.email}
                         </p>
-                        <p className="text-xs leading-none text-muted-foreground capitalize">
-                          {user.role.toLowerCase()} {t('auth.userType')}
+                        <p className="text-xs leading-none text-muted-foreground">
+                          {t(`auth.roles.${user.role}`)}
                         </p>
                       </div>
                     </DropdownMenuLabel>
@@ -321,7 +321,7 @@ export function Header({
                         onClick={() => handleNavClick(() => navigate('/messages'))}
                       >
                         <MessageSquare className="h-5 w-5 mr-3" />
-                        Messages
+                        {t('header.messages')}
                         {unreadMessages > 0 && (
                           <span className="ml-auto min-w-[20px] h-5 px-1.5 rounded-full bg-red-500 text-white text-xs font-bold flex items-center justify-center">
                             {unreadMessages > 9 ? '9+' : unreadMessages}

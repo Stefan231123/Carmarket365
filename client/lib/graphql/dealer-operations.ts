@@ -43,7 +43,7 @@ export interface CarListing {
 
 export interface CarInquiry {
   id: string;
-  type: 'VIEWING' | 'PRICE' | 'FINANCING' | 'TEST_DRIVE' | 'GENERAL';
+  type: 'GENERAL' | 'TEST_DRIVE' | 'FINANCING' | 'TRADE_IN' | 'PRICE_NEGOTIATION' | 'TECHNICAL_DETAILS' | 'INSPECTION';
   message: string;
   customerName?: string;
   customerEmail?: string;
@@ -73,6 +73,9 @@ export interface ExpressSaleListing {
   id: string;
   vehicleDescription: string;
   details: string;
+  mileage?: number;
+  fuelType?: string;
+  transmission?: string;
   askingPrice?: number;
   location: string;
   imageUrls: string[];

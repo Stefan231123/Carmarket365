@@ -247,7 +247,7 @@ export default function EditListing() {
       setUploadProgress("");
       setTimeout(() => navigate(-1), 1500);
     } catch (error) {
-      setSubmitError(error instanceof Error ? error.message : "Failed to update listing");
+      setSubmitError(error instanceof Error ? error.message : t("sell.updateFailed"));
     } finally {
       setIsSubmitting(false);
       setUploadProgress("");
@@ -549,13 +549,13 @@ export default function EditListing() {
                 </div>
                 <div>
                   <label className="text-sm font-medium mb-1 block">{t("sell.fields.horsePower")}</label>
-                  <Input type="number" placeholder="e.g. 150" value={horsePower} onChange={(e) => setHorsePower(e.target.value)} />
+                  <Input type="number" placeholder={`${t('common.eg')} 150`} value={horsePower} onChange={(e) => setHorsePower(e.target.value)} />
                 </div>
                 <div>
                   <label className="text-sm font-medium mb-1 block">{t("sell.fields.doors")}</label>
                   <div className="flex rounded-2xl border border-input overflow-hidden h-11">
                     {[
-                      { label: 'All', value: '' },
+                      { label: t('common.all'), value: '' },
                       { label: '2/3', value: '2/3' },
                       { label: '4/5', value: '4/5' },
                       { label: '6/7', value: '6/7' },
@@ -590,7 +590,7 @@ export default function EditListing() {
                 </div>
                 <div>
                   <label className="text-sm font-medium mb-1 block">{t("sell.fields.fuelConsumption")}</label>
-                  <Input type="number" step="0.1" placeholder="e.g. 7.5" value={fuelConsumption} onChange={(e) => setFuelConsumption(e.target.value)} />
+                  <Input type="number" step="0.1" placeholder={`${t('common.eg')} 7.5`} value={fuelConsumption} onChange={(e) => setFuelConsumption(e.target.value)} />
                 </div>
               </div>
             </CardContent>
@@ -672,7 +672,7 @@ export default function EditListing() {
                 </div>
                 <div>
                   <label className="text-sm font-medium mb-1 block">{t("sell.fields.warrantyMonths")}</label>
-                  <Input type="number" placeholder="e.g. 12" value={warrantyMonths} onChange={(e) => setWarrantyMonths(e.target.value)} />
+                  <Input type="number" placeholder={`${t('common.eg')} 12`} value={warrantyMonths} onChange={(e) => setWarrantyMonths(e.target.value)} />
                 </div>
               </div>
               <div className="flex flex-wrap gap-6 mt-2">

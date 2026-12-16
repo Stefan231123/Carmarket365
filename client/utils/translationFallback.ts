@@ -62,6 +62,7 @@ export const fallbackTranslations: Partial<TranslationStrings> = {
     small: 'Small',
     large: 'Large',
     option: 'Option',
+    eg: 'e.g.',
   },
   
   header: {
@@ -79,6 +80,7 @@ export const fallbackTranslations: Partial<TranslationStrings> = {
     contact: 'Contact',
     faq: 'FAQ',
     help: 'Help',
+    messages: 'Messages',
   },
   
   hero: {

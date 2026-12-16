@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import apolloClient from "@/lib/apollo-client";
+import { useTranslation } from "@/hooks/useTranslation";
 import { UPDATE_COOKIE_CONSENT } from "@/lib/graphql/operations";
 
 const COOKIE_CONSENT_KEY = "carmarket365_cookie_consent";
@@ -13,6 +14,7 @@ export function hasAnalyticsConsent(): boolean {
 }
 
 export function CookieConsent() {
+  const { t, isTranslationReady } = useTranslation();
   const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
@@ -46,7 +48,8 @@ export function CookieConsent() {
     setIsVisible(false);
   };
 
-  if (!isVisible) return null;
+  // Waiting for the translations avoids a flash of English before the banner settles.
+  if (!isVisible || !isTranslationReady) return null;
 
   return (
     <div style={{
@@ -72,11 +75,11 @@ export function CookieConsent() {
       }}>
         <div style={{ flex: 1, minWidth: '200px' }}>
           <p style={{ fontSize: '14px', fontWeight: 600, marginBottom: '4px', color: '#18181b' }}>
-            🍪 We use cookies
+            🍪 {t('cookieBanner.title')}
           </p>
           <p style={{ fontSize: '12px', color: '#71717a' }}>
-            We use cookies to improve your experience and analyze site traffic.{' '}
-            <a href="/cookie-policy" style={{ textDecoration: 'underline' }}>Learn more</a>
+            {t('cookieBanner.body')}{' '}
+            <a href="/cookie-policy" style={{ textDecoration: 'underline' }}>{t('cookieBanner.learnMore')}</a>
           </p>
         </div>
         <div style={{ display: 'flex', gap: '8px', flexShrink: 0 }}>
@@ -91,7 +94,7 @@ export function CookieConsent() {
               cursor: 'pointer',
             }}
           >
-            Decline
+            {t('cookieBanner.decline')}
           </button>
           <button
             onClick={handleAccept}
@@ -105,7 +108,7 @@ export function CookieConsent() {
               cursor: 'pointer',
             }}
           >
-            Accept
+            {t('cookieBanner.accept')}
           </button>
         </div>
       </div>

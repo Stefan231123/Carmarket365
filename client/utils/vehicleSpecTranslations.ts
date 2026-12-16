@@ -27,6 +27,7 @@ export class VehicleSpecTranslator {
       'flexfuel': 'sell.fuelTypes.flexFuel',
       'cng': 'sell.fuelTypes.cng',
       'lpg': 'sell.fuelTypes.lpg',
+      'hydrogen': 'sell.fuelTypes.hydrogen',
     };
 
     const translationKey = fuelTypeMap[normalizedFuelType];
@@ -43,6 +44,7 @@ export class VehicleSpecTranslator {
       'automatic': 'sell.transmissions.automatic',
       'auto': 'sell.transmissions.automatic',
       'manual': 'sell.transmissions.manual',
+      'semiautomatic': 'sell.transmissions.semiAutomatic',
       'stick': 'sell.transmissions.manual',
       'cvt': 'sell.transmissions.cvt',
       'continuously': 'sell.transmissions.cvt', // "Continuously Variable"

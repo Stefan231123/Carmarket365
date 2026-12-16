@@ -42,13 +42,16 @@ import { AdminBreadcrumb } from '../components/AdminBreadcrumb';
 import { useDealerListings, useDealerDashboardData, useExpressSaleOpportunities, useDealerInquiries } from '../hooks/useDealerDashboard';
 import { LoadingSpinner } from '../components/LoadingSpinner';
 import { apiClient } from '@shared/api-client';
+import { formatDate, formatDateTime } from '../lib/format-date';
+import { VehicleSpecTranslator } from '../utils/vehicleSpecTranslations';
 import DealerProfileForm from '../components/dealer/DealerProfileForm';
 import type { CarInquiry } from '../lib/graphql/dealer-operations';
 
 // Types are now imported from dealer-operations.ts
 
 export default function DealerDashboard() {
-  const { t } = useTranslation();
+  const { t, currentLanguage } = useTranslation();
+  const vehicleTranslator = new VehicleSpecTranslator(t);
   const navigate = useNavigate();
   const [activeTab, setActiveTab] = useState('overview');
   const [searchTerm, setSearchTerm] = useState('');
@@ -162,7 +165,7 @@ export default function DealerDashboard() {
         refetchListings();
       } catch (error) {
         console.error('Failed to delete listing:', error);
-        alert('Failed to delete listing. Please try again.');
+        alert(t('dealerDashboard.myListings.deleteFailed'));
       }
     }, 0);
   };
@@ -371,9 +374,9 @@ export default function DealerDashboard() {
                         </div>
                         <div className="text-right">
                           <Badge variant="outline" className="rounded-full mb-1">
-                            {inquiry.type.toLowerCase()}
+                            {t(`dealerDashboard.inquiries.typeLabels.${inquiry.type}`)}
                           </Badge>
-                          <p className="text-xs text-muted-foreground">{new Date(inquiry.createdAt).toLocaleString()}</p>
+                          <p className="text-xs text-muted-foreground">{formatDateTime(inquiry.createdAt, currentLanguage)}</p>
                         </div>
                       </div>
                     )) : (
@@ -485,8 +488,8 @@ export default function DealerDashboard() {
                           </div>
                         </div>
                         <div className="flex justify-between mt-2 text-xs text-muted-foreground">
-                          <span>{t('dealerDashboard.myListings.listed')}: {new Date(listing.createdAt).toLocaleDateString()}</span>
-                          <span>{t('dealerDashboard.myListings.updated')}: {new Date(listing.updatedAt).toLocaleDateString()}</span>
+                          <span>{t('dealerDashboard.myListings.listed')}: {formatDate(listing.createdAt, currentLanguage)}</span>
+                          <span>{t('dealerDashboard.myListings.updated')}: {formatDate(listing.updatedAt, currentLanguage)}</span>
                         </div>
                       </div>
                     </div>
@@ -528,8 +531,8 @@ export default function DealerDashboard() {
                       <TableCell>€{listing.price.toLocaleString()}</TableCell>
                       <TableCell>{getStatusBadge(listing.status)}</TableCell>
                       <TableCell>{listing.carMake?.name} {listing.carModel?.name}</TableCell>
-                      <TableCell>{new Date(listing.createdAt).toLocaleDateString()}</TableCell>
-                      <TableCell>{new Date(listing.updatedAt).toLocaleDateString()}</TableCell>
+                      <TableCell>{formatDate(listing.createdAt, currentLanguage)}</TableCell>
+                      <TableCell>{formatDate(listing.updatedAt, currentLanguage)}</TableCell>
                       <TableCell>
                         <DropdownMenu>
                           <DropdownMenuTrigger asChild>
@@ -589,13 +592,13 @@ export default function DealerDashboard() {
                           </div>
                           <div className="min-w-0">
                             <p className="text-sm">{inquiry.car?.carMake?.name} {inquiry.car?.carModel?.name}</p>
-                            <p className="text-xs text-muted-foreground">{inquiry.type.toLowerCase()}</p>
+                            <p className="text-xs text-muted-foreground">{t(`dealerDashboard.inquiries.typeLabels.${inquiry.type}`)}</p>
                           </div>
                           <div className="sm:text-right">
                             <Badge variant={inquiry.status === 'NEW' ? 'default' : 'secondary'} className="rounded-full">
-                              {inquiry.status.toLowerCase()}
+                              {t(`dealerDashboard.inquiries.status.${inquiry.status === 'NEW' ? 'new' : inquiry.status === 'RESPONDED' ? 'responded' : 'closed'}`)}
                             </Badge>
-                            <p className="text-xs text-muted-foreground mt-1">{new Date(inquiry.createdAt).toLocaleDateString()}</p>
+                            <p className="text-xs text-muted-foreground mt-1">{formatDate(inquiry.createdAt, currentLanguage)}</p>
                           </div>
                         </div>
                       </div>
@@ -723,7 +726,13 @@ export default function DealerDashboard() {
 
                     {/* Details - Show full description */}
                     <div className="text-sm text-muted-foreground">
-                      <p>{listing.details}</p>
+                      <p>
+                        {listing.details || [
+                          listing.mileage ? `${listing.mileage.toLocaleString()} km` : '',
+                          listing.fuelType ? vehicleTranslator.translateFuelType(listing.fuelType) : '',
+                          listing.transmission ? vehicleTranslator.translateTransmission(listing.transmission) : '',
+                        ].filter(Boolean).join(' • ')}
+                      </p>
                     </div>
 
                     {/* Location */}
@@ -738,7 +747,7 @@ export default function DealerDashboard() {
                       <p className="text-sm font-medium">{listing.seller?.name || t('dealerDashboard.expressListings.anonymousSeller')}</p>
                       <p className="text-sm">{listing.seller?.email}</p>
                       <p className="text-xs text-muted-foreground">
-                        {t('dealerDashboard.expressListings.submittedOn')} {new Date(listing.createdAt).toLocaleDateString()}
+                        {t('dealerDashboard.expressListings.submittedOn')} {formatDate(listing.createdAt, currentLanguage)}
                       </p>
                     </div>
 

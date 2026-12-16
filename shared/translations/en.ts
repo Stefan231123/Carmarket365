@@ -84,6 +84,7 @@ export const enTranslations: TranslationStrings = {
     ascending: 'Ascending',
   
     descending: 'Descending',
+    eg: 'e.g.',
   },
 
   // Forms - validation, labels, placeholders, actions
@@ -386,6 +387,7 @@ export const enTranslations: TranslationStrings = {
     contact: 'Contact',
     faq: 'Frequently Asked Questions',
     help: 'Help',
+    messages: 'Messages',
   },
 
   cars: {
@@ -643,6 +645,12 @@ export const enTranslations: TranslationStrings = {
     passwordMinEightChars: 'Password must contain at least 8 characters',
     acceptTermsRequired: 'You must accept terms and conditions',
     acceptPrivacyRequired: 'You must accept the privacy policy',
+    roles: {
+      USER: 'Private user',
+      DEALER: 'Dealer',
+      ADMIN: 'Administrator',
+    },
+    registrationFailed: 'Registration failed',
   },
 
   sell: {
@@ -828,6 +836,7 @@ export const enTranslations: TranslationStrings = {
       flexFuel: 'Flex Fuel',
       cng: 'CNG',
       lpg: 'LPG',
+      hydrogen: 'Hydrogen',
     },
     
     // Transmissions
@@ -970,6 +979,11 @@ export const enTranslations: TranslationStrings = {
     progress: {
       creatingListing: 'Creating listing...',
     },
+    photoFailed: 'Photo {number}',
+    photosFailedToUpload: 'The listing was created, but {count} photo(s) failed to upload: {errors}. You can add them later from your dashboard.',
+    photosNotProcessed: 'The listing was created, but the photos could not be processed. Please add them from your dashboard.',
+    createFailed: 'Failed to create the listing',
+    updateFailed: 'Failed to update the listing',
   },
 
   countries: {
@@ -2190,6 +2204,7 @@ export const enTranslations: TranslationStrings = {
         views: 'views',
         inquiries: 'requests',
       },
+      deleteFailed: 'Failed to delete the listing. Please try again.',
     },
 
     // Inquiries tab
@@ -2206,6 +2221,7 @@ export const enTranslations: TranslationStrings = {
       status: {
         new: 'new',
         responded: 'responded',
+        closed: 'closed',
       },
       actions: {
         respond: 'Respond',
@@ -2225,6 +2241,15 @@ export const enTranslations: TranslationStrings = {
       time: {
         hoursAgo: 'hours ago',
         dayAgo: 'day ago',
+      },
+      typeLabels: {
+        GENERAL: 'General question',
+        TEST_DRIVE: 'Test drive',
+        FINANCING: 'Financing',
+        TRADE_IN: 'Trade-in',
+        PRICE_NEGOTIATION: 'Price negotiation',
+        TECHNICAL_DETAILS: 'Technical details',
+        INSPECTION: 'Inspection',
       },
     },
 
@@ -3307,5 +3332,26 @@ export const enTranslations: TranslationStrings = {
       seamless: 'Seamless Experience',
       seamlessDesc: 'All your web favorites and searches synced automatically'
     }
-  }
+  },
+  imageUpload: {
+    dropActive: 'Drop images here',
+    drop: 'Drag & drop images here',
+    or: 'or',
+    browse: 'browse files',
+    limit: '{formats} up to {size}MB each',
+    count: '{count}/{max} images uploaded',
+    unsupportedType: 'This file type is not supported. Use {formats}.',
+    tooLarge: 'The file is larger than {size}MB.',
+    tooMany: 'You cannot upload more than {max} images.',
+    processFailed: 'Failed to process the image',
+    processed: '{done} of {total} processed',
+    totalSize: 'Total size: {size}MB',
+  },
+  cookieBanner: {
+    title: 'We use cookies',
+    body: 'We use cookies to improve your experience and analyze site traffic.',
+    learnMore: 'Learn more',
+    decline: 'Decline',
+    accept: 'Accept',
+  },
 };
