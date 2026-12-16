@@ -46,6 +46,11 @@ export class CarInquiriesService {
     });
 
     const saved = await this.carInquiryRepository.save(inquiry);
+    // Raw SQL so that updatedAt (the "sold on" date in reports) does not move
+    await this.carRepository.query(
+      'UPDATE cars SET "inquiryCount" = "inquiryCount" + 1 WHERE id = $1',
+      [inquiryData.carId],
+    );
 
     // Send email notification to the seller (fire-and-forget)
     this.notifySeller(inquiryData).catch(err =>
@@ -136,17 +141,34 @@ export class CarInquiriesService {
       throw new ForbiddenException('You can only update inquiries for your own cars');
     }
 
-    await this.carInquiryRepository.update(id, updateData);
+    const response = updateData.response?.trim();
+    const isNewReply = !!response && response !== inquiry.sellerResponse;
+    const status = updateData.status ?? (isNewReply ? InquiryStatus.REPLIED : undefined);
+
+    const patch: Partial<Pick<CarInquiry, 'status' | 'sellerResponse'>> = {};
+    if (status) patch.status = status;
+    if (isNewReply) patch.sellerResponse = response;
+    if (Object.keys(patch).length > 0) {
+      await this.carInquiryRepository.update(id, patch);
+    }
+    // Response time is measured to the first reply. The database clock is used
+    // because createdAt comes from it too.
+    if (status === InquiryStatus.REPLIED) {
+      await this.carInquiryRepository.query(
+        'UPDATE car_inquiries SET "repliedAt" = now() WHERE id = $1 AND "repliedAt" IS NULL',
+        [id],
+      );
+    }
     const updated = await this.findById(id);
 
     // Notify the inquirer when the seller replies
-    if (updateData.status === InquiryStatus.REPLIED && updateData.response) {
+    if (isNewReply && status === InquiryStatus.REPLIED) {
       const carTitle = `${inquiry.car.year} ${inquiry.car.make} ${inquiry.car.model}`;
       this.emailService.sendInquiryReplyEmail(
         inquiry.email,
         inquiry.name,
         carTitle,
-        updateData.response,
+        response,
         inquiry.carId,
       ).catch(err => this.logger.warn(`Failed to send inquiry reply email: ${err.message}`));
     }
@@ -168,6 +190,12 @@ export class CarInquiriesService {
     }
 
     const result = await this.carInquiryRepository.delete(id);
+    if (result.affected > 0) {
+      await this.carRepository.query(
+        'UPDATE cars SET "inquiryCount" = GREATEST("inquiryCount" - 1, 0) WHERE id = $1',
+        [inquiry.carId],
+      );
+    }
     return result.affected > 0;
   }
 

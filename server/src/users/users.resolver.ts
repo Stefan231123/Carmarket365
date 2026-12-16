@@ -120,16 +120,27 @@ export class UsersResolver {
     return this.usersService.updateMarketingPreferences(user.id, marketingEmails, smsNotifications);
   }
 
-  @Mutation(() => User, { description: "Update the current user's basic profile (name, phone, avatar)." })
+  @Mutation(() => User, { description: "Update the current user's profile. Dealer fields apply to dealer accounts only." })
   @UseGuards(JwtAuthGuard)
   async updateMyProfile(
     @Args('firstName', { nullable: true }) firstName: string | undefined,
     @Args('lastName', { nullable: true }) lastName: string | undefined,
     @Args('phone', { nullable: true }) phone: string | undefined,
     @Args('avatarUrl', { nullable: true }) avatarUrl: string | undefined,
+    @Args('dealerName', { nullable: true }) dealerName: string | undefined,
+    @Args('dealerAddress', { nullable: true }) dealerAddress: string | undefined,
+    @Args('dealerCity', { nullable: true }) dealerCity: string | undefined,
+    @Args('dealerPhoneNumber', { nullable: true }) dealerPhoneNumber: string | undefined,
+    @Args('dealerWebsite', { nullable: true }) dealerWebsite: string | undefined,
+    @Args('dealerDescription', { nullable: true }) dealerDescription: string | undefined,
+    @Args('dealerLogoUrl', { nullable: true }) dealerLogoUrl: string | undefined,
     @CurrentUser() user: User,
   ): Promise<User> {
-    return this.usersService.updateProfile(user.id, { firstName, lastName, phone, avatarUrl });
+    return this.usersService.updateProfile(
+      user.id,
+      { firstName, lastName, phone, avatarUrl },
+      { dealerName, dealerAddress, dealerCity, dealerPhoneNumber, dealerWebsite, dealerDescription, dealerLogoUrl },
+    );
   }
 
   @Mutation(() => Boolean, { description: 'Change the current user\'s password (requires current password).' })

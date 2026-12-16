@@ -9,25 +9,41 @@ import { Roles } from '../auth/decorators/roles.decorator';
 import { CurrentUser } from '../auth/decorators/current-user.decorator';
 import { User, UserRole } from '../users/user.entity';
 import { InputType } from '@nestjs/graphql';
+import { IsOptional, IsString, IsUUID, MaxLength } from 'class-validator';
+import { OptionalJwtAuthGuard } from '../auth/guards/optional-jwt-auth.guard';
+import { clientIp } from '../common/client-ip';
 
 @InputType()
 class RecordCarViewInput {
   @Field()
+  @IsUUID()
   carId: string;
 
   // ipAddress and userAgent are intentionally NOT accepted from the client —
   // they are derived server-side from the request so analytics can't be spoofed.
 
   @Field({ nullable: true })
+  @IsOptional()
+  @IsString()
+  @MaxLength(2000)
   referrer?: string;
 
   @Field({ nullable: true })
+  @IsOptional()
+  @IsString()
+  @MaxLength(100)
   sessionId?: string;
 
   @Field({ nullable: true })
+  @IsOptional()
+  @IsString()
+  @MaxLength(8)
   countryCode?: string;
 
   @Field({ nullable: true })
+  @IsOptional()
+  @IsString()
+  @MaxLength(100)
   city?: string;
 }
 
@@ -56,20 +72,17 @@ class PopularCar {
 export class CarViewsResolver {
   constructor(private readonly carViewsService: CarViewsService) {}
 
-  @Mutation(() => CarView)
+  @Mutation(() => CarView, { nullable: true, description: 'Count a listing view. Returns null for the owner, whose views are not counted.' })
+  @UseGuards(OptionalJwtAuthGuard)
   async recordCarView(
     @Args('input') recordCarViewInput: RecordCarViewInput,
     @Context() ctx: { req: Request },
     @CurrentUser() user?: User,
-  ): Promise<CarView> {
+  ): Promise<CarView | null> {
     const req = ctx.req;
-    const forwardedFor = (req.headers['x-forwarded-for'] as string | undefined)
-      ?.split(',')[0]
-      ?.trim();
-
     const viewData: CreateCarViewData = {
       ...recordCarViewInput,
-      ipAddress: forwardedFor || req.ip,
+      ipAddress: clientIp(req),
       userAgent: req.headers['user-agent'],
       userId: user?.id,
     };
@@ -78,7 +91,8 @@ export class CarViewsResolver {
   }
 
   @Query(() => [CarView], { name: 'getCarViews' })
-  @UseGuards(JwtAuthGuard)
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles(UserRole.ADMIN)
   async getCarViews(
     @Args('carId') carId: string,
     @CurrentUser() user: User,

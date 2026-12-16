@@ -1,6 +1,6 @@
 import { Injectable, ForbiddenException, NotFoundException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { Repository } from 'typeorm';
+import { IsNull, MoreThan, Repository } from 'typeorm';
 import { CarView } from './car-view.entity';
 import { Car } from './car.entity';
 import { User, UserRole } from '../users/user.entity';
@@ -25,27 +25,53 @@ export class CarViewsService {
     private readonly carRepository: Repository<Car>,
   ) {}
 
-  async recordView(viewData: CreateCarViewData): Promise<CarView> {
-    // For authenticated users, check if they've already viewed this car
-    if (viewData.userId) {
-      const existingView = await this.carViewRepository.findOne({
-        where: {
-          carId: viewData.carId,
-          userId: viewData.userId,
-        },
-      });
-
-      if (existingView) {
-        // Update the existing view timestamp
-        await this.carViewRepository.update(existingView.id, {
-          createdAt: new Date(),
-        });
-        return this.carViewRepository.findOne({ where: { id: existingView.id } });
-      }
+  /**
+   * Store a view and add it to the listing's counter. Signed-in visitors count
+   * once per listing, anonymous ones once per address per day, owners never.
+   */
+  async recordView(viewData: CreateCarViewData): Promise<CarView | null> {
+    const { carId, userId, ipAddress } = viewData;
+    const car = await this.carRepository.findOne({
+      where: { id: carId },
+      select: { id: true, sellerId: true },
+      loadEagerRelations: false,
+    });
+    if (!car) {
+      throw new NotFoundException(`Car with ID ${carId} not found`);
+    }
+    if (userId && car.sellerId === userId) {
+      return null;
     }
 
-    const carView = this.carViewRepository.create(viewData);
-    return this.carViewRepository.save(carView);
+    if (userId) {
+      const seen = await this.carViewRepository.findOne({ where: { carId, userId } });
+      if (seen) {
+        // Keeps the user's view history ordered by their latest visit
+        await this.carViewRepository.update(seen.id, { createdAt: new Date() });
+        return this.carViewRepository.findOne({ where: { id: seen.id } });
+      }
+    } else if (ipAddress) {
+      const since = new Date(Date.now() - 24 * 60 * 60 * 1000);
+      const seen = await this.carViewRepository.findOne({
+        where: { carId, ipAddress, userId: IsNull(), createdAt: MoreThan(since) },
+      });
+      if (seen) return seen;
+    }
+
+    let saved: CarView;
+    try {
+      saved = await this.carViewRepository.save(this.carViewRepository.create(viewData));
+    } catch (err) {
+      // The same signed-in user opened the listing twice at once
+      if (userId && err?.code === '23505') {
+        return this.carViewRepository.findOne({ where: { carId, userId } });
+      }
+      throw err;
+    }
+    // Raw SQL on purpose: the ORM would also bump updatedAt, which the dealer
+    // reports read as the date a listing was sold.
+    await this.carRepository.query('UPDATE cars SET "viewCount" = "viewCount" + 1 WHERE id = $1', [carId]);
+    return saved;
   }
 
   async getViewsByCarId(carId: string, user: User): Promise<CarView[]> {

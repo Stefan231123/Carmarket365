@@ -2055,6 +2055,7 @@ export const enTranslations: TranslationStrings = {
 
     // Tab navigation
     tabs: {
+      profile: 'Profile',
       overview: 'Overview',
       myListings: 'My Listings',
       inquiries: 'Inquiries',
@@ -2086,17 +2087,17 @@ export const enTranslations: TranslationStrings = {
         },
         totalViews: {
           title: 'Total Views',
-          description: 'This month',
+          description: 'All time',
           fromLastMonth: '+18% from last month',
         },
         inquiries: {
           title: 'Inquiries',
-          description: 'New today',
+          description: 'Sent through the website',
           fromYesterday: '+3 from yesterday',
         },
         revenue: {
           title: 'Revenue',
-          description: 'This month',
+          description: 'Listings marked as sold',
           fromLastMonth: '+8% from last month',
         },
       },
@@ -2104,12 +2105,11 @@ export const enTranslations: TranslationStrings = {
       // Performance section
       performance: {
         title: 'Monthly Performance',
-        description: 'Number of cars sold by month this year',
+        description: 'Cars you marked as sold',
         conversionRate: 'Conversion Rate',
         monthlyData: {
-          january: 'January',
-          december: 'December',
-          november: 'November',
+          thisMonth: 'This month',
+          lastMonth: 'Last month',
           sold: 'sold',
         },
       },
@@ -2212,6 +2212,7 @@ export const enTranslations: TranslationStrings = {
         replied: 'Replied',
       },
       respondModal: {
+        error: 'The reply was not sent. Please try again.',
         title: 'Respond to Inquiry',
         description: 'Your response will be sent to the customer by email.',
         from: 'From',
@@ -2231,7 +2232,7 @@ export const enTranslations: TranslationStrings = {
     analytics: {
       popularListings: {
         title: 'Popular Listings',
-        description: 'Most viewed listings this month',
+        description: 'Your most viewed listings',
         views: 'views',
         inquiries: 'inquiries',
         noData: 'No listings data available',
@@ -2294,6 +2295,30 @@ export const enTranslations: TranslationStrings = {
     // Footer message
     footerMessage: 'Professional dealer tools - ',
     activeListingsCount: 'active listings',
+
+    // Profile tab
+    profile: {
+      title: 'Dealer profile',
+      description: 'Buyers see this on your dealer page and in the dealer list.',
+      logo: 'Logo',
+      logoHint: 'JPG, PNG or WebP, up to 5 MB.',
+      uploadLogo: 'Upload logo',
+      changeLogo: 'Change logo',
+      removeLogo: 'Remove logo',
+      businessName: 'Business name',
+      about: 'About your business',
+      address: 'Address',
+      city: 'City',
+      phone: 'Phone',
+      website: 'Website',
+      save: 'Save profile',
+      saving: 'Saving...',
+      saved: 'Profile saved.',
+      saveError: 'The profile was not saved.',
+      loadError: 'Your profile could not be loaded.',
+      badType: 'Choose a JPG, PNG or WebP image.',
+      tooLarge: 'The image must be smaller than 5 MB.',
+    },
   },
 
   // Admin Dashboard

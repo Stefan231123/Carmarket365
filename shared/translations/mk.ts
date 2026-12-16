@@ -2229,6 +2229,7 @@ export const mkTranslations: TranslationStrings = {
 
     // Tab navigation
     tabs: {
+      profile: 'Профил',
       overview: 'Преглед',
       myListings: 'Мои огласи',
       inquiries: 'Барања',
@@ -2258,17 +2259,17 @@ export const mkTranslations: TranslationStrings = {
         },
         totalViews: {
           title: 'Вкупно прегледи',
-          description: 'Овој месец',
+          description: 'Вкупно досега',
           fromLastMonth: '+18% од минатиот месец',
         },
         inquiries: {
           title: 'Барања',
-          description: 'Нови денес',
+          description: 'Пратени преку веб-страницата',
           fromYesterday: '+3 од вчера',
         },
         revenue: {
           title: 'Приходи',
-          description: 'Овој месец',
+          description: 'Огласи означени како продадени',
           fromLastMonth: '+8% од минатиот месец',
         },
       },
@@ -2276,12 +2277,11 @@ export const mkTranslations: TranslationStrings = {
       // Performance section
       performance: {
         title: 'Месечни перформанси',
-        description: 'Број на продадени автомобили по месец оваа година',
+        description: 'Возила што сте ги означиле како продадени',
         conversionRate: 'Стапка на конверзија',
         monthlyData: {
-          january: 'Јануари',
-          december: 'Декември',
-          november: 'Ноември',
+          thisMonth: 'Овој месец',
+          lastMonth: 'Минатиот месец',
           sold: 'продадени',
         },
       },
@@ -2384,6 +2384,7 @@ export const mkTranslations: TranslationStrings = {
         replied: 'Одговорено',
       },
       respondModal: {
+        error: 'Одговорот не беше испратен. Обидете се повторно.',
         title: 'Одговори на барање',
         description: 'Вашиот одговор ќе биде испратен до клиентот по е-пошта.',
         from: 'Од',
@@ -2403,7 +2404,7 @@ export const mkTranslations: TranslationStrings = {
     analytics: {
       popularListings: {
         title: 'Популарни огласи',
-        description: 'Најгледани огласи овој месец',
+        description: 'Вашите најгледани огласи',
         views: 'прегледи',
         inquiries: 'барања',
         noData: 'Нема достапни податоци за огласи',
@@ -2467,6 +2468,30 @@ export const mkTranslations: TranslationStrings = {
     footerMessage: 'Професионални дилерски алатки - ',
     activeListingsCount: 'активни огласи',
     drivingYourSuccess: 'го движат вашиот успех',
+
+    // Profile tab
+    profile: {
+      title: 'Дилерски профил',
+      description: 'Купувачите го гледаат ова на вашата дилерска страница и во листата на дилери.',
+      logo: 'Лого',
+      logoHint: 'JPG, PNG или WebP, до 5 MB.',
+      uploadLogo: 'Прикачи лого',
+      changeLogo: 'Смени лого',
+      removeLogo: 'Отстрани лого',
+      businessName: 'Име на фирмата',
+      about: 'За вашата фирма',
+      address: 'Адреса',
+      city: 'Град',
+      phone: 'Телефон',
+      website: 'Веб-страница',
+      save: 'Зачувај профил',
+      saving: 'Се зачувува...',
+      saved: 'Профилот е зачуван.',
+      saveError: 'Профилот не беше зачуван.',
+      loadError: 'Профилот не можеше да се вчита.',
+      badType: 'Изберете слика во формат JPG, PNG или WebP.',
+      tooLarge: 'Сликата мора да биде помала од 5 MB.',
+    },
   },
 
   adminDashboard: {

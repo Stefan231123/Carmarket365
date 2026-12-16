@@ -10,6 +10,8 @@ import { CarView } from '../cars/car-view.entity';
 import { CarImage } from '../cars/car-image.entity';
 import { RegisterInput } from '../auth/dto/auth.input';
 import * as bcrypt from 'bcryptjs';
+import { S3Service } from '../common/s3/s3.service';
+import { DealerProfileChanges, dealerProfilePatch } from './dealer-profile';
 
 @Injectable()
 export class UsersService {
@@ -23,6 +25,7 @@ export class UsersService {
     @InjectRepository(SearchAlert)
     private readonly searchAlertRepository: Repository<SearchAlert>,
     private readonly dataSource: DataSource,
+    private readonly s3Service: S3Service,
   ) {}
 
   async findAll(): Promise<User[]> {
@@ -335,6 +338,7 @@ export class UsersService {
   async updateProfile(
     userId: string,
     data: { firstName?: string; lastName?: string; phone?: string; avatarUrl?: string },
+    dealer: DealerProfileChanges = {},
   ): Promise<User> {
     // Strip undefined so we don't stomp existing fields with null.
     const patch: Partial<User> = {};
@@ -342,7 +346,19 @@ export class UsersService {
     if (data.lastName !== undefined) patch.lastName = data.lastName;
     if (data.phone !== undefined) patch.phone = data.phone;
     if (data.avatarUrl !== undefined) patch.avatarUrl = data.avatarUrl;
-    await this.userRepository.update(userId, patch);
+
+    const current = await this.userRepository.findOne({ where: { id: userId } });
+    if (!current) throw new NotFoundException('User not found');
+    // Dealer fields are ignored for other accounts
+    if (current.role === UserRole.DEALER) {
+      Object.assign(
+        patch,
+        dealerProfilePatch(dealer, current, (url) => this.s3Service.isUploadIn(`avatars/${userId}`, url)),
+      );
+    }
+    if (Object.keys(patch).length > 0) {
+      await this.userRepository.update(userId, patch);
+    }
     const user = await this.findById(userId);
     if (!user) throw new NotFoundException('User not found');
     return user;

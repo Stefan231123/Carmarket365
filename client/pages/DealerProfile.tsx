@@ -127,7 +127,7 @@ export default function DealerProfile() {
           <div className="flex flex-col items-center text-center max-w-3xl mx-auto gap-4">
             <div className="h-24 w-24 rounded-2xl overflow-hidden bg-white border border-zinc-100 flex items-center justify-center">
               {dealer.dealerLogoUrl ? (
-                <img src={dealer.dealerLogoUrl} alt={name} className="h-full w-full object-cover" />
+                <img src={dealer.dealerLogoUrl} alt={name} className="h-full w-full object-contain" />
               ) : (
                 <Building2 className="h-10 w-10 text-muted-foreground" />
               )}

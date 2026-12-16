@@ -3063,6 +3063,7 @@ export const sqTranslations: TranslationStrings = {
 
     // Navigimi i skedave
     tabs: {
+      profile: 'Profili',
       overview: 'Përmbledhje',
       myListings: 'Shpaljet e Mia',
       inquiries: 'Pyetjet',
@@ -3089,22 +3090,22 @@ export const sqTranslations: TranslationStrings = {
       stats: {
         activeListings: {
           title: 'Shpaljet Aktive',
-          description: '+2 nga muaji i kaluar',
+          description: 'Aktualisht online',
           fromLastMonth: 'nga muaji i kaluar',
         },
         totalViews: {
           title: 'Shikimet Totale',
-          description: '+15% nga muaji i kaluar',
+          description: 'Gjithsej deri tani',
           fromLastMonth: 'nga muaji i kaluar',
         },
         inquiries: {
           title: 'Pyetjet',
-          description: '+7 nga dje',
+          description: 'Të dërguara përmes uebfaqes',
           fromYesterday: 'nga dje',
         },
         revenue: {
           title: 'Të Ardhurat',
-          description: '+12% nga muaji i kaluar',
+          description: 'Shpallje të shënuara si të shitura',
           fromLastMonth: 'nga muaji i kaluar',
         },
       },
@@ -3112,12 +3113,11 @@ export const sqTranslations: TranslationStrings = {
       // Seksioni i performancës
       performance: {
         title: 'Performanca Mujore',
-        description: 'Automjetet e shitura në muaj këtë vit',
+        description: 'Automjetet që keni shënuar si të shitura',
         conversionRate: 'Shkalla e konvertimit',
         monthlyData: {
-          january: 'Janar',
-          december: 'Dhjetor',
-          november: 'Nëntor',
+          thisMonth: 'Këtë muaj',
+          lastMonth: 'Muajin e kaluar',
           sold: 'të shitura',
         },
       },
@@ -3226,6 +3226,7 @@ export const sqTranslations: TranslationStrings = {
         replied: 'U përgjigj',
       },
       respondModal: {
+        error: 'Përgjigja nuk u dërgua. Provoni përsëri.',
         title: 'Përgjigju Pyetjes',
         description: 'Përgjigja juaj do t\'i dërgohet klientit me email.',
         from: 'Nga',
@@ -3248,7 +3249,7 @@ export const sqTranslations: TranslationStrings = {
       // Shpaljet popullore
       popularListings: {
         title: 'Shpaljet Popullore',
-        description: 'Shpaljet më të shikuara këtë muaj',
+        description: 'Shpalljet tuaja më të shikuara',
         views: 'shikimet',
         inquiries: 'pyetjet',
         noData: 'Nuk ka të dhëna për shpalljet',
@@ -3314,6 +3315,30 @@ export const sqTranslations: TranslationStrings = {
     footerMessage: 'Mjetet profesionale të shitësit - ',
     activeListingsCount: 'shpallje aktive',
     drivingYourSuccess: 'e shtyjnë suksesin tuaj',
+
+    // Profile tab
+    profile: {
+      title: 'Profili i tregtarit',
+      description: 'Blerësit e shohin këtë në faqen tuaj të tregtarit dhe në listën e tregtarëve.',
+      logo: 'Logo',
+      logoHint: 'JPG, PNG ose WebP, deri në 5 MB.',
+      uploadLogo: 'Ngarko logon',
+      changeLogo: 'Ndrysho logon',
+      removeLogo: 'Hiq logon',
+      businessName: 'Emri i biznesit',
+      about: 'Rreth biznesit tuaj',
+      address: 'Adresa',
+      city: 'Qyteti',
+      phone: 'Telefoni',
+      website: 'Uebfaqja',
+      save: 'Ruaj profilin',
+      saving: 'Duke u ruajtur...',
+      saved: 'Profili u ruajt.',
+      saveError: 'Profili nuk u ruajt.',
+      loadError: 'Profili nuk mund të ngarkohej.',
+      badType: 'Zgjidhni një foto JPG, PNG ose WebP.',
+      tooLarge: 'Fotoja duhet të jetë më e vogël se 5 MB.',
+    },
   },
 
   // Paneli i Administratorit

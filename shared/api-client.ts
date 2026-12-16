@@ -118,6 +118,16 @@ export interface GoogleTokenResponse {
   select_by: string;
 }
 
+export interface DealerProfileFields {
+  dealerName?: string | null;
+  dealerDescription?: string | null;
+  dealerAddress?: string | null;
+  dealerCity?: string | null;
+  dealerPhoneNumber?: string | null;
+  dealerWebsite?: string | null;
+  dealerLogoUrl?: string | null;
+}
+
 class ApiClient {
   private baseUrl: string;
   private readonly isProduction: boolean;
@@ -681,6 +691,14 @@ class ApiClient {
     }
 
     return response.data?.createCarImage;
+  }
+
+  /** Count a listing view. The server skips the owner and repeat visits. */
+  async recordCarView(carId: string): Promise<void> {
+    await this.request(
+      `mutation RecordCarView($input: RecordCarViewInput!) { recordCarView(input: $input) { id } }`,
+      { input: { carId } },
+    );
   }
 
   async createCarInquiry(input: {
@@ -1345,6 +1363,52 @@ class ApiClient {
     const response = await this.request<{ getApprovedDealers: any[] }>(query);
     if (response.errors) throw new Error(response.errors[0].message);
     return response.data?.getApprovedDealers ?? [];
+  }
+
+  async getMyDealerProfile(): Promise<DealerProfileFields> {
+    const query = `
+      query GetMyDealerProfile {
+        getCurrentUser {
+          dealerName
+          dealerDescription
+          dealerAddress
+          dealerCity
+          dealerPhoneNumber
+          dealerWebsite
+          dealerLogoUrl
+        }
+      }
+    `;
+    const response = await this.request<{ getCurrentUser: DealerProfileFields }>(query);
+    if (response.errors) throw new Error(response.errors[0].message);
+    return response.data!.getCurrentUser;
+  }
+
+  /** Dealer accounts only. A field left out is unchanged; an empty string clears it. */
+  async updateMyDealerProfile(data: DealerProfileFields): Promise<DealerProfileFields> {
+    const mutation = `
+      mutation UpdateMyDealerProfile(
+        $dealerName: String, $dealerDescription: String, $dealerAddress: String, $dealerCity: String,
+        $dealerPhoneNumber: String, $dealerWebsite: String, $dealerLogoUrl: String
+      ) {
+        updateMyProfile(
+          dealerName: $dealerName, dealerDescription: $dealerDescription, dealerAddress: $dealerAddress,
+          dealerCity: $dealerCity, dealerPhoneNumber: $dealerPhoneNumber, dealerWebsite: $dealerWebsite,
+          dealerLogoUrl: $dealerLogoUrl
+        ) {
+          dealerName
+          dealerDescription
+          dealerAddress
+          dealerCity
+          dealerPhoneNumber
+          dealerWebsite
+          dealerLogoUrl
+        }
+      }
+    `;
+    const response = await this.request<{ updateMyProfile: DealerProfileFields }>(mutation, data);
+    if (response.errors) throw new Error(response.errors[0].message);
+    return response.data!.updateMyProfile;
   }
 
   async updateMyProfile(data: { firstName?: string; lastName?: string; phone?: string; avatarUrl?: string }): Promise<any> {
