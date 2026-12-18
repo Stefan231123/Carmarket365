@@ -49,6 +49,14 @@ export class AuthResolver {
    * token. It identifies itself with a header; requests from it skip the CAPTCHA
    * check. Brute force is still bounded by the 5/min auth rate limiter.
    */
+  /**
+   * The returned user's private fields (email, phone…) only resolve for the
+   * viewer on req.user. No auth guard runs on sign-in, so set it here.
+   */
+  private setViewer(req: Request | undefined, user: unknown): void {
+    if (req) (req as any).user = user;
+  }
+
   private isTrustedMobileClient(req?: Request): boolean {
     const expected = process.env.MOBILE_APP_CLIENT || 'carmarket365-mobile';
     return req?.headers?.['x-app-client'] === expected;
@@ -67,6 +75,7 @@ export class AuthResolver {
     }
     const result = await this.authService.login(loginInput);
     this.setAuthCookie(ctx.res, result.access_token);
+    this.setViewer(ctx.req, result.user);
     return result;
   }
 
@@ -83,6 +92,7 @@ export class AuthResolver {
     }
     const result = await this.authService.register(registerInput);
     this.setAuthCookie(ctx.res, result.access_token);
+    this.setViewer(ctx.req, result.user);
     return result;
   }
 
@@ -93,10 +103,11 @@ export class AuthResolver {
     @Args('token') token: string,
     @Args('email') email: string,
     @Args('name', { nullable: true }) name: string | undefined,
-    @Context() ctx: { res: Response },
+    @Context() ctx: { req: Request; res: Response },
   ): Promise<AuthResponse> {
     const result = await this.authService.socialLogin(provider, token, email, name);
     this.setAuthCookie(ctx.res, result.access_token);
+    this.setViewer(ctx.req, result.user);
     return result;
   }
 

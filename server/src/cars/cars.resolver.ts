@@ -5,6 +5,7 @@ import { Car } from './car.entity';
 import { CarsService } from './cars.service';
 import { CreateCarInput, UpdateCarInput, CarFilterInput } from './dto/car.input';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
+import { OptionalJwtAuthGuard } from '../auth/guards/optional-jwt-auth.guard';
 import { RolesGuard } from '../auth/guards/roles.guard';
 import { Roles } from '../auth/decorators/roles.decorator';
 import { ApprovedDealerGuard } from '../auth/guards/approved-dealer.guard';
@@ -25,6 +26,7 @@ export class CarsResolver {
   }
 
   @Query(() => Car, { name: 'getCarById', description: 'Get a single car listing by ID' })
+  @UseGuards(OptionalJwtAuthGuard) // identifies the owner so they see their own contact email
   async getCarById(@Args('id') id: string): Promise<Car> {
     return this.carsService.findById(id);
   }

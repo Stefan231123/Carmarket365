@@ -1,3 +1,4 @@
+import { listingContactPrivate } from '../common/graphql/private-field';
 import { Entity, PrimaryGeneratedColumn, Column, ManyToOne, CreateDateColumn, UpdateDateColumn, JoinColumn, OneToMany } from 'typeorm';
 import { ObjectType, Field, ID, Int, Float, registerEnumType } from '@nestjs/graphql';
 import { User } from '../users/user.entity';
@@ -303,7 +304,7 @@ export class Car {
   @Column({ nullable: true })
   contactPhone?: string;
 
-  @Field({ nullable: true })
+  @Field({ nullable: true, middleware: [listingContactPrivate] })
   @Column({ nullable: true })
   contactEmail?: string;
 

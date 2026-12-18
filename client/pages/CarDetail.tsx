@@ -138,7 +138,6 @@ export default function CarDetail() {
 
   const sellerName = car.seller?.dealerName || car.seller?.name || t('carDetail.seller.privateSeller');
   const sellerPhone = car.contactPhone || car.seller?.dealerPhoneNumber;
-  const sellerEmail = car.contactEmail || car.seller?.email;
   const isDealer = car.seller?.dealerName != null;
   const dealerAddress = car.seller?.dealerAddress;
   const dealerCity = car.seller?.dealerCity;
@@ -265,7 +264,6 @@ export default function CarDetail() {
     dealerInfo: {
       name: sellerName,
       phone: sellerPhone,
-      email: sellerEmail,
       verified: isDealer,
     },
     images: imageUrls,

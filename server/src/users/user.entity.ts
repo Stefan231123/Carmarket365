@@ -1,3 +1,4 @@
+import { userPrivate } from '../common/graphql/private-field';
 import { Entity, PrimaryGeneratedColumn, Column, OneToMany, CreateDateColumn, UpdateDateColumn } from 'typeorm';
 import { ObjectType, Field, ID, registerEnumType } from '@nestjs/graphql';
 import { Car } from '../cars/car.entity';
@@ -27,14 +28,14 @@ export class User {
   @PrimaryGeneratedColumn('uuid')
   id: string;
 
-  @Field()
+  @Field({ nullable: true, middleware: [userPrivate] })
   @Column({ unique: true })
   email: string;
 
   @Column({ nullable: true })
   password?: string; // Hidden from GraphQL, nullable for OAuth users
 
-  @Field({ nullable: true })
+  @Field({ nullable: true, middleware: [userPrivate] })
   @Column({ nullable: true, default: 'local' })
   authProvider?: string; // 'local' | 'google'
 
@@ -46,7 +47,7 @@ export class User {
   @Column({ nullable: true })
   lastName?: string;
 
-  @Field({ nullable: true })
+  @Field({ nullable: true, middleware: [userPrivate] })
   @Column({ nullable: true })
   phone?: string;
 
@@ -62,11 +63,11 @@ export class User {
   })
   role: UserRole;
 
-  @Field()
+  @Field({ nullable: true, middleware: [userPrivate] })
   @Column({ default: true })
   isActive: boolean;
 
-  @Field()
+  @Field({ nullable: true, middleware: [userPrivate] })
   @Column({ default: false })
   isEmailVerified: boolean;
 
@@ -82,31 +83,31 @@ export class User {
   @Column({ nullable: true })
   expoPushToken?: string; // Mobile Expo push token — internal, never exposed via GraphQL
 
-  @Field({ nullable: true })
+  @Field({ nullable: true, middleware: [userPrivate] })
   @Column({ nullable: true })
   lastLoginAt?: Date;
 
-  @Field({ nullable: true })
+  @Field({ nullable: true, middleware: [userPrivate] })
   @Column({ nullable: true })
   languagePreference?: string; // mk, sq, en, etc.
 
-  @Field({ nullable: true })
+  @Field({ nullable: true, middleware: [userPrivate] })
   @Column({ nullable: true })
   countryPreference?: string;
 
-  @Field({ nullable: true })
+  @Field({ nullable: true, middleware: [userPrivate] })
   @Column({ nullable: true })
   cookieConsent?: boolean;
 
-  @Field({ nullable: true })
+  @Field({ nullable: true, middleware: [userPrivate] })
   @Column({ nullable: true })
   cookieConsentAt?: Date;
 
-  @Field()
+  @Field({ nullable: true, middleware: [userPrivate] })
   @Column({ default: false })
   marketingEmailsEnabled: boolean;
 
-  @Field()
+  @Field({ nullable: true, middleware: [userPrivate] })
   @Column({ default: false })
   smsNotificationsEnabled: boolean;
 
@@ -115,11 +116,11 @@ export class User {
   @Column({ nullable: true })
   dealerName?: string;
 
-  @Field({ nullable: true })
+  @Field({ nullable: true, middleware: [userPrivate] })
   @Column({ nullable: true })
   dealerBusinessNumber?: string;
 
-  @Field({ nullable: true })
+  @Field({ nullable: true, middleware: [userPrivate] })
   @Column({ nullable: true })
   dealerLicenseNumber?: string;
 
@@ -188,11 +189,11 @@ export class User {
   @OneToMany(() => Car, car => car.seller)
   cars: Car[];
 
-  @Field(() => [SavedCar])
+  @Field(() => [SavedCar], { nullable: true, middleware: [userPrivate] })
   @OneToMany(() => SavedCar, savedCar => savedCar.user)
   savedCars: SavedCar[];
 
-  @Field(() => [SearchAlert])
+  @Field(() => [SearchAlert], { nullable: true, middleware: [userPrivate] })
   @OneToMany(() => SearchAlert, searchAlert => searchAlert.user)
   searchAlerts: SearchAlert[];
 
@@ -200,7 +201,7 @@ export class User {
   @CreateDateColumn()
   createdAt: Date;
 
-  @Field()
+  @Field({ nullable: true, middleware: [userPrivate] })
   @UpdateDateColumn()
   updatedAt: Date;
 
@@ -209,13 +210,13 @@ export class User {
   dealerApprovedAt?: Date;
 
   // Computed field for full name
-  @Field({ nullable: true })
-  get name(): string {
+  @Field(() => String, { nullable: true })
+  get name(): string | null {
     if (this.firstName && this.lastName) {
       return `${this.firstName} ${this.lastName}`;
     }
     if (this.firstName) return this.firstName;
     if (this.lastName) return this.lastName;
-    return this.dealerName || this.email;
+    return this.dealerName || null;
   }
 }

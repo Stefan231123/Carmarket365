@@ -1289,6 +1289,8 @@ class ApiClient {
           description
           isAvailable
           quickSale
+          contactEmail
+          contactPhone
           images {
             id
             url
@@ -1298,7 +1300,6 @@ class ApiClient {
           seller {
             id
             name
-            email
             dealerName
             dealerPhoneNumber
           }

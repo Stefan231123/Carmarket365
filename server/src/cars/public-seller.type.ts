@@ -1,5 +1,6 @@
 import { ObjectType, Field, ID } from '@nestjs/graphql';
 import { UserRole, DealerStatus } from '../users/user.entity';
+import { userPrivate } from '../common/graphql/private-field';
 
 @ObjectType({ description: 'Public-safe subset of a seller/dealer profile, exposed on car listings' })
 export class PublicSeller {
@@ -9,10 +10,12 @@ export class PublicSeller {
   @Field({ nullable: true })
   name?: string;
 
-  @Field()
+  // Account email and personal phone: owner or admin only (see userPrivate).
+  // Buyers reach sellers through the listing's contactPhone or Messages.
+  @Field({ nullable: true, middleware: [userPrivate] })
   email: string;
 
-  @Field({ nullable: true })
+  @Field({ nullable: true, middleware: [userPrivate] })
   phone?: string;
 
   @Field({ nullable: true })
