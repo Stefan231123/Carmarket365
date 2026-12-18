@@ -22,15 +22,61 @@ export class AuthService {
     private readonly crmService: CrmService,
   ) {}
 
+  /**
+   * Failed password attempts per email. The mobile app can't run reCAPTCHA, so
+   * per-IP throttling is the only other brake on login; this stops guessing
+   * against one account spread across many addresses.
+   */
+  private readonly failedLogins = new Map<string, { count: number; since: number }>();
+  private static readonly LOCKOUT_ATTEMPTS = 10;
+  private static readonly LOCKOUT_WINDOW_MS = 15 * 60 * 1000;
+
+  private assertNotLockedOut(key: string): void {
+    const entry = this.failedLogins.get(key);
+    if (!entry) return;
+    if (Date.now() - entry.since > AuthService.LOCKOUT_WINDOW_MS) {
+      this.failedLogins.delete(key);
+      return;
+    }
+    if (entry.count >= AuthService.LOCKOUT_ATTEMPTS) {
+      throw new UnauthorizedException('Too many failed attempts. Try again in 15 minutes or reset your password.');
+    }
+  }
+
+  private recordFailedLogin(key: string): void {
+    const now = Date.now();
+    if (this.failedLogins.size > 10000) {
+      for (const [k, v] of this.failedLogins) {
+        if (now - v.since > AuthService.LOCKOUT_WINDOW_MS) this.failedLogins.delete(k);
+      }
+    }
+    const entry = this.failedLogins.get(key);
+    if (!entry || now - entry.since > AuthService.LOCKOUT_WINDOW_MS) {
+      this.failedLogins.set(key, { count: 1, since: now });
+    } else {
+      entry.count += 1;
+    }
+  }
+
   async login(loginInput: LoginInput): Promise<AuthResponse> {
+    const key = loginInput.email.trim().toLowerCase();
+    this.assertNotLockedOut(key);
+
     const user = await this.usersService.findByEmail(loginInput.email);
     if (!user) {
+      this.recordFailedLogin(key);
       throw new UnauthorizedException('Invalid credentials');
     }
 
     const isPasswordValid = await this.usersService.validatePassword(user, loginInput.password);
     if (!isPasswordValid) {
+      this.recordFailedLogin(key);
       throw new UnauthorizedException('Invalid credentials');
+    }
+    this.failedLogins.delete(key);
+
+    if (!user.isActive) {
+      throw new UnauthorizedException('This account has been suspended. Contact info@carmarket365.com.');
     }
 
     const access_token = this.generateJwtToken(user);
@@ -152,6 +198,12 @@ export class AuthService {
         const payload = ticket.getPayload();
         if (!payload || !payload.email) {
           throw new Error('Invalid Google token payload');
+        }
+        // Google can issue tokens for addresses it hasn't verified (e.g. some
+        // Workspace domains); trusting those would let anyone sign in to an
+        // existing account by its email.
+        if (payload.email_verified !== true) {
+          throw new Error('Google email not verified');
         }
         verifiedEmail = payload.email;
         verifiedName = payload.name || name;

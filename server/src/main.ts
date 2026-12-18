@@ -7,6 +7,7 @@ import { SentryExceptionFilter } from './common/sentry/sentry-exception.filter';
 import cookieParser from 'cookie-parser';
 import session from 'express-session';
 import helmet from 'helmet';
+import { allowedOrigins } from './common/security/allowed-origins';
 import 'reflect-metadata';
 
 // Initialize Sentry before anything else (only if DSN is configured)
@@ -18,18 +19,7 @@ async function bootstrap() {
   const logger = new Logger('Bootstrap');
   
   // Enable CORS for frontend
-  const corsOrigins = [
-    'http://localhost:8081', // Vite dev server
-    'http://localhost:3000', // Next.js dev server (for future migration)
-    'http://192.168.0.249:8081', // Mobile access
-    'https://www.carmarket365.com', // Production frontend
-    'https://carmarket365.com', // Production frontend (without www)
-  ];
-
-  // Add additional production frontend URLs if available
-  if (process.env.CORS_ORIGIN) {
-    corsOrigins.push(...process.env.CORS_ORIGIN.split(','));
-  }
+  const corsOrigins = allowedOrigins();
 
   app.enableCors({
     origin: corsOrigins,
