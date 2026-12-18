@@ -8,20 +8,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { 
-  Phone, 
-  Mail, 
-  MapPin, 
-  Clock, 
-  MessageCircle,
-  Send,
-  CheckCircle,
-  Car,
-  Euro,
-  Users,
-  ArrowLeft,
-  HeadphonesIcon
-} from "lucide-react";
+import { Mail, MessageCircle, Send, CheckCircle, Car, Euro, Users, ArrowLeft, HeadphonesIcon } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 
 export default function ContactUs() {
@@ -119,104 +106,19 @@ export default function ContactUs() {
             </CardContent>
           </Card>
 
-          {/* Contact Methods */}
-          <div className="grid md:grid-cols-2 gap-6 mb-8">
-            <Card className="border-zinc-100 rounded-2xl">
-              <CardHeader>
-                <div className="flex items-center gap-3">
-                  <Phone className="h-5 w-5 text-primary" />
-                  <CardTitle className="text-lg">{t('contact.phoneSupport.title')}</CardTitle>
-                </div>
-              </CardHeader>
-              <CardContent>
-                <div className="space-y-3">
-                  <div>
-                    <div className="font-medium">{t('contact.phoneSupport.salesDepartment')}</div>
-                    <div className="text-muted-foreground">+389 2 123 456</div>
-                  </div>
-                  <div>
-                    <div className="font-medium">{t('contact.phoneSupport.customerService')}</div>
-                    <div className="text-muted-foreground">+389 2 123 457</div>
-                  </div>
-                  <div>
-                    <div className="font-medium">{t('contact.phoneSupport.financingDepartment')}</div>
-                    <div className="text-muted-foreground">+389 2 123 458</div>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-
-            <Card className="border-zinc-100 rounded-2xl">
-              <CardHeader>
-                <div className="flex items-center gap-3">
-                  <Mail className="h-5 w-5 text-primary" />
-                  <CardTitle className="text-lg">{t('contact.emailSupport.title')}</CardTitle>
-                </div>
-              </CardHeader>
-              <CardContent>
-                <div className="space-y-3">
-                  <div>
-                    <div className="font-medium">{t('contact.emailSupport.generalInquiries')}</div>
-                    <div className="text-muted-foreground">info@carmarket365.com</div>
-                  </div>
-                  <div>
-                    <div className="font-medium">{t('contact.emailSupport.salesQuestions')}</div>
-                    <div className="text-muted-foreground">sales@carmarket365.com</div>
-                  </div>
-                  <div>
-                    <div className="font-medium">{t('contact.emailSupport.support')}</div>
-                    <div className="text-muted-foreground">support@carmarket365.com</div>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-
-            <Card className="border-zinc-100 rounded-2xl">
-              <CardHeader>
-                <div className="flex items-center gap-3">
-                  <Clock className="h-5 w-5 text-primary" />
-                  <CardTitle className="text-lg">{t('contact.businessHours.title')}</CardTitle>
-                </div>
-              </CardHeader>
-              <CardContent>
-                <div className="space-y-3">
-                  <div className="flex justify-between">
-                    <span className="font-medium">{t('contact.businessHours.mondayFriday')}</span>
-                    <span className="text-muted-foreground">{t('contact.businessHours.timeRange.mondayFriday')}</span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span className="font-medium">{t('contact.businessHours.saturday')}</span>
-                    <span className="text-muted-foreground">{t('contact.businessHours.timeRange.saturday')}</span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span className="font-medium">{t('contact.businessHours.sunday')}</span>
-                    <span className="text-muted-foreground">{t('contact.businessHours.timeRange.sunday')}</span>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-
-            <Card className="border-zinc-100 rounded-2xl">
-              <CardHeader>
-                <div className="flex items-center gap-3">
-                  <MapPin className="h-5 w-5 text-primary" />
-                  <CardTitle className="text-lg">{t('contact.officeLocation.title')}</CardTitle>
-                </div>
-              </CardHeader>
-              <CardContent>
-                <div className="space-y-3">
-                  <div>
-                    <div className="font-medium">{t('contact.officeLocation.address.street')}</div>
-                    <div className="text-muted-foreground">{t('contact.officeLocation.address.city')}</div>
-                    <div className="text-muted-foreground">{t('contact.officeLocation.address.country')}</div>
-                  </div>
-                  <Button variant="outline" className="w-full rounded-full">
-                    {t('contact.officeLocation.getDirections')}
-                  </Button>
-                </div>
-              </CardContent>
-            </Card>
-          </div>
+          {/* Contact */}
+          <Card className="mb-8 border-zinc-100 rounded-2xl">
+            <CardHeader>
+              <div className="flex items-center gap-3">
+                <Mail className="h-5 w-5 text-primary" />
+                <CardTitle className="text-lg">{t('contact.emailSupport.title')}</CardTitle>
+              </div>
+            </CardHeader>
+            <CardContent>
+              <div className="font-medium">{t('contact.emailSupport.generalInquiries')}</div>
+              <a href="mailto:info@carmarket365.com" className="text-primary hover:underline">info@carmarket365.com</a>
+            </CardContent>
+          </Card>
 
           {/* Contact Form */}
           <Card className="mb-8 border-zinc-100 rounded-2xl">
@@ -411,28 +313,6 @@ export default function ContactUs() {
               </CardContent>
             </Card>
 
-            {/* Urgent Support */}
-            <Card className="border-blue-200 bg-blue-50 rounded-2xl">
-              <CardContent className="pt-6">
-                <div className="text-center">
-                  <h3 className="font-semibold text-blue-900 mb-2">{t('contact.urgentSupport.title')}</h3>
-                  <p className="text-sm text-blue-700 mb-4">
-                    {t('contact.urgentSupport.message')}
-                  </p>
-                  <div className="flex flex-col sm:flex-row gap-3 justify-center">
-                    <Button onClick={handleBackToHome} variant="outline" className="bg-white rounded-full">
-                      {t('contact.urgentSupport.browseCars')}
-                    </Button>
-                    <Button 
-                      onClick={() => window.location.href = 'tel:+49-30-123-HELP'}
-                      className="bg-blue-700 text-white hover:bg-blue-800 rounded-full"
-                    >
-                      {t('contact.urgentSupport.callNow')}
-                    </Button>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
         </div>
       </div>
     </div>

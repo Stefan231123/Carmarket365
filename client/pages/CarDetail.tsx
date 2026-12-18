@@ -284,7 +284,7 @@ export default function CarDetail() {
   };
 
   const formatMileage = (mileage: number) => {
-    return new Intl.NumberFormat('en-US').format(mileage);
+    return new Intl.NumberFormat('de-DE').format(mileage);
   };
 
   const handleFavoriteClick = () => {
@@ -335,7 +335,7 @@ export default function CarDetail() {
     <div className="min-h-screen bg-muted/30">
       <SEO
         title={`${carData.year} ${carData.make} ${carData.model}`}
-        description={`${carData.year} ${carData.make} ${carData.model} - ${carData.mileage.toLocaleString()} km, ${carData.fuelType}, ${carData.transmission}. ${carData.price.toLocaleString()} EUR on CarMarket365.`}
+        description={`${carData.year} ${carData.make} ${carData.model} - ${carData.mileage.toLocaleString('de-DE')} km, ${carData.fuelType}, ${carData.transmission}. ${carData.price.toLocaleString()} EUR on CarMarket365.`}
         canonical={`/cars/${car.id}`}
         ogImage={imageUrls[0]}
         ogType="product"

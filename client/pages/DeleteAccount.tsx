@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useGoogleReCaptcha } from "react-google-recaptcha-v3";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -13,26 +14,21 @@ import { apiClient } from "@shared/api-client";
 export default function DeleteAccount() {
   const navigate = useNavigate();
   const { t } = useTranslation();
+  const { executeRecaptcha } = useGoogleReCaptcha();
   const { user, isAuthenticated, logout } = useSafeAuth();
   const [email, setEmail] = useState("");
   const [reason, setReason] = useState("");
   const [submitted, setSubmitted] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [requestError, setRequestError] = useState("");
   const [deleting, setDeleting] = useState(false);
   const [deleted, setDeleted] = useState(false);
   const [error, setError] = useState("");
 
   // Logged-in user: delete account directly via API
   const handleDeleteLoggedIn = async () => {
-    const confirmed = window.confirm(
-      "Are you sure you want to permanently delete your account and ALL associated data? This action cannot be undone."
-    );
-    if (!confirmed) return;
-
-    // Double confirmation
-    const doubleConfirm = window.confirm(
-      "FINAL WARNING: This will permanently delete your account, all your listings, images, favorites, and messages. Are you absolutely sure?"
-    );
-    if (!doubleConfirm) return;
+    if (!window.confirm(t('deleteAccount.confirmFirst'))) return;
+    if (!window.confirm(t('deleteAccount.confirmFinal'))) return;
 
     setDeleting(true);
     setError("");
@@ -40,22 +36,44 @@ export default function DeleteAccount() {
       await apiClient.deleteMyAccount();
       setDeleted(true);
       await logout();
-    } catch (err) {
-      setError("Failed to delete account. Please try again or contact support@carmarket365.com");
+    } catch {
+      setError(t('deleteAccount.deleteFailed'));
       setDeleting(false);
     }
   };
 
-  // Not logged in: submit email-based deletion request
-  const handleSubmitRequest = (e: React.FormEvent) => {
+  // Not logged in: send the request to info@ through the contact form service
+  const handleSubmitRequest = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!email) return;
-    setSubmitted(true);
+    setSending(true);
+    setRequestError("");
+    try {
+      const captchaToken = executeRecaptcha ? await executeRecaptcha('contact') : undefined;
+      await apiClient.sendContactMessage({
+        name: email,
+        email,
+        subject: 'Account deletion request',
+        inquiryType: 'account-deletion',
+        message: `Please delete the CarMarket365 account registered to ${email} and all associated data.${reason ? `\n\nReason: ${reason}` : ''}`,
+      }, captchaToken);
+      setSubmitted(true);
+    } catch {
+      setRequestError(t('deleteAccount.requestFailed'));
+    } finally {
+      setSending(false);
+    }
   };
+
+  const contactEmail = (
+    <a href="mailto:info@carmarket365.com?subject=Account%20deletion%20request" className="text-primary hover:underline font-medium">
+      info@carmarket365.com
+    </a>
+  );
 
   return (
     <div className="min-h-screen bg-muted/30">
-      <SEO title="Delete Account & Data" canonical="/delete-account" />
+      <SEO title={t('deleteAccount.title')} canonical="/delete-account" />
 
       {/* Header */}
       <div className="bg-gradient-to-br from-red-500/10 to-orange-500/10 py-20">
@@ -63,15 +81,15 @@ export default function DeleteAccount() {
           <div className="flex justify-center mb-6">
             <Button variant="ghost" onClick={() => navigate('/')} className="bg-white/10 text-muted-foreground hover:bg-white/20 rounded-full px-6 py-2">
               <ArrowLeft className="h-4 w-4 mr-2" />
-              Back to Home
+              {t('deleteAccount.backToHome')}
             </Button>
           </div>
           <div className="text-center max-w-3xl mx-auto">
             <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-4">
-              Delete Account & Data
+              {t('deleteAccount.title')}
             </h1>
             <p className="text-lg text-muted-foreground">
-              Permanently delete your CarMarket365 account and all associated data.
+              {t('deleteAccount.subtitle')}
             </p>
           </div>
         </div>
@@ -85,20 +103,20 @@ export default function DeleteAccount() {
             <CardHeader>
               <CardTitle className="flex items-center gap-3 text-orange-900">
                 <AlertTriangle className="h-6 w-6 text-orange-600" />
-                What will be deleted
+                {t('deleteAccount.whatDeleted.title')}
               </CardTitle>
             </CardHeader>
             <CardContent>
               <ul className="text-sm text-orange-800 space-y-2">
-                <li>&#8226; Your account profile (name, email, phone number)</li>
-                <li>&#8226; All your vehicle listings and associated images</li>
-                <li>&#8226; Your saved favorites and search history</li>
-                <li>&#8226; All messages and inquiries</li>
-                <li>&#8226; Location data associated with your account</li>
-                <li>&#8226; Authentication tokens and login sessions</li>
+                <li>&#8226; {t('deleteAccount.whatDeleted.profile')}</li>
+                <li>&#8226; {t('deleteAccount.whatDeleted.listings')}</li>
+                <li>&#8226; {t('deleteAccount.whatDeleted.favorites')}</li>
+                <li>&#8226; {t('deleteAccount.whatDeleted.messages')}</li>
+                <li>&#8226; {t('deleteAccount.whatDeleted.location')}</li>
+                <li>&#8226; {t('deleteAccount.whatDeleted.sessions')}</li>
               </ul>
               <p className="text-sm text-orange-700 mt-4 font-medium">
-                This action is permanent and cannot be undone.
+                {t('deleteAccount.whatDeleted.permanent')}
               </p>
             </CardContent>
           </Card>
@@ -109,12 +127,12 @@ export default function DeleteAccount() {
               <CardContent className="pt-6">
                 <div className="text-center py-6">
                   <CheckCircle className="h-12 w-12 text-green-600 mx-auto mb-4" />
-                  <h3 className="text-xl font-semibold text-green-900 mb-2">Account Deleted</h3>
+                  <h3 className="text-xl font-semibold text-green-900 mb-2">{t('deleteAccount.deletedTitle')}</h3>
                   <p className="text-sm text-green-700 mb-6">
-                    Your account and all associated data have been permanently deleted.
+                    {t('deleteAccount.deletedText')}
                   </p>
                   <Button onClick={() => navigate('/')} className="rounded-full">
-                    Return to Home
+                    {t('deleteAccount.returnHome')}
                   </Button>
                 </div>
               </CardContent>
@@ -127,16 +145,16 @@ export default function DeleteAccount() {
               <CardHeader>
                 <CardTitle className="flex items-center gap-3 text-xl text-red-900">
                   <Trash2 className="h-6 w-6 text-red-600" />
-                  Delete your account
+                  {t('deleteAccount.deleteYourAccount')}
                 </CardTitle>
                 <CardDescription className="text-base">
-                  You are logged in as <strong className="text-foreground">{user.email}</strong>. You can delete your account and all data immediately.
+                  {t('deleteAccount.loggedInAs')} <strong className="text-foreground">{user.email}</strong>. {t('deleteAccount.loggedInText')}
                 </CardDescription>
               </CardHeader>
               <CardContent className="space-y-4">
                 {error && (
                   <div className="bg-red-50 border border-red-200 rounded-xl p-4 text-sm text-red-700">
-                    {error}
+                    {error} {contactEmail}
                   </div>
                 )}
                 <Button
@@ -150,79 +168,84 @@ export default function DeleteAccount() {
                   ) : (
                     <Trash2 className="h-4 w-4 mr-2" />
                   )}
-                  {deleting ? "Deleting account..." : "Permanently Delete My Account"}
+                  {deleting ? t('deleteAccount.deleting') : t('deleteAccount.deleteNow')}
                 </Button>
               </CardContent>
             </Card>
           )}
 
-          {/* Not logged-in: show login option + email form */}
+          {/* Not logged-in: show login option + request form */}
           {!deleted && !isAuthenticated && (
             <Card className="mb-8 border-zinc-100 rounded-2xl">
               <CardHeader>
                 <CardTitle className="flex items-center gap-3">
                   <Trash2 className="h-5 w-5 text-red-600" />
-                  Delete your account
+                  {t('deleteAccount.deleteYourAccount')}
                 </CardTitle>
                 <CardDescription>
-                  Choose one of the methods below to delete your account and data.
+                  {t('deleteAccount.chooseMethod')}
                 </CardDescription>
               </CardHeader>
               <CardContent className="space-y-6">
 
                 {/* Option 1: Log in first */}
                 <div>
-                  <h3 className="font-semibold mb-2">Option 1: Log in and delete instantly</h3>
+                  <h3 className="font-semibold mb-2">{t('deleteAccount.option1.title')}</h3>
                   <p className="text-sm text-muted-foreground mb-3">
-                    Sign in to your account to delete it immediately with all associated data.
+                    {t('deleteAccount.option1.text')}
                   </p>
                   <Button onClick={() => navigate('/signin')} variant="outline" className="rounded-full">
                     <LogIn className="h-4 w-4 mr-2" />
-                    Sign In to Delete Account
+                    {t('deleteAccount.option1.button')}
                   </Button>
                 </div>
 
-                {/* Option 2: Email form */}
+                {/* Option 2: Request form */}
                 <div className="border-t pt-6">
-                  <h3 className="font-semibold mb-2">Option 2: Submit a deletion request</h3>
+                  <h3 className="font-semibold mb-2">{t('deleteAccount.option2.title')}</h3>
                   <p className="text-sm text-muted-foreground mb-4">
-                    If you cannot access your account, enter your email below. We will verify and delete your account within 30 days.
+                    {t('deleteAccount.option2.text')}
                   </p>
 
                   {submitted ? (
                     <div className="bg-green-50 border border-green-200 rounded-xl p-6 text-center">
                       <CheckCircle className="h-10 w-10 text-green-600 mx-auto mb-3" />
-                      <h3 className="font-semibold text-green-900 mb-2">Request Submitted</h3>
+                      <h3 className="font-semibold text-green-900 mb-2">{t('deleteAccount.option2.sentTitle')}</h3>
                       <p className="text-sm text-green-700">
-                        We have received your deletion request for <strong>{email}</strong>. Your account and all associated data will be deleted within 30 days. You will receive a confirmation email once complete.
+                        {t('deleteAccount.option2.sentText')} <strong>{email}</strong>
                       </p>
                     </div>
                   ) : (
                     <form onSubmit={handleSubmitRequest} className="space-y-4">
                       <div>
-                        <label className="block text-sm font-medium mb-1">Email address associated with your account *</label>
+                        <label className="block text-sm font-medium mb-1">{t('deleteAccount.option2.emailLabel')} *</label>
                         <Input
                           type="email"
                           required
-                          placeholder="your@email.com"
+                          placeholder={t('deleteAccount.option2.emailPlaceholder')}
                           value={email}
                           onChange={(e) => setEmail(e.target.value)}
                           className="rounded-xl"
                         />
                       </div>
                       <div>
-                        <label className="block text-sm font-medium mb-1">Reason for deletion (optional)</label>
+                        <label className="block text-sm font-medium mb-1">{t('deleteAccount.option2.reasonLabel')}</label>
                         <Textarea
-                          placeholder="Let us know why you're leaving (optional)"
+                          placeholder={t('deleteAccount.option2.reasonPlaceholder')}
                           value={reason}
                           onChange={(e) => setReason(e.target.value)}
                           className="rounded-xl"
                           rows={3}
                         />
                       </div>
-                      <Button type="submit" variant="destructive" className="w-full rounded-full h-12">
-                        <Trash2 className="h-4 w-4 mr-2" />
-                        Submit Deletion Request
+                      {requestError && (
+                        <div className="bg-red-50 border border-red-200 rounded-xl p-4 text-sm text-red-700">
+                          {requestError} {contactEmail}
+                        </div>
+                      )}
+                      <Button type="submit" variant="destructive" className="w-full rounded-full h-12" disabled={sending}>
+                        {sending ? <Loader2 className="h-4 w-4 mr-2 animate-spin" /> : <Trash2 className="h-4 w-4 mr-2" />}
+                        {t('deleteAccount.option2.submit')}
                       </Button>
                     </form>
                   )}
@@ -230,9 +253,9 @@ export default function DeleteAccount() {
 
                 {/* Option 3: Email directly */}
                 <div className="border-t pt-6">
-                  <h3 className="font-semibold mb-2">Option 3: Contact us directly</h3>
+                  <h3 className="font-semibold mb-2">{t('deleteAccount.option3.title')}</h3>
                   <p className="text-sm text-muted-foreground">
-                    Email <a href="mailto:support@carmarket365.com" className="text-primary hover:underline font-medium">support@carmarket365.com</a> with the subject "Account Deletion Request" and include the email associated with your account.
+                    {t('deleteAccount.option3.text')} {contactEmail}
                   </p>
                 </div>
               </CardContent>
@@ -242,15 +265,15 @@ export default function DeleteAccount() {
           {/* Data retention info */}
           <Card className="border-zinc-100 rounded-2xl">
             <CardHeader>
-              <CardTitle className="text-lg">Data Retention Policy</CardTitle>
+              <CardTitle className="text-lg">{t('deleteAccount.retention.title')}</CardTitle>
             </CardHeader>
             <CardContent>
               <ul className="text-sm text-muted-foreground space-y-2">
-                <li>&#8226; Direct account deletions (logged-in users) are processed <strong>immediately</strong>.</li>
-                <li>&#8226; Email-based deletion requests are processed within <strong>30 days</strong>.</li>
-                <li>&#8226; Anonymized analytics data may be retained for service improvement.</li>
-                <li>&#8226; Legal records required by law may be retained for the minimum required period.</li>
-                <li>&#8226; Backup copies are purged within 90 days.</li>
+                <li>&#8226; {t('deleteAccount.retention.immediate')}</li>
+                <li>&#8226; {t('deleteAccount.retention.requests')}</li>
+                <li>&#8226; {t('deleteAccount.retention.analytics')}</li>
+                <li>&#8226; {t('deleteAccount.retention.legal')}</li>
+                <li>&#8226; {t('deleteAccount.retention.backups')}</li>
               </ul>
             </CardContent>
           </Card>

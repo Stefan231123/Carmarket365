@@ -114,7 +114,7 @@ export function FilterChips({ filters, onRemoveFilter, onClearAll, className = '
     if (filters.mileageMin && filters.mileageMin > 0) {
       chips.push({
         key: 'mileageMin',
-        label: `${t('advancedSearch.mileageFrom')}: ${filters.mileageMin.toLocaleString()} km`,
+        label: `${t('advancedSearch.mileageFrom')}: ${filters.mileageMin.toLocaleString('de-DE')} km`,
         removable: true
       });
     }
@@ -122,7 +122,7 @@ export function FilterChips({ filters, onRemoveFilter, onClearAll, className = '
     if (filters.mileageMax && filters.mileageMax < 300000) {
       chips.push({
         key: 'mileageMax',
-        label: `${t('advancedSearch.mileageTo')}: ${filters.mileageMax.toLocaleString()} km`,
+        label: `${t('advancedSearch.mileageTo')}: ${filters.mileageMax.toLocaleString('de-DE')} km`,
         removable: true
       });
     }
@@ -184,7 +184,7 @@ export function FilterChips({ filters, onRemoveFilter, onClearAll, className = '
     if (filters.numberOfSeats && filters.numberOfSeats !== 'any') {
       chips.push({
         key: 'numberOfSeats',
-        label: `${t('advancedSearch.seats')}: ${filters.numberOfSeats}`,
+        label: `${t('sell.fields.seats')}: ${filters.numberOfSeats}`, // advancedSearch.seats holds the seat-count options, not a label
         removable: true
       });
     }

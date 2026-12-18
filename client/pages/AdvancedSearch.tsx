@@ -1452,7 +1452,7 @@ export default function AdvancedSearch() {
                       <SelectContent>
                         <SelectItem value="0">0 {getAdvancedSearchText('labels.km', 'km')}</SelectItem>
                         {mileageRanges.slice(1).map(mileage => (
-                          <SelectItem key={mileage} value={mileage.toString()}>{mileage.toLocaleString()} {getAdvancedSearchText('labels.km', 'km')}</SelectItem>
+                          <SelectItem key={mileage} value={mileage.toString()}>{mileage.toLocaleString('de-DE')} {getAdvancedSearchText('labels.km', 'km')}</SelectItem>
                         ))}
                       </SelectContent>
                     </Select>
@@ -1477,7 +1477,7 @@ export default function AdvancedSearch() {
                       <SelectContent>
                         {mileageRanges.map(mileage => (
                           <SelectItem key={mileage} value={mileage.toString()}>
-                            {mileage === 400000 ? getAdvancedSearchText('labels.mileage300kPlus', '300,000+ km') : `${mileage.toLocaleString()} ${getAdvancedSearchText('labels.km', 'km')}`}
+                            {mileage === 400000 ? getAdvancedSearchText('labels.mileage300kPlus', '300,000+ km') : `${mileage.toLocaleString('de-DE')} ${getAdvancedSearchText('labels.km', 'km')}`}
                           </SelectItem>
                         ))}
                       </SelectContent>

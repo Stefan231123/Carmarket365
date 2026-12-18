@@ -206,7 +206,7 @@ export function MessengerWidget() {
             ) : showCompose ? (
               <>
                 {conversations.length > 0 && (
-                  <button onClick={() => setComposeDismissed(true)} aria-label="Back to conversations" className="p-1 hover:bg-white/10 rounded-full">
+                  <button onClick={() => setComposeDismissed(true)} aria-label={t('messenger.backToConversations')} className="p-1 hover:bg-white/10 rounded-full">
                     <ChevronLeft className="h-5 w-5" />
                   </button>
                 )}
@@ -218,7 +218,7 @@ export function MessengerWidget() {
               <>
                 <MessageSquare className="h-5 w-5" />
                 <span className="font-semibold flex-1 text-sm">{t("messenger.title")}</span>
-                <button onClick={() => navigate("/messages")} aria-label="Open full messages" className="p-1 hover:bg-white/10 rounded-full">
+                <button onClick={() => navigate("/messages")} aria-label={t('messenger.openFullMessages')} className="p-1 hover:bg-white/10 rounded-full">
                   <Maximize2 className="h-4 w-4" />
                 </button>
               </>
