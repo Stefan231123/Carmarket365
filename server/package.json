@@ -90,5 +90,9 @@
     "ts-jest": "^29.4.12",
     "ts-node": "^10.9.2",
     "typescript": "^5.9.2"
+  },
+  "overrides": {
+    "@graphql-tools/utils": "^12.1.0",
+    "ws@^8": "^8.23.3"
   }
 }
