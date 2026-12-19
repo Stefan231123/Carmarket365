@@ -27,6 +27,7 @@ import { POPULAR_MAKE_NAMES, POPULAR_MOTORCYCLE_MAKES, POPULAR_TRUCK_MAKES } fro
 import { useFavorites } from "@/hooks/useFavorites";
 import { ContactCarModal } from "@/components/ContactCarModal";
 import { useTranslation } from "@/hooks/useTranslation";
+import { VehicleSpecTranslator } from '@/utils/vehicleSpecTranslations';
 import { SEO } from "@/components/SEO";
 
 interface CarFilterParams {
@@ -84,6 +85,7 @@ interface CarFilterParams {
 
 export default function BrowseCars() {
   const { t } = useTranslation();
+  const specs = useMemo(() => new VehicleSpecTranslator(t), [t]);
   const navigate = useNavigate();
   const location = useLocation();
   const [searchQuery, setSearchQuery] = useState("");
@@ -678,11 +680,11 @@ placeholder={t('browseCars.filters.anyLocation')}
                               </div>
                               <div className="flex items-center gap-2">
                                 <Fuel className="h-4 w-4 text-green-600" />
-<span>{car.fuelType || t('browseCars.carCard.gasoline')}</span>
+<span>{car.fuelType ? specs.translateFuelType(car.fuelType) : t('browseCars.carCard.gasoline')}</span>
                               </div>
                               <div className="flex items-center gap-2">
                                 <Calendar className="h-4 w-4 text-purple-600" />
-<span>{car.transmission || t('browseCars.carCard.automatic')}</span>
+<span>{car.transmission ? specs.translateTransmission(car.transmission) : t('browseCars.carCard.automatic')}</span>
                               </div>
                               <div className="flex items-center gap-2">
                                 <MapPin className="h-4 w-4 text-red-600" />

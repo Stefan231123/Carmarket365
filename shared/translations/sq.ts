@@ -1418,7 +1418,7 @@ export const sqTranslations: TranslationStrings = {
     // Faqja e Pyetjeve të Shpeshta
     faq: {
       title: 'Pyetje të shpeshta',
-      subtitle: 'Gjeni përgjigje për pyetjet e zakonshme rreth blerjes, shitjes, financimit dhe përdorimit të CarMarket365.',
+      subtitle: 'Gjeni përgjigje për pyetjet e zakonshme rreth blerjes, shitjes, sigurisë dhe përdorimit të CarMarket365.',
       searchPlaceholder: 'Kërkoni në pyetjet e shpeshta...',
       browseByCategory: 'Shfletoni sipas kategorisë',
       allQuestions: 'Të gjitha pyetjet',
@@ -1437,7 +1437,7 @@ export const sqTranslations: TranslationStrings = {
         browseByCategory: 'Shfletoni sipas kategorisë',
         browseDescription: 'Zgjidhni një kategori për të gjetur pyetje dhe përgjigje relevante.',
         allQuestions: 'Të gjitha pyetjet',
-        commonQuestionsAbout: 'Pyetje të shpeshta rreth',
+        commonQuestionsAbout: 'Pyetje të shpeshta:',
         noResultsFound: 'Nuk u gjetën rezultate',
         noResultsText: 'Provoni të kërkoni me fjalë kyçe të tjera ose shfletoni sipas kategorisë.',
         clearSearch: 'Pastro kërkimin',
@@ -1452,74 +1452,86 @@ export const sqTranslations: TranslationStrings = {
       },
       faqCategories: [
         {
-          id: 'buying',
-          name: 'Blerja e makinave',
-          icon: 'Car',
-          color: 'bg-blue-100 text-blue-600',
-          faqs: [
+          "id": "buying",
+          "name": "Blerja e makinës",
+          "icon": "Car",
+          "color": "bg-blue-100 text-blue-600",
+          "faqs": [
             {
-              question: 'Si mund të gjej makina në CarMarket365?',
-              answer: 'Mund të kërkoni makina duke përdorur formularin e kërkimit në faqen kryesore ose në faqen "Shfleto makinat". Filtroni sipas markës, modelit, vitit, çmimit, vendndodhjes dhe shumë më tepër.'
+              "question": "Si të gjej një makinë?",
+              "answer": "Përdorni kërkimin në faqen kryesore ose „Shfleto makinat“. Mund të filtroni sipas markës, modelit, çmimit, vitit, kilometrazhit, karburantit dhe vendndodhjes, ndërsa „Kërkimi i avancuar“ ofron edhe më shumë opsione."
             },
             {
-              question: 'A janë të gjitha shpalljet të verifikuara?',
-              answer: 'Po, të gjitha shpalljet në CarMarket365 janë të verifikuara. Bëjmë kontrolle për të gjithë dilerët dhe shitësit privatë.'
+              "question": "A janë të verifikuara shpalljet?",
+              "answer": "Çdo diler e shqyrtojmë dhe e miratojmë para se të mund të publikojë. Shpalljet private nuk i kontrollojmë paraprakisht, por shpalljet e raportuara dhe të dyshimta i heqim. Gjithmonë kontrolloni makinën dhe dokumentet para se të paguani."
             },
             {
-              question: 'A mund të caktoj një provë drejtimi?',
-              answer: 'Sigurisht! Mund ta caktoni një provë drejtimi drejtpërdrejt nga faqja me detajet e makinës. Kontaktoni shitësin për të rënë dakord për kohën dhe vendin.'
+              "question": "Si ta kontaktoj shitësin?",
+              "answer": "Në faqen e makinës mund ta telefononi shitësin ose t’i dërgoni mesazh përmes CarMarket365. Për të dërguar mesazh duhet të jeni të kyçur."
+            },
+            {
+              "question": "A shet CarMarket365 makina?",
+              "answer": "Jo. CarMarket365 është platformë shpalljesh. Çmimi, pagesa dhe dorëzimi i makinës merren vesh drejtpërdrejt mes blerësit dhe shitësit."
             }
           ]
         },
         {
-          id: 'selling',
-          name: 'Shitja e makinave',
-          icon: 'DollarSign',
-          color: 'bg-green-100 text-green-600',
-          faqs: [
+          "id": "selling",
+          "name": "Shitja e makinës",
+          "icon": "Euro",
+          "color": "bg-green-100 text-green-600",
+          "faqs": [
             {
-              question: 'Si të publikoj një shpallje për makinën time?',
-              answer: 'Përdorni formularin "Shit makinën" për të krijuar një shpallje. Do t\'ju duhen detaje të automjetit, fotografi, informacion mbi gjendjen dhe të dhëna kontakti.'
+              "question": "Si të publikoj një shpallje?",
+              "answer": "Kyçuni dhe klikoni „Shit makinën“. Plotësoni të dhënat e automjetit, shtoni fotografi dhe çmimin. Shpallja shfaqet menjëherë pas publikimit."
             },
             {
-              question: 'A ka tarifë për të publikuar një shpallje?',
-              answer: 'Shpalljet bazë janë falas për shitësit privatë. Ne ofrojmë opsione premium me shikueshmëri të rritur për një tarifë të vogël.'
+              "question": "A paguhet publikimi i shpalljes?",
+              "answer": "Jo. Publikimi i një shpalljeje është falas si për shitësit privatë, ashtu edhe për dilerët."
             },
             {
-              question: 'Sa kohë duhet për të shitur një makinë?',
-              answer: 'Mesatarisht, makinat me çmim të drejtë dhe fotografi të mira shiten brenda 2-4 javëve.'
+              "question": "Si ta ndryshoj ose ta fshij shpalljen?",
+              "answer": "Në panelin tuaj, te „Shpalljet e mia“, mund ta redaktoni shpalljen, ta shënoni si të shitur ose ta fshini."
+            },
+            {
+              "question": "Çfarë është Shitja ekspres?",
+              "answer": "Nëse doni të shisni shpejt, regjistroni makinën te „Shitja ekspres“. Atë shpallje e shohin vetëm dilerët e miratuar, të cilët mund t’ju dërgojnë ofertë drejtpërdrejt."
             }
           ]
         },
         {
-          id: 'safety',
-          name: 'Siguria dhe mbrojtja',
-          icon: 'Shield',
-          color: 'bg-red-100 text-red-600',
-          faqs: [
+          "id": "safety",
+          "name": "Siguria",
+          "icon": "Shield",
+          "color": "bg-red-100 text-red-600",
+          "faqs": [
             {
-              question: 'Si të qëndroj i sigurt kur blej një makinë?',
-              answer: 'Takohuni në vende publike, merrni dikë me vete, verifikoni identitetin e shitësit dhe përdorni mënyra të sigurta pagese.'
+              "question": "Si të blej një makinë në mënyrë të sigurt?",
+              "answer": "Takohuni në vend publik, gjatë ditës. Kontrolloni lejen e qarkullimit dhe identitetin e shitësit, kërkoni historikun e servisit dhe, nëse mundeni, kontrolloni makinën te një mekanik. Mos paguani kurrë paraprakisht për një makinë që nuk e keni parë."
             },
             {
-              question: 'Çfarë të bëj nëse dyshoj për mashtrim?',
-              answer: 'Ndërprisni menjëherë komunikimin dhe raportojeni rastin te ekipi ynë i mbështetjes. Do të hetojmë dhe do të marrim masat e nevojshme.'
+              "question": "Çfarë të bëj nëse dyshoj për mashtrim?",
+              "answer": "Ndërprisni komunikimin dhe mos paguani asgjë. Na shkruani në info@carmarket365.com me lidhjen e shpalljes dhe ne do ta kontrollojmë."
             }
           ]
         },
         {
-          id: 'financing',
-          name: 'Financimi',
-          icon: 'Users',
-          color: 'bg-purple-100 text-purple-600',
-          faqs: [
+          "id": "account",
+          "name": "Profili dhe llogaria",
+          "icon": "Users",
+          "color": "bg-purple-100 text-purple-600",
+          "faqs": [
             {
-              question: 'A mund të marr financim përmes CarMarket365?',
-              answer: 'Po, bashkëpunojmë me disa institucione financiare për të ofruar opsione konkurruese financimi. Mund të merrni miratim paraprak online për pak minuta.'
+              "question": "Si të krijoj një profil?",
+              "answer": "Klikoni „Kyçu“ dhe regjistrohuni me email ose me llogarinë tuaj Google."
             },
             {
-              question: 'Çfarë vlerësimi krediti më duhet?',
-              answer: 'Punojmë me institucione që pranojnë vlerësime të ndryshme krediti, nga të shkëlqyera te të dobëta. Kërkesat ndryshojnë sipas institucionit.'
+              "question": "E harrova fjalëkalimin. Çfarë të bëj?",
+              "answer": "Në faqen e kyçjes klikoni „Fjalëkalim i harruar?“ dhe do t’ju dërgojmë një lidhje për të vendosur fjalëkalim të ri."
+            },
+            {
+              "question": "Si ta fshij llogarinë?",
+              "answer": "Në panel, te „Cilësimet“, zgjidhni „Fshi llogarinë“. Mund të dërgoni kërkesë edhe përmes faqes carmarket365.com/delete-account."
             }
           ]
         }
@@ -3834,98 +3846,14 @@ export const sqTranslations: TranslationStrings = {
       trustTransparencyDesc: 'Ne besojmë në çmimin e ndershëm, komunikimin e qartë dhe ndërtimin e marrëdhënieve afatgjata me klientët tanë.',
       customerFirst: 'Klienti i Parë',
       customerFirstDesc: 'Çdo vendim që marrim është i përqendruar rreth ofrimit të përvojës së mundshme më të mirë për klientët tanë.',
-      qualityAssurance: 'Sigurimi i Cilësisë',
-      qualityAssuranceDesc: 'Ne inspektojmë dhe verifikojmë në mënyrë rigoroze çdo automjet për të siguruar cilësi dhe besueshmëri.',
+      qualityAssurance: 'Tregtarë të verifikuar',
+      qualityAssuranceDesc: 'Çdo tregtar e shqyrtojmë dhe e miratojmë para se të publikojë shpallje, dhe heqim shpalljet e dyshimta.',
       innovation: 'Inovacion',
       innovationDesc: 'Ne përmirësojmë vazhdimisht platformën tonë me teknologjinë më të fundit për t\'ju shërbyer më mirë.',
     },
-    staticContent: {
-      team: [
-        {
-          name: 'Arben Hoxha',
-          role: 'Drejtues Ekzekutiv dhe Themelues',
-          bio: '15+ vjet në industrinë e automobilave. Dikur Nën-president në AutoNation.',
-          image: 'https://images.pexels.com/photos/3764984/pexels-photo-3764984.jpeg?auto=compress&cs=tinysrgb&w=300&h=300&fit=crop',
-          linkedin: '#'
-        },
-        {
-          name: 'Endrit Kastrati',
-          role: 'Drejtues i Teknologjisë',
-          bio: 'Ish-inxhinier i Tesla me ekspertizë në teknologjinë e automobilave.',
-          image: 'https://images.pexels.com/photos/110844/pexels-photo-110844.jpeg?auto=compress&cs=tinysrgb&w=300&h=300&fit=crop',
-          linkedin: '#'
-        },
-        {
-          name: 'Elona Basha',
-          role: 'Drejtuese e Suksesit të Klientëve',
-          bio: '10+ vjet në shërbimin e shkëlqyer ndaj klientëve dhe udhëheqjen e ekipit.',
-          image: 'https://images.pexels.com/photos/33419739/pexels-photo-33419739.jpeg?auto=compress&cs=tinysrgb&w=300&h=300&fit=crop',
-          linkedin: '#'
-        },
-        {
-          name: 'Florin Krasniqi',
-          role: 'Nën-president i Operacioneve',
-          bio: 'Ekspert i zinxhirit të furnizimit me përvojë në logjistikën e automobilave.',
-          image: 'https://images.pexels.com/photos/3764984/pexels-photo-3764984.jpeg?auto=compress&cs=tinysrgb&w=300&h=300&fit=crop',
-          linkedin: '#'
-        },
-      ],
-      milestones: [
-        {
-          year: '2009',
-          title: 'Themelimi i Kompanisë',
-          description: 'Filloi si një treg i vogël makinash të përdorura në Tiranë me një vizion për të revolucionarizuar blerjen e makinave.'
-        },
-        {
-          year: '2012',
-          title: 'Lançimi i Platformës Dixhitale',
-          description: 'Lancoi tregun tonë të parë në linjë, duke e bërë blerjen e makinave më të arritshme.'
-        },
-        {
-          year: '2015',
-          title: 'Partneri i 500-të i Shitësit',
-          description: 'Arriti një gur kilometrik të madh duke u bashkuar me shitësin tonë të 500-të të verifikuar.'
-        },
-        {
-          year: '2018',
-          title: 'Zgjerimi Kombëtar',
-          description: 'Zgjeroi operacionet për t\'u shërbyer klientëve në të gjithë Shqipërinë dhe vendet fqinje.'
-        },
-        {
-          year: '2020',
-          title: 'Lançimi i Aplikacionit Mobil',
-          description: 'Prezantoi aplikacionin tonë mobil, duke e bërë blerjen e makinave edhe më të përshtatshme.'
-        },
-        {
-          year: '2023',
-          title: '50,000 Makina të Shitura',
-          description: 'Festoi ndihmën e mbi 45,000 klientëve për të gjetur automjetin e tyre të përkryer.'
-        },
-      ],
-      awards: [
-        {
-          title: 'Tregu Më i Mirë i Automobilave 2023',
-          organization: 'Çmimet e Zgjedhjes së Konsumatorëve',
-          year: '2023',
-          description: 'I njohur për shërbimin e jashtëzakonshëm ndaj klientëve dhe inovacionin e platformës'
-        },
-        {
-          title: 'Startup-i më i Shpejtë në Rritje',
-          organization: 'Çmimet e Inovacionit në Teknologji',
-          year: '2022',
-          description: 'I pranuar për rritjen e shpejtë dhe zgjerimin e tregut'
-        },
-        {
-          title: 'Shkelqim në Shërbimin ndaj Klientëve',
-          organization: 'Çmimet e Industrisë së Automobilave',
-          year: '2023',
-          description: 'I nderuar për kënaqësinë e jashtëzakonshme të klientëve dhe mbështetjen'
-        },
-      ]
-    },
     content: {
       heroTitle: 'Rreth CarMarket365',
-      heroSubtitle: 'Jemi në një mision për ta bërë blerjen dhe shitjen e makinave të thjeshtë, transparente dhe të këndshme. Që nga 2009, kemi qenë duke lidhur blerësit dhe shitësit me besim dhe inovacion.',
+      heroSubtitle: 'Jemi në një mision për ta bërë blerjen dhe shitjen e makinave të thjeshtë, transparente dhe të këndshme. Lidhim blerësit dhe shitësit në Maqedoni dhe në rajon me besim dhe inovacion.',
       missionTitle: 'Misioni Ynë',
       missionContent: 'Të revolucionarizojmë përvojën e blerjes dhe shitjes së makinave duke ofruar një platformë transparente, të besueshme dhe miqësore që lidh njerëzit me automjetin e tyre të përkryer.',
       missionDescription: 'Ne besojmë se çdokush meriton qasje në transport të besueshëm dhe çmime të drejta, pa stres dhe pasiguri që tradicionalisht shoqërohet me blerjen e makinave.',
@@ -3941,7 +3869,7 @@ export const sqTranslations: TranslationStrings = {
       awardsTitle: 'Çmime dhe Njohje',
       awardsDescription: 'Jemi krenarë që jemi njohur nga udhëheqësit e industrisë për inovacionin dhe shërbimin tonë',
       ctaTitle: 'Gati të Bashkoheni me Udhëtimin Tonë?',
-      ctaDescription: 'Nëse jeni duke kërkuar për makinën tuaj të ardhshme ose doni të jeni pjesë e ekipit tonë, do të donim të dëgjonim prej jush.',
+      ctaDescription: 'Nëse kërkoni makinën tuaj të ardhshme ose doni të shisni makinën tuaj, ne jemi këtu për ju.',
       joinTeam: 'Bashkohuni me Ekipin Tonë',
       contactUs: 'Na Kontaktoni',
       browseCars: 'Shfleto Makinat',
@@ -4106,7 +4034,7 @@ export const sqTranslations: TranslationStrings = {
 
   faq: {
     title: 'Pyetje të Shpeshta',
-    subtitle: 'Gjeni përgjigje për pyetjet e zakonshme rreth blerjes, shitjes, financimit dhe përdorimit të CarMarket365.',
+    subtitle: 'Gjeni përgjigje për pyetjet e zakonshme rreth blerjes, shitjes, sigurisë dhe përdorimit të CarMarket365.',
     searchPlaceholder: 'Kërkoni në pyetjet e shpeshta...',
     browseByCategory: 'Shfletoni sipas Kategorisë',
     allQuestions: 'Të Gjitha Pyetjet',
