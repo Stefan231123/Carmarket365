@@ -25,20 +25,25 @@ enum AlertFrequency {
 }
 
 type AuthResponse {
-  access_token: String!
+  access_token: String @deprecated(reason: "Use httpOnly cookie instead")
   user: User!
 }
 
+"""A car listing on the marketplace"""
 type Car {
   acceptsTradeIn: Boolean!
   allowTestDrive: Boolean!
+  bodyType: String
   city: String
+  co2Emissions: Int
   color: String
   condition: CarCondition!
   contactEmail: String
   contactPhone: String
+  coolingType: String
   countryCode: String
   createdAt: DateTime!
+  cylinders: String
   description: String
   doors: Int
   drivetrain: DrivetrainType
@@ -47,8 +52,12 @@ type Car {
   favoriteCount: Int!
   featuredUntil: DateTime
   features: [String!]!
+  flagReason: String
+  flaggedAt: DateTime
   fuelConsumption: Float
   fuelType: FuelType!
+  fullServiceHistory: Boolean
+  hadAccident: String
   horsePower: Int
   id: ID!
   images: [CarImage!]!
@@ -58,34 +67,46 @@ type Car {
   isAvailable: Boolean!
   isCertified: Boolean!
   isFeatured: Boolean!
+  isFlagged: Boolean!
   lastPriceUpdate: DateTime
   latitude: Float
+  licenseClass: String
   licensePlate: String
   location: String!
   longitude: Float
   make: String!
   mileage: Int!
   model: String!
+  nonSmokingVehicle: Boolean
+  numberOfGears: Int
   originalPrice: Float
+  paintWorkType: String
+  previousOwners: Int
   price: Float!
   priceNegotiable: Boolean
   quickSale: Boolean
   region: String
   safetyFeatures: [String!]!
   seats: Int
+
+  """Public-safe seller profile (see PublicSeller type for excluded fields)"""
   seller: PublicSeller!
   soldAt: DateTime
+  starterType: String
   transmission: TransmissionType!
   updatedAt: DateTime!
+  upholsteryType: String
   variant: String
   vehicleType: VehicleType!
   viewCount: Int!
   views: [CarView!]!
   vin: String
   warrantyMonths: Float
+  weight: Int
   year: Int!
 }
 
+"""Vehicle condition category"""
 enum CarCondition {
   CERTIFIED
   DAMAGED
@@ -94,22 +115,58 @@ enum CarCondition {
 }
 
 input CarFilterInput {
+  acceptsTradeIn: Boolean
+  allowTestDrive: Boolean
+  bodyType: String
   color: String
   condition: CarCondition
+  coolingType: String
   countryCode: String
+  cylinders: String
+  doors: Int
+  drivetrain: DrivetrainType
+  emissionClass: String
+  features: [String!]
   fuelType: FuelType
+  fullServiceHistory: Boolean
+  hadAccident: String
+  hasWarranty: Boolean
+  ids: [String!]
+  interiorColor: String
   isAvailable: Boolean
   isCertified: Boolean
   isFeatured: Boolean
+  licenseClass: String
   location: String
   make: String
+  maxCo2Emissions: Int
+  maxEngineSize: Int
+  maxFuelConsumption: Float
+  maxHorsePower: Int
   maxMileage: Int
+  maxPreviousOwners: Int
   maxPrice: Float
+  maxWeight: Int
   maxYear: Int
+  minEngineSize: Int
+  minFuelConsumption: Float
+  minHorsePower: Int
+  minMileage: Int
   minPrice: Float
   minYear: Int
   model: String
+  nonSmokingVehicle: Boolean
+  numberOfGears: Int
+  paintWorkType: String
+  priceNegotiable: Boolean
+  quickSale: Boolean
+  safetyFeatures: [String!]
+  seats: Int
+  sellerId: String
+  sellerType: String
+  starterType: String
   transmission: TransmissionType
+  upholsteryType: String
   vehicleType: VehicleType
 }
 
@@ -169,6 +226,21 @@ type CarViewStats {
   uniqueViews: Int!
 }
 
+"""A message thread between a buyer and a seller"""
+type Conversation {
+  buyer: PublicSeller!
+  car: Car
+  createdAt: DateTime!
+  id: ID!
+  lastMessageAt: DateTime!
+  messages: [Message!]
+  seller: PublicSeller!
+
+  """Unread messages for the requesting user"""
+  unreadCount: Int!
+  updatedAt: DateTime!
+}
+
 input CreateCarImageInput {
   caption: String
   carId: String!
@@ -177,39 +249,57 @@ input CreateCarImageInput {
   isPrimary: Boolean! = false
   mimeType: String
   sortOrder: Int! = 0
+  thumbnailUrl: String
   url: String!
 }
 
 input CreateCarInput {
   acceptsTradeIn: Boolean
   allowTestDrive: Boolean
+  bodyType: String
   city: String
+  co2Emissions: Int
   color: String
   condition: CarCondition
   contactEmail: String
   contactPhone: String
+  coolingType: String
   countryCode: String
+  cylinders: String
   description: String
   doors: Int
   drivetrain: DrivetrainType
+  emissionClass: String
   engineSize: Int
   features: [String!]
+  fuelConsumption: Float
   fuelType: FuelType!
+  fullServiceHistory: Boolean
+  hadAccident: String
   horsePower: Int
   interiorColor: String
+  licenseClass: String
   location: String!
   make: String!
   mileage: Int!
   model: String!
+  nonSmokingVehicle: Boolean
+  numberOfGears: Int
+  paintWorkType: String
+  previousOwners: Int
   price: Float!
   priceNegotiable: Boolean
   quickSale: Boolean
   safetyFeatures: [String!]
   seats: Int
+  starterType: String
   transmission: TransmissionType!
+  upholsteryType: String
   variant: String
   vehicleType: VehicleType
   vin: String
+  warrantyMonths: Int
+  weight: Int
   year: Int!
 }
 
@@ -234,6 +324,7 @@ A date-time string at UTC, such as 2019-12-03T09:54:33Z, compliant with the date
 """
 scalar DateTime
 
+"""Dealer verification status"""
 enum DealerStatus {
   APPROVED
   PENDING
@@ -241,6 +332,7 @@ enum DealerStatus {
   SUSPENDED
 }
 
+"""Drivetrain configuration"""
 enum DrivetrainType {
   AWD
   FOUR_WD
@@ -248,6 +340,7 @@ enum DrivetrainType {
   RWD
 }
 
+"""Engine fuel type"""
 enum FuelType {
   CNG
   DIESEL
@@ -298,35 +391,129 @@ input LoginInput {
   password: String!
 }
 
+"""A single message within a conversation"""
+type Message {
+  content: String!
+  createdAt: DateTime!
+  id: ID!
+  isRead: Boolean!
+  sender: PublicSeller!
+}
+
 type Mutation {
   addToSavedListings(carId: String!): User!
+
+  """Change the current user's password (requires current password)."""
+  changePassword(currentPassword: String!, newPassword: String!): Boolean!
   clearUserSavedCars: Boolean!
+
+  """Create a new car listing. Requires authentication."""
   createCar(input: CreateCarInput!): Car!
   createCarImage(input: CreateCarImageInput!): CarImage!
-  createCarInquiry(input: CreateCarInquiryInput!): CarInquiry!
+  createCarInquiry(captchaToken: String, input: CreateCarInquiryInput!): CarInquiry!
   createSearchAlert(input: CreateSearchAlertInput!): SearchAlert!
+
+  """Delete a car listing. Only the owner or admin can delete."""
   deleteCar(id: String!): Boolean!
   deleteCarImage(id: String!): Boolean!
   deleteCarInquiry(id: String!): Boolean!
+
+  """
+  Permanently delete your account and all associated data (GDPR Art. 17 - Right to Erasure).
+  """
+  deleteMyAccount: Boolean!
   deleteSearchAlert(id: String!): Boolean!
+
+  """Flag a listing for review with a reason."""
   flagListing(carId: String!, reason: String!): Car!
-  login(input: LoginInput!): AuthResponse!
-  recordCarView(input: RecordCarViewInput!): CarView!
-  register(input: RegisterInput!): AuthResponse!
+
+  """Authenticate with email and password. Sets httpOnly cookie."""
+  login(captchaToken: String, input: LoginInput!): AuthResponse!
+
+  """Logout and clear authentication cookie."""
+  logout: Boolean!
+
+  """
+  Mark all messages in a conversation as read; returns how many were updated
+  """
+  markConversationRead(conversationId: String!): Int!
+
+  """
+  Count a listing view. Returns null for the owner, whose views are not counted.
+  """
+  recordCarView(input: RecordCarViewInput!): CarView
+
+  """Register a new user or dealer account. Requires reCAPTCHA."""
+  register(captchaToken: String, input: RegisterInput!): AuthResponse!
   removeFromSavedListings(carId: String!): User!
   reorderCarImages(carId: String!, imageOrders: [ImageOrderInput!]!): [CarImage!]!
-  requestPasswordReset(email: String!): Boolean!
-  resetPassword(email: String!, newPassword: String!, token: String!): Boolean!
+  requestPasswordReset(captchaToken: String, email: String!): Boolean!
+  resendVerificationEmail(email: String!): Boolean!
+  resetPassword(captchaToken: String, email: String!, newPassword: String!, token: String!): Boolean!
+
+  """
+  Admin: immediately run the unread-message email job (bypasses the 6h wait). Returns emails sent.
+  """
+  runUnreadNotifications(maxAgeMinutes: Int = 0): Int!
   saveCar(carId: String!): SavedCar!
-  sendContactMessage(email: String!, inquiryType: String!, message: String!, name: String!, phone: String, subject: String!): Boolean!
+
+  """Store the current user's Expo push token for mobile notifications."""
+  savePushToken(expoPushToken: String!): Boolean!
+  sendContactMessage(captchaToken: String, email: String!, inquiryType: String!, message: String!, name: String!, phone: String, subject: String!): Boolean!
+
+  """Send a message to an existing conversation"""
+  sendMessage(content: String!, conversationId: String!): Message!
+
+  """Set or clear featured placement on a listing. Admin only."""
+  setCarFeatured(id: String!, isFeatured: Boolean!): Car!
+
+  """Login or register via Google OAuth."""
   socialLogin(email: String!, name: String, provider: String!, token: String!): AuthResponse!
+
+  """Start (or resume) a conversation about a listing with a first message"""
+  startConversation(carId: String!, content: String!): Conversation!
+
+  """
+  Subscribe an email to mobile app launch notifications via Resend Audiences.
+  """
+  subscribeToMobileApp(email: String!): Boolean!
   toggleSearchAlert(id: String!): SearchAlert!
+
+  """Remove flag from a listing."""
+  unflagListing(carId: String!): Car!
   unsaveCar(carId: String!): Boolean!
+
+  """Update a car listing. Only the owner or admin can update."""
   updateCar(id: String!, input: UpdateCarInput!): Car!
   updateCarImage(id: String!, input: UpdateCarImageInput!): CarImage!
+
+  """Update a car image URL after re-watermarking. Admin only."""
+  updateCarImageUrl(id: String!, thumbnailUrl: String, url: String!): CarImage!
   updateCarInquiry(id: String!, input: UpdateCarInquiryInput!): CarInquiry!
+
+  """Record cookie / analytics consent decision for the authenticated user."""
+  updateCookieConsent(accepted: Boolean!): User!
+
+  """
+  Approve, reject or suspend a dealer. Only approved dealers see express-sale listings.
+  """
+  updateDealerStatus(status: DealerStatus!, userId: String!): User!
+
+  """Update the authenticated user's language and country preference."""
+  updateLanguagePreference(countryCode: String, languageCode: String!): User!
+
+  """Update marketing communication preferences."""
+  updateMarketingPreferences(marketingEmails: Boolean!, smsNotifications: Boolean!): User!
+
+  """
+  Update the current user's profile. Dealer fields apply to dealer accounts only.
+  """
+  updateMyProfile(avatarUrl: String, dealerAddress: String, dealerCity: String, dealerDescription: String, dealerLogoUrl: String, dealerName: String, dealerPhoneNumber: String, dealerWebsite: String, firstName: String, lastName: String, phone: String): User!
   updateSearchAlert(id: String!, input: UpdateSearchAlertInput!): SearchAlert!
+
+  """Activate or suspend a user account."""
   updateUserStatus(status: String!, userId: String!): User!
+  verifyEmail(email: String!, token: String!): Boolean!
 }
 
 type PopularCar {
@@ -337,6 +524,29 @@ type PopularCar {
 type PopularSavedCar {
   carId: String!
   saveCount: Int!
+}
+
+"""
+Public-safe profile of an approved dealer, listed in the dealer directory
+"""
+type PublicDealer {
+  createdAt: DateTime!
+  dealerAddress: String
+  dealerCity: String
+  dealerCountry: String
+  dealerDescription: String
+  dealerLogoUrl: String
+  dealerName: String
+  dealerPhoneNumber: String
+  dealerPostalCode: String
+  dealerRegion: String
+  dealerServices: [String!]!
+  dealerStatus: DealerStatus
+  dealerWebsite: String
+  dealerWorkingHours: [String!]!
+  firstName: String
+  id: ID!
+  lastName: String
 }
 
 """Public-safe subset of a seller/dealer profile, exposed on car listings"""
@@ -356,7 +566,7 @@ type PublicSeller {
   dealerStatus: DealerStatus
   dealerWebsite: String
   dealerWorkingHours: [String!]!
-  email: String!
+  email: String
   id: ID!
   name: String
   phone: String
@@ -364,28 +574,76 @@ type PublicSeller {
 }
 
 type Query {
+  """Export all personal data (GDPR Art. 20 - Right to Data Portability)."""
+  exportMyData: JSON!
   getActiveSearchAlerts: [SearchAlert!]!
+
+  """Dashboard statistics: users, listings, views, inquiries."""
   getAdminStats: AdminStats!
   getAlertsByFrequency(frequency: AlertFrequency!): [SearchAlert!]!
+
+  """Get all car images for bulk re-watermarking. Admin only."""
+  getAllCarImages: [CarImage!]!
+
+  """Get all supported car makes (reference data)"""
+  getAllCarMakes: [String!]!
+
+  """Get all supported models for a car make (reference data)"""
+  getAllCarModels(make: String!): [String!]!
+
+  """List all car listings with seller info. Admin only."""
   getAllListings: [Car!]!
+
+  """List all users (limited to 100). Admin only."""
   getAllUsers: [User!]!
+
+  """List all approved dealers visible to the public."""
+  getApprovedDealers: [PublicDealer!]!
+
+  """Get a single car listing by ID"""
   getCarById(id: String!): Car!
   getCarImageById(id: String!): CarImage!
   getCarImages(carId: String!): [CarImage!]!
   getCarInquiries(carId: String!): [CarInquiry!]!
   getCarInquiryById(id: String!): CarInquiry!
+
+  """Get distinct car makes available in the marketplace"""
   getCarMakes: [String!]!
+
+  """Get distinct models for a specific car make"""
   getCarModels(make: String!): [String!]!
   getCarSaveCount(carId: String!): Int!
   getCarViewStats(carId: String!): CarViewStats!
   getCarViews(carId: String!): [CarView!]!
+
+  """Browse available car listings with optional filters"""
   getCars(filters: CarFilterInput): [Car!]!
+
+  """Get all available listings for a specific make"""
   getCarsByMake(make: String!): [Car!]!
+
+  """A single conversation with its messages (participants only)"""
+  getConversation(id: String!): Conversation!
+
+  """Get the currently authenticated user."""
   getCurrentUser: User!
+
+  """Get express/quick sale listings (dealer-only visibility)"""
+  getExpressSaleOpportunities: [Car!]!
+
+  """Get featured/promoted car listings"""
   getFeaturedCars(limit: Int! = 10): [Car!]!
   getInquiryStats(carId: String): InquiryStats!
   getMostSavedCars(limit: Int! = 10): [PopularSavedCar!]!
+
+  """Conversations the current user participates in"""
+  getMyConversations: [Conversation!]!
+
+  """Get all listings for the current user (including quickSale)"""
+  getMyListings: [Car!]!
   getPopularCars(limit: Int! = 10): [PopularCar!]!
+
+  """Recent platform activity feed (registrations, listings, inquiries)."""
   getRecentActivity: [RecentActivity!]!
   getRecentCarViews(limit: Int! = 50): [CarView!]!
   getRecentInquiries(limit: Int! = 20): [CarInquiry!]!
@@ -393,13 +651,24 @@ type Query {
   getSearchAlertById(id: String!): SearchAlert!
   getSearchAlertStats: SearchAlertStats!
   getSellerInquiries: [CarInquiry!]!
+
+  """Real-time system health: CPU, memory, DB connections, response time."""
   getSystemHealth: SystemHealth!
+
+  """Total unread messages across all conversations"""
+  getUnreadMessageCount: Int!
+
+  """Get a user by ID. Users can only view their own profile."""
   getUserById(id: String!): User!
   getUserInquiries: [CarInquiry!]!
   getUserSavedCars: [SavedCar!]!
   getUserSearchAlerts: [SearchAlert!]!
+
+  """User growth metrics: new users today/week/month, growth rate."""
   getUserStats: UserStats!
   getUserViewHistory(limit: Int! = 20): [CarView!]!
+
+  """List all users. Admin only."""
   getUsers: [User!]!
   isCarSaved(carId: String!): Boolean!
 }
@@ -490,6 +759,7 @@ type SystemHealth {
   status: String!
 }
 
+"""Transmission/gearbox type"""
 enum TransmissionType {
   AUTOMATIC
   CVT
@@ -510,33 +780,50 @@ input UpdateCarImageInput {
 input UpdateCarInput {
   acceptsTradeIn: Boolean
   allowTestDrive: Boolean
+  bodyType: String
   city: String
+  co2Emissions: Int
   color: String
   condition: CarCondition
   contactEmail: String
   contactPhone: String
+  coolingType: String
   countryCode: String
+  cylinders: String
   description: String
   doors: Int
   drivetrain: DrivetrainType
+  emissionClass: String
   engineSize: Int
   features: [String!]
+  fuelConsumption: Float
   fuelType: FuelType
+  fullServiceHistory: Boolean
+  hadAccident: String
   horsePower: Int
   interiorColor: String
   isAvailable: Boolean
+  licenseClass: String
   location: String
   make: String
   mileage: Int
   model: String
+  nonSmokingVehicle: Boolean
+  numberOfGears: Int
+  paintWorkType: String
+  previousOwners: Int
   price: Float
   priceNegotiable: Boolean
   safetyFeatures: [String!]
   seats: Int
+  starterType: String
   transmission: TransmissionType
+  upholsteryType: String
   variant: String
   vehicleType: VehicleType
   vin: String
+  warrantyMonths: Int
+  weight: Int
   year: Int
 }
 
@@ -552,10 +839,13 @@ input UpdateSearchAlertInput {
   name: String
 }
 
+"""A registered user, dealer, or admin account"""
 type User {
   authProvider: String
   avatarUrl: String
   cars: [Car!]!
+  cookieConsent: Boolean
+  cookieConsentAt: DateTime
   countryPreference: String
   createdAt: DateTime!
   dealerAddress: String
@@ -576,24 +866,25 @@ type User {
   dealerStatus: DealerStatus
   dealerWebsite: String
   dealerWorkingHours: [String!]!
-  email: String!
+  email: String
   firstName: String
   id: ID!
-  isActive: Boolean!
-  isEmailVerified: Boolean!
+  isActive: Boolean
+  isEmailVerified: Boolean
   languagePreference: String
   lastLoginAt: DateTime
   lastName: String
-  marketingEmailsEnabled: Boolean!
+  marketingEmailsEnabled: Boolean
   name: String
   phone: String
   role: UserRole!
-  savedCars: [SavedCar!]!
-  searchAlerts: [SearchAlert!]!
-  smsNotificationsEnabled: Boolean!
-  updatedAt: DateTime!
+  savedCars: [SavedCar!]
+  searchAlerts: [SearchAlert!]
+  smsNotificationsEnabled: Boolean
+  updatedAt: DateTime
 }
 
+"""User account role"""
 enum UserRole {
   ADMIN
   DEALER
@@ -609,6 +900,7 @@ type UserStats {
   userGrowthRate: Float!
 }
 
+"""Vehicle body type classification"""
 enum VehicleType {
   CAR
   CONVERTIBLE

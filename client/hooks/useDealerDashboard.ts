@@ -224,7 +224,8 @@ export const useExpressSaleOpportunities = () => {
       seller: {
         id: l.seller?.id || '',
         name: l.seller?.name || l.seller?.dealerName || '',
-        email: l.seller?.email || '',
+        // The seller's account email is private; Express Sale sellers share a contact email on the listing.
+        email: l.contactEmail || '',
       },
       interestedDealers: [],
     }));

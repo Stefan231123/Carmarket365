@@ -221,7 +221,7 @@ export class MessagingService {
       }
 
       const ok = await this.emailService
-        .sendNewMessageEmail(group.recipient.email, group.recipient.name, group.carTitle, group.conversationId, group.ids.length)
+        .sendNewMessageEmail(group.recipient.email, group.recipient.name || '', group.carTitle, group.conversationId, group.ids.length)
         .catch((err) => {
           this.logger.warn(`Failed to send unread-message email: ${err.message}`);
           return false;
