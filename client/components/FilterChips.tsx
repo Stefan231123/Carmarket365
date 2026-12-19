@@ -11,6 +11,8 @@ interface FilterChipsProps {
   onRemoveFilter: (filterKey: string, value?: string) => void;
   onClearAll: () => void;
   className?: string;
+  /** Translates a stored option value (e.g. "DIESEL", "Black") into the visible label. */
+  optionLabel?: (field: string, value: string) => string | undefined;
 }
 
 interface FilterChip {
@@ -20,7 +22,7 @@ interface FilterChip {
   removable: boolean;
 }
 
-export function FilterChips({ filters, onRemoveFilter, onClearAll, className = '' }: FilterChipsProps) {
+export function FilterChips({ filters, onRemoveFilter, onClearAll, className = '', optionLabel }: FilterChipsProps) {
   const { t, currentLanguage } = useTranslation();
   const equipLang: EquipmentLang = (['en', 'mk', 'sq'].includes(currentLanguage) ? currentLanguage : 'en') as EquipmentLang;
 
@@ -57,7 +59,7 @@ export function FilterChips({ filters, onRemoveFilter, onClearAll, className = '
       filters.fuelTypes.forEach((fuelType) => {
         chips.push({
           key: 'fuelTypes',
-          label: `${t('advancedSearch.fuelType')}: ${t(`vehicleData.fuelTypes.${fuelType}`, fuelType)}`,
+          label: `${t('advancedSearch.fuelType')}: ${optionLabel?.('fuelType', fuelType) ?? fuelType}`,
           value: fuelType,
           removable: true
         });
@@ -176,7 +178,7 @@ export function FilterChips({ filters, onRemoveFilter, onClearAll, className = '
     if (filters.gear && filters.gear !== 'any') {
       chips.push({
         key: 'gear',
-        label: `${t('advancedSearch.transmission')}: ${t(`vehicleData.transmissions.${filters.gear}`, filters.gear)}`,
+        label: `${t('advancedSearch.transmission')}: ${optionLabel?.('gear', filters.gear) ?? filters.gear}`,
         removable: true
       });
     }
@@ -193,7 +195,7 @@ export function FilterChips({ filters, onRemoveFilter, onClearAll, className = '
     if (filters.seller && filters.seller !== 'any') {
       chips.push({
         key: 'seller',
-        label: `${t('advancedSearch.seller')}: ${t(`vehicleData.sellerTypes.${filters.seller}`, filters.seller)}`,
+        label: `${t('advancedSearch.seller')}: ${optionLabel?.('seller', filters.seller) ?? filters.seller}`,
         removable: true
       });
     }
@@ -201,7 +203,7 @@ export function FilterChips({ filters, onRemoveFilter, onClearAll, className = '
     if (filters.vehicleCondition && filters.vehicleCondition !== 'any') {
       chips.push({
         key: 'vehicleCondition',
-        label: `${t('advancedSearch.condition')}: ${t(`vehicleData.conditions.${filters.vehicleCondition}`, filters.vehicleCondition)}`,
+        label: `${t('advancedSearch.condition')}: ${optionLabel?.('vehicleCondition', filters.vehicleCondition) ?? filters.vehicleCondition}`,
         removable: true
       });
     }
@@ -237,7 +239,7 @@ export function FilterChips({ filters, onRemoveFilter, onClearAll, className = '
     if (filters.bodyColor && filters.bodyColor !== 'any') {
       chips.push({
         key: 'bodyColor',
-        label: `${t('advancedSearch.bodyColor')}: ${t(`vehicleData.colors.${filters.bodyColor}`, filters.bodyColor)}`,
+        label: `${t('advancedSearch.bodyColor')}: ${optionLabel?.('bodyColor', filters.bodyColor) ?? filters.bodyColor}`,
         removable: true
       });
     }
@@ -245,7 +247,7 @@ export function FilterChips({ filters, onRemoveFilter, onClearAll, className = '
     if (filters.paintWork && filters.paintWork !== 'any') {
       chips.push({
         key: 'paintWork',
-        label: `${t('advancedSearch.paintWork')}: ${t(`vehicleData.paintTypes.${filters.paintWork}`, filters.paintWork)}`,
+        label: `${t('advancedSearch.paintWork')}: ${optionLabel?.('paintWork', filters.paintWork) ?? filters.paintWork}`,
         removable: true
       });
     }
@@ -253,7 +255,7 @@ export function FilterChips({ filters, onRemoveFilter, onClearAll, className = '
     if (filters.interiorColor && filters.interiorColor !== 'any') {
       chips.push({
         key: 'interiorColor',
-        label: `${t('advancedSearch.interiorColor')}: ${t(`vehicleData.colors.${filters.interiorColor}`, filters.interiorColor)}`,
+        label: `${t('advancedSearch.interiorColor')}: ${optionLabel?.('interiorColor', filters.interiorColor) ?? filters.interiorColor}`,
         removable: true
       });
     }
@@ -261,7 +263,7 @@ export function FilterChips({ filters, onRemoveFilter, onClearAll, className = '
     if (filters.upholstery && filters.upholstery !== 'any') {
       chips.push({
         key: 'upholstery',
-        label: `${t('advancedSearch.upholstery')}: ${t(`vehicleData.upholsteryTypes.${filters.upholstery}`, filters.upholstery)}`,
+        label: `${t('advancedSearch.upholstery')}: ${optionLabel?.('upholstery', filters.upholstery) ?? filters.upholstery}`,
         removable: true
       });
     }
