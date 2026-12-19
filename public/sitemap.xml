@@ -26,11 +26,6 @@
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
-  <url>
-    <loc>https://www.carmarket365.com/financing</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
 
   <!-- Informational Pages -->
   <url>
@@ -47,11 +42,6 @@
     <loc>https://www.carmarket365.com/faq</loc>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.carmarket365.com/car-reviews</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.carmarket365.com/safety-tips</loc>
