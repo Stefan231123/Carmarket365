@@ -3,6 +3,7 @@ import { InjectRepository } from '@nestjs/typeorm';
 import { Repository, DataSource } from 'typeorm';
 import { User, UserRole, DealerStatus } from './user.entity';
 import { SavedCar } from './saved-car.entity';
+import { BadRequestException } from '@nestjs/common';
 import { SearchAlert } from './search-alert.entity';
 import { Car } from '../cars/car.entity';
 import { CarInquiry } from '../cars/car-inquiry.entity';
@@ -145,7 +146,7 @@ export class UsersService {
   async verifyEmail(userId: string): Promise<void> {
     await this.userRepository.update(userId, {
       isEmailVerified: true,
-      emailVerificationToken: undefined,
+      emailVerificationToken: null as any,
     });
   }
 
@@ -157,11 +158,23 @@ export class UsersService {
   }
 
   async updatePassword(userId: string, hashedPassword: string): Promise<void> {
+    // null, not undefined: TypeORM skips undefined columns, which left a used
+    // reset link valid until it expired.
     await this.userRepository.update(userId, {
       password: hashedPassword,
-      passwordResetToken: undefined,
-      passwordResetExpires: undefined,
+      passwordResetToken: null as any,
+      passwordResetExpires: null as any,
     });
+  }
+
+  /**
+   * Activate an account that was created for someone (bulk import) once they
+   * prove control of the inbox by setting a password. Accounts that have
+   * logged in before and are inactive were suspended and stay that way.
+   */
+  async activatePendingAccount(user: User): Promise<void> {
+    if (user.isActive || user.lastLoginAt) return;
+    await this.userRepository.update(user.id, { isActive: true, isEmailVerified: true });
   }
 
   async validatePassword(user: User, password: string): Promise<boolean> {
@@ -357,10 +370,20 @@ export class UsersService {
     if (data.firstName !== undefined) patch.firstName = data.firstName;
     if (data.lastName !== undefined) patch.lastName = data.lastName;
     if (data.phone !== undefined) patch.phone = data.phone;
-    if (data.avatarUrl !== undefined) patch.avatarUrl = data.avatarUrl;
-
     const current = await this.userRepository.findOne({ where: { id: userId } });
     if (!current) throw new NotFoundException('User not found');
+
+    if (data.avatarUrl !== undefined && data.avatarUrl !== current.avatarUrl) {
+      // Only our own uploads (or clearing it). Clients re-send the current
+      // value, e.g. a Google profile photo, which is left alone.
+      const ownUpload = ['avatars', 'images', 'thumbnails'].some((folder) =>
+        this.s3Service.isUploadIn(`${folder}/${userId}`, data.avatarUrl!),
+      );
+      if (data.avatarUrl !== '' && !ownUpload) {
+        throw new BadRequestException('Profile photo must be uploaded through CarMarket365');
+      }
+      patch.avatarUrl = data.avatarUrl;
+    }
     // Dealer fields are ignored for other accounts
     if (current.role === UserRole.DEALER) {
       Object.assign(
