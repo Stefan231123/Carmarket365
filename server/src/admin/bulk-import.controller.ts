@@ -22,7 +22,7 @@ export class BulkImportController {
    */
   @Post('preview')
   @UseGuards(RestJwtAuthGuard)
-  @UseInterceptors(FileInterceptor('file', { storage: memoryStorage() }))
+  @UseInterceptors(FileInterceptor('file', { storage: memoryStorage(), limits: { fileSize: 10 * 1024 * 1024, files: 1 } }))
   async preview(
     @UploadedFile() file: Express.Multer.File,
     @Req() req: Request,
@@ -45,7 +45,7 @@ export class BulkImportController {
    */
   @Post('execute')
   @UseGuards(RestJwtAuthGuard)
-  @UseInterceptors(FileInterceptor('file', { storage: memoryStorage() }))
+  @UseInterceptors(FileInterceptor('file', { storage: memoryStorage(), limits: { fileSize: 10 * 1024 * 1024, files: 1 } }))
   async execute(
     @UploadedFile() file: Express.Multer.File,
     @Req() req: Request,

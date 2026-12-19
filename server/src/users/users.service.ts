@@ -1,4 +1,4 @@
-import { Injectable, NotFoundException, ConflictException, Logger } from '@nestjs/common';
+import { Injectable, NotFoundException, ConflictException, Logger, UnauthorizedException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository, DataSource } from 'typeorm';
 import { User, UserRole, DealerStatus } from './user.entity';
@@ -96,6 +96,18 @@ export class UsersService {
     const existingUser = await this.findByEmail(email);
 
     if (existingUser) {
+      if (!existingUser.isActive) {
+        // A bulk-imported seller who never activated proves ownership of the
+        // email by signing in with Google/Apple, which activates the account.
+        // Anyone who has signed in before and is now inactive was suspended.
+        if (existingUser.lastLoginAt) {
+          throw new UnauthorizedException('This account has been suspended. Contact info@carmarket365.com.');
+        }
+        existingUser.isActive = true;
+        existingUser.isEmailVerified = true;
+        // The activation link is spent; TypeORM skips undefined, so null it.
+        Object.assign(existingUser, { passwordResetToken: null, passwordResetExpires: null });
+      }
       // Update provider info and last login
       existingUser.authProvider = provider;
       existingUser.lastLoginAt = new Date();
