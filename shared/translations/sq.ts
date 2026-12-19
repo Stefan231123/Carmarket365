@@ -1,7 +1,65 @@
 import { TranslationStrings } from '../translations';
 
 export const sqTranslations: TranslationStrings = {
+  deleteAccount: {
+    title: 'Fshirja e llogarisë dhe e të dhënave',
+    subtitle: 'Fshini përgjithmonë llogarinë tuaj në CarMarket365 dhe të gjitha të dhënat e lidhura me të.',
+    backToHome: 'Kthehu në faqen kryesore',
+    whatDeleted: {
+      title: 'Çfarë do të fshihet',
+      profile: 'Profili juaj (emri, email-i, numri i telefonit)',
+      listings: 'Të gjitha shpalljet tuaja të automjeteve dhe fotot e tyre',
+      favorites: 'Makinat e ruajtura dhe historiku i kërkimeve',
+      messages: 'Të gjitha mesazhet dhe pyetjet',
+      location: 'Të dhënat e vendndodhjes të lidhura me llogarinë tuaj',
+      sessions: 'Seancat e kyçjes në të gjitha pajisjet',
+      permanent: 'Ky veprim është i përhershëm dhe nuk mund të zhbëhet.',
+    },
+    deletedTitle: 'Llogaria u fshi',
+    deletedText: 'Llogaria juaj dhe të gjitha të dhënat e lidhura me të u fshinë përgjithmonë.',
+    returnHome: 'Kthehu në faqen kryesore',
+    deleteYourAccount: 'Fshini llogarinë tuaj',
+    loggedInAs: 'Jeni kyçur si',
+    loggedInText: 'Mund ta fshini llogarinë dhe të gjitha të dhënat menjëherë.',
+    deleting: 'Po fshihet llogaria...',
+    deleteNow: 'Fshi përgjithmonë llogarinë time',
+    confirmFirst: 'A jeni i sigurt që doni ta fshini përgjithmonë llogarinë dhe TË GJITHA të dhënat e saj? Kjo nuk mund të zhbëhet.',
+    confirmFinal: 'PARALAJMËRIM I FUNDIT: kjo fshin përgjithmonë llogarinë, të gjitha shpalljet, fotot, makinat e ruajtura dhe mesazhet. Të vazhdojmë?',
+    deleteFailed: 'Llogaria nuk mund të fshihej. Provoni përsëri ose shkruani në',
+    chooseMethod: 'Zgjidhni një nga mënyrat më poshtë për të fshirë llogarinë dhe të dhënat.',
+    option1: {
+      title: 'Mundësia 1: Kyçuni dhe fshijeni menjëherë',
+      text: 'Kyçuni për ta fshirë menjëherë llogarinë me të gjitha të dhënat.',
+      button: 'Kyçuni për ta fshirë',
+    },
+    option2: {
+      title: 'Mundësia 2: Dërgoni një kërkesë për fshirje',
+      text: 'Nëse nuk keni qasje në llogari, shkruani email-in e saj. Do ta verifikojmë kërkesën dhe do ta fshijmë llogarinë brenda 30 ditëve.',
+      emailLabel: 'Email-i i llogarisë suaj',
+      emailPlaceholder: 'emri@shembull.com',
+      reasonLabel: 'Arsyeja (opsionale)',
+      reasonPlaceholder: 'Na tregoni pse po largoheni (opsionale)',
+      submit: 'Dërgo kërkesën për fshirje',
+      sentTitle: 'Kërkesa u dërgua',
+      sentText: 'E morëm kërkesën tuaj dhe do ta fshijmë llogarinë brenda 30 ditëve. Konfirmimi do të dërgohet te',
+    },
+    requestFailed: 'Kërkesa nuk mund të dërgohej. Provoni përsëri ose shkruani në',
+    option3: {
+      title: 'Mundësia 3: Na shkruani',
+      text: 'Dërgoni një email me subjekt "Kërkesë për fshirjen e llogarisë" dhe email-in e llogarisë suaj te',
+    },
+    retention: {
+      title: 'Ruajtja e të dhënave',
+      immediate: 'Fshirjet nga përdoruesit e kyçur kryhen menjëherë.',
+      requests: 'Kërkesat për fshirje përpunohen brenda 30 ditëve.',
+      analytics: 'Të dhëna analitike anonime mund të ruhen për përmirësimin e shërbimit.',
+      legal: 'Të dhënat që kërkohen me ligj mund të ruhen për periudhën minimale të detyrueshme.',
+      backups: 'Kopjet rezervë fshihen brenda 90 ditëve.',
+    },
+  },
   messenger: {
+    backToConversations: 'Kthehu te bisedat',
+    openFullMessages: 'Hap të gjitha mesazhet',
     title: 'Mesazhet',
     empty: 'Ende nuk keni biseda. Dërgoni një mesazh një shitësi nga një njoftim për të filluar.',
     messageTo: 'Mesazh për {name}',
@@ -20,6 +78,11 @@ export const sqTranslations: TranslationStrings = {
     name: 'CarMarket365'
   },
   common: {
+    noImages: 'Nuk ka imazhe',
+    ascending: 'Në rritje',
+    descending: 'Në zbritje',
+    tryAgain: 'Provoni përsëri',
+    errorLoadingImage: 'Gabim gjatë ngarkimit të imazhit',
     loading: 'Po ngarkohet...',
     error: 'Gabim',
     retry: 'Provoni përsëri',
@@ -80,6 +143,9 @@ export const sqTranslations: TranslationStrings = {
 
   // Forms - validation, labels, placeholders, actions
   forms: {
+    errors: {
+      sendFailed: 'Mesazhi nuk u dërgua. Provoni përsëri.',
+    },
     validation: {
       nameRequired: 'Emri është i detyrueshëm',
       emailRequired: 'Email-i është i detyrueshëm',
@@ -156,6 +222,24 @@ export const sqTranslations: TranslationStrings = {
 
   // Modals - titles, descriptions, success messages
   modals: {
+    badges: {
+      new: 'E re',
+      certified: 'E certifikuar',
+      financing: 'Financim i disponueshëm',
+      warrantyIncluded: 'Garanci e përfshirë',
+    },
+    share: {
+      close: 'Mbyll',
+      copyLink: 'Kopjo lidhjen',
+      description: 'Ndajeni këtë shpallje me miqtë dhe familjen',
+      facebook: 'Facebook',
+      linkCopied: 'Lidhja u kopjua!',
+      linkCopiedToClipboard: 'Lidhja u kopjua',
+      shareOnWhatsApp: 'Ndaje në WhatsApp',
+      shareViaEmail: 'Ndaje me email',
+      title: 'Ndaje makinën',
+      twitter: 'X (Twitter)',
+    },
     contactCar: {
       title: 'Kontakto shitësin',
       description: 'Dërgo një mesazh për këtë automjet',
@@ -461,6 +545,31 @@ export const sqTranslations: TranslationStrings = {
   },
 
   auth: {
+    resetLinkInvalid: 'Kjo lidhje rivendosjeje është e pavlefshme ose ka skaduar.',
+    checkEmailInbox: 'Kontrolloni kutinë postare (edhe dosjen e spam-it)',
+    checkYourEmail: 'Kontrolloni email-in',
+    clickResetLink: 'Klikoni lidhjen e rivendosjes në email',
+    nextSteps: 'Hapat e ardhshëm',
+    resetLinkSent: 'Dërguam një lidhje për rivendosjen e fjalëkalimit te',
+    resetPasswordDescription: 'Shkruani email-in tuaj dhe do t\'ju dërgojmë një lidhje për të rivendosur fjalëkalimin.',
+    sendResetLink: 'Dërgo lidhjen e rivendosjes',
+    tryAnotherEmail: 'Provoni një email tjetër',
+    accessDenied: {
+      redirectingToDashboard: 'Po ridrejtoheni te paneli juaj...',
+      title: 'Qasja u refuzua',
+      signInRequired: 'Ju lutemi kyçuni për të hyrë në këtë faqe.',
+      insufficientPermissions: 'Nuk keni leje për të hyrë në këtë faqe.',
+    },
+    socialLogin: {
+      errorTitle: 'Gabim gjatë kyçjes me Google',
+      tipConnection: 'Kontrolloni lidhjen me internetin',
+      tipAdBlock: 'Çaktivizoni bllokuesit e reklamave për këtë faqe',
+      tipRefresh: 'Provoni ta rifreskoni faqen',
+      google: {
+        description: 'Përdorni llogarinë tuaj Google për t\'u kyçur shpejt ose për të krijuar një llogari të re.',
+      },
+      signingIn: 'Po kyçeni...',
+    },
     signIn: 'Kyçu',
     signUp: 'Regjistrohu',
     signOut: 'Dil',
@@ -877,12 +986,12 @@ export const sqTranslations: TranslationStrings = {
     conditions: {
       new: 'E re',
       likeNew: 'Si e re',
-      excellent: 'Të shkëlqyer',
-      veryGood: 'Shumë të mira',
-      good: 'Të mira',
-      fair: 'Të pranueshme',
-      poor: 'Të dobëta',
-      needsWork: 'Ka nevojë për ndreqje',
+      excellent: 'E shkëlqyer',
+      veryGood: 'Shumë e mirë',
+      good: 'E mirë',
+      fair: 'E pranueshme',
+      poor: 'E dobët',
+      needsWork: 'Ka nevojë për riparim',
     },
 
     // Features list
@@ -1042,6 +1151,22 @@ export const sqTranslations: TranslationStrings = {
   },
 
   redirect: {
+    benefits: {
+      currency: 'Monedha dhe çmime vendore',
+      dealers: 'Tregtarë dhe ofertë vendore',
+      features: 'Veçori të përshtatura për rajonin tuaj',
+    },
+    chooseCountryButton: 'Zgjidhni një vend tjetër',
+    continueButton: 'Vazhdoni te faqja për {country}',
+    details: {
+      changePreference: 'Mund ta ndryshoni këtë në çdo kohë nga koka e faqes.',
+      ipDetection: 'Përdorim adresën tuaj IP për të sugjeruar faqen vendore më të përshtatshme.',
+      targetDomain: 'Domeni i synuar',
+    },
+    detectionMessage: 'Duket se po na vizitoni nga {country}. Do t\'ju çojmë te faqja jonë për {country} për përvojën më të mirë vendore, ose mund të zgjidhni një vend tjetër.',
+    localBenefits: 'Përparësi vendore për {country}',
+    showDetails: 'Si e zbuluam këtë?',
+    welcomeMessage: 'Mirë se vini në CarMarket365!',
     welcome: 'Mirë se vini në CarMarket365!',
     detectedFrom: 'Zbuluam se po vizitoni nga',
     redirectMessage: 'Do të ridrejtoheni në faqen tonë të {country} për përvojën më të mirë lokale, ose mund të zgjidhni një vend tjetër.',
@@ -1092,57 +1217,57 @@ export const sqTranslations: TranslationStrings = {
     cookiePolicy: 'Politika e cookies',
     accessibility: 'Aksesueshmëria',
     imprint: {
-      title: 'Impresumi',
-      subtitle: 'Informacione ligjore dhe detaje për kompaninë tonë.',
-      backToHome: 'Kthehu në faqen kryesore',
-      legalInfoTitle: 'Informacione ligjore',
-      legalInfoDescription: 'Informacione të detyrueshme ligjore sipas ligjeve në fuqi.',
-      legalInfoText: 'Këto informacione ofrohen për transparencë ligjore dhe përmbajnë detajet kryesore për kompaninë tonë CarMarket365.',
-      companyDetails: {
-        title: 'Detajet e kompanisë',
-        companyName: 'Emri i kompanisë',
-        companyNameValue: 'CarMarket365 Sh.p.k.',
-        registrationNumber: 'Numri i regjistrimit',
-        registrationNumberValue: 'HRB 123456',
-        vatId: 'Numri i TVSH-së',
-        vatIdValue: 'MK1234567890123',
-        commercialRegister: 'Regjistri tregtar',
-        commercialRegisterValue: 'Gjykata Themelore Shkup',
-      },
-      businessAddress: {
-        title: 'Adresa e biznesit',
-        registeredAddress: 'Adresa e regjistruar',
-        addressLine1: 'Rruga Kryesore 123',
-        addressLine2: '1000 Shkup',
-        addressLine3: 'Maqedonia e Veriut',
-      },
-      management: {
-        title: 'Menaxhimi',
-        managingDirector: 'Drejtor ekzekutiv',
-        managingDirectorValue: 'Stefan Kocevski',
-        authorizedRepresentative: 'Përfaqësues i autorizuar',
-        authorizedRepresentativeValue: 'Ana Petrovska',
-      },
-      contactInfo: {
-        title: 'Informacione kontakti',
-        phone: 'Telefon',
-        phoneValue: '+389 2 123 456',
-        email: 'Email',
-        emailValue: 'legal@carmarket365.com',
-        businessHours: 'Orari i punës',
-        businessHoursValue: 'E hënë - E premte: 09:00 - 17:00',
-      },
-      legalNotice: {
+        title: 'Impresumi',
+        subtitle: 'Informacione ligjore dhe të dhëna për kompaninë tonë.',
+        backToHome: 'Kthehu në faqen kryesore',
+        legalInfoTitle: 'Informacione ligjore',
+        legalInfoDescription: 'Informacione ligjore të detyrueshme për transparencë dhe besueshmëri.',
+        legalInfoText: 'Këto informacione jepen në përputhje me detyrimet ligjore për transparencë dhe përmbajnë të dhënat kryesore për kompaninë tonë Car Market 365 LLC.',
+        companyDetails: {
+          title: 'Të dhënat e kompanisë',
+          companyName: 'Emri i kompanisë',
+          companyNameValue: 'Car Market 365 LLC',
+          registrationNumber: 'Numri i regjistrimit',
+          registrationNumberValue: '2026-002070923',
+          vatId: 'Lloji i subjektit',
+          vatIdValue: 'Shoqëri me përgjegjësi të kufizuar (LLC)',
+          commercialRegister: 'Regjistri',
+          commercialRegisterValue: 'Wyoming Secretary of State',
+        },
+        businessAddress: {
+          title: 'Adresa e regjistruar',
+          registeredAddress: 'Adresa e regjistruar',
+          addressLine1: '30 N Gould St Ste N',
+          addressLine2: 'Sheridan, WY 82801',
+          addressLine3: 'SHBA',
+        },
+        management: {
+          title: 'Agjenti i regjistruar',
+          managingDirector: 'Agjenti i regjistruar',
+          managingDirectorValue: 'Northwest Registered Agent Service Inc',
+          authorizedRepresentative: 'Përfaqësuesi i autorizuar',
+          authorizedRepresentativeValue: 'Northwest Registered Agent Service Inc',
+        },
+        contactInfo: {
+          title: 'Informacione kontakti',
+          phone: 'Telefoni',
+          phoneValue: '',
+          email: 'Email',
+          emailValue: 'info@carmarket365.com',
+          businessHours: 'Data e themelimit',
+          businessHoursValue: '1 shtator 2026',
+        },
+        questionsTitle: 'Pyetje ligjore?',
+        questionsText: 'Nëse keni pyetje për aspektet ligjore të shërbimit tonë ose për këtë impresum, na shkruani në info@carmarket365.com.',
+        returnToPlatform: 'Kthehu në platformë',
+        contactLegal: 'Na kontaktoni',
+        legalNotice: {
         title: 'Njoftim ligjor',
         paragraph1: 'Përmbajtja e kësaj faqeje interneti është krijuar me kujdesin më të madh të mundshëm. Megjithatë, nuk mund të garantojmë saktësinë, plotësinë ose aktualitetin e përmbajtjes.',
         paragraph2: 'Si ofrues i shërbimit, jemi përgjegjës për përmbajtjen tonë të këtyre faqeve sipas ligjeve të përgjithshme. Megjithatë, nuk jemi të detyruar të monitorojmë informacionet e transmetuara ose të ruajtura ose të hetojmë rrethana që tregojnë veprimtari të paligjshme.',
         paragraph3: 'Detyrimet për të hequr ose bllokuar përdorimin e informacioneve sipas ligjeve të përgjithshme mbeten të pandryshuara. Megjithatë, përgjegjësia në këtë drejtim është e mundur vetëm nga momenti i njohjes së një shkelje konkrete të ligjit.',
+      }
       },
-      questionsTitle: 'Pyetje ligjore?',
-      questionsText: 'Nëse keni pyetje në lidhje me aspektet ligjore të shërbimit tonë ose këtë impresum, kontaktoni ekipin tonë ligjor.',
-      returnToPlatform: 'Kthehu në platformë',
-      contactLegal: 'Kontakto ekipin ligjor',
-    },
     signUp: 'Regjistrohu',
     signIn: 'Kyçu',
     dashboard: 'Paneli',
@@ -1219,7 +1344,7 @@ export const sqTranslations: TranslationStrings = {
         'Politikat e shkeljes së të drejtave të autorit'
       ],
       questionsAboutTerms: 'Pyetje Rreth Këtyre Kushteve?',
-      questionsText: 'Nëse keni pyetje rreth këtyre kushteve ose keni nevojë për sqarime në çdo dispozitë, ju lutemi kontaktoni ekipin tonë ligjor në legal@carmarket365.com',
+      questionsText: 'Nëse keni pyetje rreth këtyre kushteve ose keni nevojë për sqarime në çdo dispozitë, ju lutemi kontaktoni ekipin tonë ligjor në info@carmarket365.com',
       returnToPlatform: 'Kthehu në Platformë',
       contactLegalTeam: 'Kontakto Ekipin Ligjor'
     },
@@ -1277,7 +1402,7 @@ export const sqTranslations: TranslationStrings = {
         'Të dhënat e vendndodhjes (kur lejohen)'
       ],
       questionsAboutPrivacy: 'Pyetje Rreth Privatësisë?',
-      privacyQuestionsText: 'Nëse keni pyetje rreth kësaj politike privatësie ose praktikave tona të të dhënave, ju lutemi kontaktoni ekipin tonë të privatësisë në privacy@carmarket365.com',
+      privacyQuestionsText: 'Nëse keni pyetje rreth kësaj politike privatësie ose praktikave tona të të dhënave, ju lutemi kontaktoni ekipin tonë të privatësisë në info@carmarket365.com',
       returnToPlatform: 'Kthehu në Platformë',
       contactPrivacyTeam: 'Kontakto Ekipin e Privatësisë'
     },
@@ -1293,7 +1418,7 @@ export const sqTranslations: TranslationStrings = {
     // Faqja e Pyetjeve të Shpeshta
     faq: {
       title: 'Pyetje të shpeshta',
-      subtitle: 'Gjeni përgjigje për pyetjet e zakonshme rreth blerjes, shitjes, financimit dhe përdorimit të CarMarket365.',
+      subtitle: 'Gjeni përgjigje për pyetjet e zakonshme rreth blerjes, shitjes, sigurisë dhe përdorimit të CarMarket365.',
       searchPlaceholder: 'Kërkoni në pyetjet e shpeshta...',
       browseByCategory: 'Shfletoni sipas kategorisë',
       allQuestions: 'Të gjitha pyetjet',
@@ -1312,7 +1437,7 @@ export const sqTranslations: TranslationStrings = {
         browseByCategory: 'Shfletoni sipas kategorisë',
         browseDescription: 'Zgjidhni një kategori për të gjetur pyetje dhe përgjigje relevante.',
         allQuestions: 'Të gjitha pyetjet',
-        commonQuestionsAbout: 'Pyetje të shpeshta rreth',
+        commonQuestionsAbout: 'Pyetje të shpeshta:',
         noResultsFound: 'Nuk u gjetën rezultate',
         noResultsText: 'Provoni të kërkoni me fjalë kyçe të tjera ose shfletoni sipas kategorisë.',
         clearSearch: 'Pastro kërkimin',
@@ -1323,78 +1448,90 @@ export const sqTranslations: TranslationStrings = {
         liveChat: 'Chat i drejtpërdrejtë',
         available247: 'I disponueshëm 24/7',
         supportPhoneNumber: '+389 2 123 456',
-        supportEmail: 'support@carmarket365.com',
+        supportEmail: 'info@carmarket365.com',
       },
       faqCategories: [
         {
-          id: 'buying',
-          name: 'Blerja e makinave',
-          icon: 'Car',
-          color: 'bg-blue-100 text-blue-600',
-          faqs: [
+          "id": "buying",
+          "name": "Blerja e makinës",
+          "icon": "Car",
+          "color": "bg-blue-100 text-blue-600",
+          "faqs": [
             {
-              question: 'Si mund të gjej makina në CarMarket365?',
-              answer: 'Mund të kërkoni makina duke përdorur formularin e kërkimit në faqen kryesore ose në faqen "Shfleto makinat". Filtroni sipas markës, modelit, vitit, çmimit, vendndodhjes dhe shumë më tepër.'
+              "question": "Si të gjej një makinë?",
+              "answer": "Përdorni kërkimin në faqen kryesore ose „Shfleto makinat“. Mund të filtroni sipas markës, modelit, çmimit, vitit, kilometrazhit, karburantit dhe vendndodhjes, ndërsa „Kërkimi i avancuar“ ofron edhe më shumë opsione."
             },
             {
-              question: 'A janë të gjitha shpalljet të verifikuara?',
-              answer: 'Po, të gjitha shpalljet në CarMarket365 janë të verifikuara. Bëjmë kontrolle për të gjithë dilerët dhe shitësit privatë.'
+              "question": "A janë të verifikuara shpalljet?",
+              "answer": "Çdo diler e shqyrtojmë dhe e miratojmë para se të mund të publikojë. Shpalljet private nuk i kontrollojmë paraprakisht, por shpalljet e raportuara dhe të dyshimta i heqim. Gjithmonë kontrolloni makinën dhe dokumentet para se të paguani."
             },
             {
-              question: 'A mund të caktoj një provë drejtimi?',
-              answer: 'Sigurisht! Mund ta caktoni një provë drejtimi drejtpërdrejt nga faqja me detajet e makinës. Kontaktoni shitësin për të rënë dakord për kohën dhe vendin.'
+              "question": "Si ta kontaktoj shitësin?",
+              "answer": "Në faqen e makinës mund ta telefononi shitësin ose t’i dërgoni mesazh përmes CarMarket365. Për të dërguar mesazh duhet të jeni të kyçur."
+            },
+            {
+              "question": "A shet CarMarket365 makina?",
+              "answer": "Jo. CarMarket365 është platformë shpalljesh. Çmimi, pagesa dhe dorëzimi i makinës merren vesh drejtpërdrejt mes blerësit dhe shitësit."
             }
           ]
         },
         {
-          id: 'selling',
-          name: 'Shitja e makinave',
-          icon: 'DollarSign',
-          color: 'bg-green-100 text-green-600',
-          faqs: [
+          "id": "selling",
+          "name": "Shitja e makinës",
+          "icon": "Euro",
+          "color": "bg-green-100 text-green-600",
+          "faqs": [
             {
-              question: 'Si të publikoj një shpallje për makinën time?',
-              answer: 'Përdorni formularin "Shit makinën" për të krijuar një shpallje. Do t\'ju duhen detaje të automjetit, fotografi, informacion mbi gjendjen dhe të dhëna kontakti.'
+              "question": "Si të publikoj një shpallje?",
+              "answer": "Kyçuni dhe klikoni „Shit makinën“. Plotësoni të dhënat e automjetit, shtoni fotografi dhe çmimin. Shpallja shfaqet menjëherë pas publikimit."
             },
             {
-              question: 'A ka tarifë për të publikuar një shpallje?',
-              answer: 'Shpalljet bazë janë falas për shitësit privatë. Ne ofrojmë opsione premium me shikueshmëri të rritur për një tarifë të vogël.'
+              "question": "A paguhet publikimi i shpalljes?",
+              "answer": "Jo. Publikimi i një shpalljeje është falas si për shitësit privatë, ashtu edhe për dilerët."
             },
             {
-              question: 'Sa kohë duhet për të shitur një makinë?',
-              answer: 'Mesatarisht, makinat me çmim të drejtë dhe fotografi të mira shiten brenda 2-4 javëve.'
+              "question": "Si ta ndryshoj ose ta fshij shpalljen?",
+              "answer": "Në panelin tuaj, te „Shpalljet e mia“, mund ta redaktoni shpalljen, ta shënoni si të shitur ose ta fshini."
+            },
+            {
+              "question": "Çfarë është Shitja ekspres?",
+              "answer": "Nëse doni të shisni shpejt, regjistroni makinën te „Shitja ekspres“. Atë shpallje e shohin vetëm dilerët e miratuar, të cilët mund t’ju dërgojnë ofertë drejtpërdrejt."
             }
           ]
         },
         {
-          id: 'safety',
-          name: 'Siguria dhe mbrojtja',
-          icon: 'Shield',
-          color: 'bg-red-100 text-red-600',
-          faqs: [
+          "id": "safety",
+          "name": "Siguria",
+          "icon": "Shield",
+          "color": "bg-red-100 text-red-600",
+          "faqs": [
             {
-              question: 'Si të qëndroj i sigurt kur blej një makinë?',
-              answer: 'Takohuni në vende publike, merrni dikë me vete, verifikoni identitetin e shitësit dhe përdorni mënyra të sigurta pagese.'
+              "question": "Si të blej një makinë në mënyrë të sigurt?",
+              "answer": "Takohuni në vend publik, gjatë ditës. Kontrolloni lejen e qarkullimit dhe identitetin e shitësit, kërkoni historikun e servisit dhe, nëse mundeni, kontrolloni makinën te një mekanik. Mos paguani kurrë paraprakisht për një makinë që nuk e keni parë."
             },
             {
-              question: 'Çfarë të bëj nëse dyshoj për mashtrim?',
-              answer: 'Ndërprisni menjëherë komunikimin dhe raportojeni rastin te ekipi ynë i mbështetjes. Do të hetojmë dhe do të marrim masat e nevojshme.'
+              "question": "Çfarë të bëj nëse dyshoj për mashtrim?",
+              "answer": "Ndërprisni komunikimin dhe mos paguani asgjë. Na shkruani në info@carmarket365.com me lidhjen e shpalljes dhe ne do ta kontrollojmë."
             }
           ]
         },
         {
-          id: 'financing',
-          name: 'Financimi',
-          icon: 'Users',
-          color: 'bg-purple-100 text-purple-600',
-          faqs: [
+          "id": "account",
+          "name": "Profili dhe llogaria",
+          "icon": "Users",
+          "color": "bg-purple-100 text-purple-600",
+          "faqs": [
             {
-              question: 'A mund të marr financim përmes CarMarket365?',
-              answer: 'Po, bashkëpunojmë me disa institucione financiare për të ofruar opsione konkurruese financimi. Mund të merrni miratim paraprak online për pak minuta.'
+              "question": "Si të krijoj një profil?",
+              "answer": "Klikoni „Kyçu“ dhe regjistrohuni me email ose me llogarinë tuaj Google."
             },
             {
-              question: 'Çfarë vlerësimi krediti më duhet?',
-              answer: 'Punojmë me institucione që pranojnë vlerësime të ndryshme krediti, nga të shkëlqyera te të dobëta. Kërkesat ndryshojnë sipas institucionit.'
+              "question": "E harrova fjalëkalimin. Çfarë të bëj?",
+              "answer": "Në faqen e kyçjes klikoni „Fjalëkalim i harruar?“ dhe do t’ju dërgojmë një lidhje për të vendosur fjalëkalim të ri."
+            },
+            {
+              "question": "Si ta fshij llogarinë?",
+              "answer": "Në panel, te „Cilësimet“, zgjidhni „Fshi llogarinë“. Mund të dërgoni kërkesë edhe përmes faqes carmarket365.com/delete-account."
             }
           ]
         }
@@ -1519,7 +1656,7 @@ export const sqTranslations: TranslationStrings = {
         },
         {
           question: 'Si kontaktoj mbështetjen për klientë?',
-          answer: 'Përdorni faqen tonë Na Kontaktoni, telefononi (555) 123-HELP, email-o support@carmarket365.com, ose përdorni funksionin e chat-it në këndin e poshtëm djathtas të çdo faqe.'
+          answer: 'Përdorni faqen Na Kontaktoni ose na shkruani në info@carmarket365.com dhe do t\'ju përgjigjemi sa më shpejt.'
         },
       ],
     },
@@ -1584,7 +1721,7 @@ export const sqTranslations: TranslationStrings = {
         'Rivendos të gjitha preferencat e cookies'
       ],
       questionsAboutCookies: 'Pyetje rreth cookies?',
-      questionsMessage: 'Nëse keni pyetje rreth politikës sonë të cookies ose mënyrës se si përdorim teknologjitë e gjurmimit, ju lutemi kontaktoni ekipin tonë në privacy@carmarket365.com',
+      questionsMessage: 'Nëse keni pyetje rreth politikës sonë të cookies ose mënyrës se si përdorim teknologjitë e gjurmimit, ju lutemi kontaktoni ekipin tonë në info@carmarket365.com',
       returnToPlatform: 'Kthehu në Platformë',
       cookieSupport: 'Mbështetja për Cookies'
     },
@@ -1791,6 +1928,8 @@ export const sqTranslations: TranslationStrings = {
   },
 
   footer: {
+    companyName: 'Car Market 365 LLC',
+    companyAddress: 'Sheridan, Wyoming, SHBA',
     aboutUs: 'Tregu juaj i besuar për makina cilësore të përdorura. Gjeni automjetin tuaj të përkryer nga mijëra shpallje.',
     quickLinks: 'Lidhje të shpejta',
     searchCars: 'Kërkoni makina',
@@ -1837,7 +1976,7 @@ export const sqTranslations: TranslationStrings = {
       message: 'Faqja që po kërkoni nuk ekziston ose është zhvendosur.',
       goHome: 'Shko te faqja kryesore',
       goBack: 'Kthehu',
-      supportMessage: 'Nëse mendoni se ky është një gabim, na shkruani në support@carmarket365.com',
+      supportMessage: 'Nëse mendoni se ky është një gabim, na shkruani në info@carmarket365.com',
     },
     unauthorized: 'Nuk jeni të autorizuar të aksesoni këtë resurs.',
     forbidden: 'Aksesi në këtë resurs është i ndaluar.',
@@ -1982,6 +2121,49 @@ export const sqTranslations: TranslationStrings = {
 
   // Advanced Search
   advancedSearch: {
+    bodyColor: 'Ngjyra e jashtme',
+    condition: 'Gjendja',
+    euroEmission: 'Klasa e emetimeve',
+    filterHint: 'Këshillë: përdorni filtra specifikë për të ngushtuar rezultatet',
+    fullServiceHistory: 'Histori e plotë e servisit',
+    guarantee: 'Garancia',
+    hadAccident: 'Aksident i mëparshëm',
+    interiorColor: 'Ngjyra e brendshme',
+    location: 'Vendndodhja',
+    mileageFrom: 'Kilometrazhi nga',
+    mileageTo: 'Kilometrazhi deri',
+    nonSmoking: 'Automjet pa duhan',
+    onlyWithImages: 'Vetëm me foto',
+    paintWork: 'Lloji i bojës',
+    powerFrom: 'Fuqia nga',
+    powerTo: 'Fuqia deri',
+    previousOwners: 'Pronarë të mëparshëm',
+    priceFrom: 'Çmimi nga',
+    priceTo: 'Çmimi deri',
+    radius: 'Rrezja',
+    searchTerm: 'Kërkimi',
+    seller: 'Shitësi',
+    transmission: 'Transmisioni',
+    upholstery: 'Tapiceria',
+    yearFrom: 'Viti nga',
+    yearTo: 'Viti deri',
+    carFound: 'makinë e gjetur',
+    endOfResults: 'I keni parë të gjitha makinat në dispozicion',
+    loadMore: 'Ngarko më shumë makina',
+    loadingMore: 'Po ngarkohen më shumë makina...',
+    noResults: 'Nuk u gjetën makina',
+    noResultsDescription: 'Provoni të ndryshoni filtrat ose të zgjeroni kërkimin.',
+    page: 'Faqja',
+    popularSearches: 'Të kërkuara shpesh:',
+    searchError: 'Gabim gjatë kërkimit',
+    sortByDate: 'Data e shtimit',
+    sortByMileage: 'Kilometrazhi',
+    sortByPrice: 'Çmimi',
+    sortByYear: 'Viti',
+    suggestion1: 'Hiqni disa filtra',
+    suggestion2: 'Zgjeroni intervalin e çmimit',
+    suggestion3: 'Rritni rrezen e vendndodhjes',
+    suggestions: 'Sugjerime:',
     title: 'Kërkimi i përparuar i automjeteve',
     subtitle: 'Gjeni automjetin tuaj të përkryer me filtra të detajuara kërkimi',
     backToHome: 'Kthehu tek faqja kryesore',
@@ -2446,7 +2628,7 @@ export const sqTranslations: TranslationStrings = {
     phone: 'Telefon',
     phoneNumber: '1-800-555-0199',
     email: 'Email',
-    emailAddress: 'dealers@carmarket365.com',
+    emailAddress: 'info@carmarket365.com',
     liveChat: 'Chat i drejtpërdrejtë',
     startChat: 'Fillo bisedë',
     businessHours: 'Orët e punës',
@@ -2934,7 +3116,7 @@ export const sqTranslations: TranslationStrings = {
       compatibilityDescription: 'Platforma jonë është testuar me lexuesit e ekranit dhe teknologji të tjera ndihmëse.',
       
       feedbackTitle: 'Komente mbi Aksesueshmërinë?',
-      feedbackText: 'Nëse hasni probleme me aksesueshmërinë ose keni sugjerime për përmirësim, na kontaktoni në accessibility@carmarket365.com',
+      feedbackText: 'Nëse hasni probleme me aksesueshmërinë ose keni sugjerime për përmirësim, na kontaktoni në info@carmarket365.com',
       returnToPlatform: 'Kthehu te Platforma',
       contactTeam: 'Kontakto Ekipin'
     },
@@ -3004,7 +3186,7 @@ export const sqTranslations: TranslationStrings = {
       ],
       
       questionsTitle: 'Pyetje mbi Cookies?',
-      questionsText: 'Nëse keni pyetje mbi politikën tonë të cookies ose keni nevojë për ndihmë në menaxhimin e preferencave, na kontaktoni në cookies@carmarket365.com',
+      questionsText: 'Nëse keni pyetje mbi politikën tonë të cookies ose keni nevojë për ndihmë në menaxhimin e preferencave, na kontaktoni në info@carmarket365.com',
       returnToPlatform: 'Kthehu te Platforma',
       cookieSupport: 'Mbështetja për Cookies'
     },
@@ -3063,7 +3245,7 @@ export const sqTranslations: TranslationStrings = {
       },
       
       questionsTitle: 'Pyetje Ligjore?',
-      questionsText: 'Për pyetje ligjore ose për të raportuar shqetësime, ju lutemi kontaktoni departamentin tonë ligjor në legal@carmarket365.com',
+      questionsText: 'Për pyetje ligjore ose për të raportuar shqetësime, ju lutemi kontaktoni departamentin tonë ligjor në info@carmarket365.com',
       returnToPlatform: 'Kthehu te Platforma',
       contactLegal: 'Kontakto Ekipin Ligjor'
     },
@@ -3482,6 +3664,7 @@ export const sqTranslations: TranslationStrings = {
     
     // Skeda Të Gjitha Shpaljet
     allListings: {
+      confirmDelete: 'A jeni i sigurt që doni ta fshini këtë shpallje?',
       title: 'Të Gjitha Shpaljet',
       
       // Kërkimi dhe filtrat
@@ -3663,98 +3846,14 @@ export const sqTranslations: TranslationStrings = {
       trustTransparencyDesc: 'Ne besojmë në çmimin e ndershëm, komunikimin e qartë dhe ndërtimin e marrëdhënieve afatgjata me klientët tanë.',
       customerFirst: 'Klienti i Parë',
       customerFirstDesc: 'Çdo vendim që marrim është i përqendruar rreth ofrimit të përvojës së mundshme më të mirë për klientët tanë.',
-      qualityAssurance: 'Sigurimi i Cilësisë',
-      qualityAssuranceDesc: 'Ne inspektojmë dhe verifikojmë në mënyrë rigoroze çdo automjet për të siguruar cilësi dhe besueshmëri.',
+      qualityAssurance: 'Tregtarë të verifikuar',
+      qualityAssuranceDesc: 'Çdo tregtar e shqyrtojmë dhe e miratojmë para se të publikojë shpallje, dhe heqim shpalljet e dyshimta.',
       innovation: 'Inovacion',
       innovationDesc: 'Ne përmirësojmë vazhdimisht platformën tonë me teknologjinë më të fundit për t\'ju shërbyer më mirë.',
     },
-    staticContent: {
-      team: [
-        {
-          name: 'Arben Hoxha',
-          role: 'Drejtues Ekzekutiv dhe Themelues',
-          bio: '15+ vjet në industrinë e automobilave. Dikur Nën-president në AutoNation.',
-          image: 'https://images.pexels.com/photos/3764984/pexels-photo-3764984.jpeg?auto=compress&cs=tinysrgb&w=300&h=300&fit=crop',
-          linkedin: '#'
-        },
-        {
-          name: 'Endrit Kastrati',
-          role: 'Drejtues i Teknologjisë',
-          bio: 'Ish-inxhinier i Tesla me ekspertizë në teknologjinë e automobilave.',
-          image: 'https://images.pexels.com/photos/110844/pexels-photo-110844.jpeg?auto=compress&cs=tinysrgb&w=300&h=300&fit=crop',
-          linkedin: '#'
-        },
-        {
-          name: 'Elona Basha',
-          role: 'Drejtuese e Suksesit të Klientëve',
-          bio: '10+ vjet në shërbimin e shkëlqyer ndaj klientëve dhe udhëheqjen e ekipit.',
-          image: 'https://images.pexels.com/photos/33419739/pexels-photo-33419739.jpeg?auto=compress&cs=tinysrgb&w=300&h=300&fit=crop',
-          linkedin: '#'
-        },
-        {
-          name: 'Florin Krasniqi',
-          role: 'Nën-president i Operacioneve',
-          bio: 'Ekspert i zinxhirit të furnizimit me përvojë në logjistikën e automobilave.',
-          image: 'https://images.pexels.com/photos/3764984/pexels-photo-3764984.jpeg?auto=compress&cs=tinysrgb&w=300&h=300&fit=crop',
-          linkedin: '#'
-        },
-      ],
-      milestones: [
-        {
-          year: '2009',
-          title: 'Themelimi i Kompanisë',
-          description: 'Filloi si një treg i vogël makinash të përdorura në Tiranë me një vizion për të revolucionarizuar blerjen e makinave.'
-        },
-        {
-          year: '2012',
-          title: 'Lançimi i Platformës Dixhitale',
-          description: 'Lancoi tregun tonë të parë në linjë, duke e bërë blerjen e makinave më të arritshme.'
-        },
-        {
-          year: '2015',
-          title: 'Partneri i 500-të i Shitësit',
-          description: 'Arriti një gur kilometrik të madh duke u bashkuar me shitësin tonë të 500-të të verifikuar.'
-        },
-        {
-          year: '2018',
-          title: 'Zgjerimi Kombëtar',
-          description: 'Zgjeroi operacionet për t\'u shërbyer klientëve në të gjithë Shqipërinë dhe vendet fqinje.'
-        },
-        {
-          year: '2020',
-          title: 'Lançimi i Aplikacionit Mobil',
-          description: 'Prezantoi aplikacionin tonë mobil, duke e bërë blerjen e makinave edhe më të përshtatshme.'
-        },
-        {
-          year: '2023',
-          title: '50,000 Makina të Shitura',
-          description: 'Festoi ndihmën e mbi 45,000 klientëve për të gjetur automjetin e tyre të përkryer.'
-        },
-      ],
-      awards: [
-        {
-          title: 'Tregu Më i Mirë i Automobilave 2023',
-          organization: 'Çmimet e Zgjedhjes së Konsumatorëve',
-          year: '2023',
-          description: 'I njohur për shërbimin e jashtëzakonshëm ndaj klientëve dhe inovacionin e platformës'
-        },
-        {
-          title: 'Startup-i më i Shpejtë në Rritje',
-          organization: 'Çmimet e Inovacionit në Teknologji',
-          year: '2022',
-          description: 'I pranuar për rritjen e shpejtë dhe zgjerimin e tregut'
-        },
-        {
-          title: 'Shkelqim në Shërbimin ndaj Klientëve',
-          organization: 'Çmimet e Industrisë së Automobilave',
-          year: '2023',
-          description: 'I nderuar për kënaqësinë e jashtëzakonshme të klientëve dhe mbështetjen'
-        },
-      ]
-    },
     content: {
       heroTitle: 'Rreth CarMarket365',
-      heroSubtitle: 'Jemi në një mision për ta bërë blerjen dhe shitjen e makinave të thjeshtë, transparente dhe të këndshme. Që nga 2009, kemi qenë duke lidhur blerësit dhe shitësit me besim dhe inovacion.',
+      heroSubtitle: 'Jemi në një mision për ta bërë blerjen dhe shitjen e makinave të thjeshtë, transparente dhe të këndshme. Lidhim blerësit dhe shitësit në Maqedoni dhe në rajon me besim dhe inovacion.',
       missionTitle: 'Misioni Ynë',
       missionContent: 'Të revolucionarizojmë përvojën e blerjes dhe shitjes së makinave duke ofruar një platformë transparente, të besueshme dhe miqësore që lidh njerëzit me automjetin e tyre të përkryer.',
       missionDescription: 'Ne besojmë se çdokush meriton qasje në transport të besueshëm dhe çmime të drejta, pa stres dhe pasiguri që tradicionalisht shoqërohet me blerjen e makinave.',
@@ -3770,7 +3869,7 @@ export const sqTranslations: TranslationStrings = {
       awardsTitle: 'Çmime dhe Njohje',
       awardsDescription: 'Jemi krenarë që jemi njohur nga udhëheqësit e industrisë për inovacionin dhe shërbimin tonë',
       ctaTitle: 'Gati të Bashkoheni me Udhëtimin Tonë?',
-      ctaDescription: 'Nëse jeni duke kërkuar për makinën tuaj të ardhshme ose doni të jeni pjesë e ekipit tonë, do të donim të dëgjonim prej jush.',
+      ctaDescription: 'Nëse kërkoni makinën tuaj të ardhshme ose doni të shisni makinën tuaj, ne jemi këtu për ju.',
       joinTeam: 'Bashkohuni me Ekipin Tonë',
       contactUs: 'Na Kontaktoni',
       browseCars: 'Shfleto Makinat',
@@ -3935,7 +4034,7 @@ export const sqTranslations: TranslationStrings = {
 
   faq: {
     title: 'Pyetje të Shpeshta',
-    subtitle: 'Gjeni përgjigje për pyetjet e zakonshme rreth blerjes, shitjes, financimit dhe përdorimit të CarMarket365.',
+    subtitle: 'Gjeni përgjigje për pyetjet e zakonshme rreth blerjes, shitjes, sigurisë dhe përdorimit të CarMarket365.',
     searchPlaceholder: 'Kërkoni në pyetjet e shpeshta...',
     browseByCategory: 'Shfletoni sipas Kategorisë',
     allQuestions: 'Të Gjitha Pyetjet',
@@ -4045,7 +4144,7 @@ export const sqTranslations: TranslationStrings = {
           id: 'safety-2',
           category: 'safety',
           question: 'Çfarë duhet të bëj nëse një shitës duket i dyshimtë?',
-          answer: 'Besojini instinkteve tuaja. Nëse diçka duket e dyshimtë, mos vazhdoni me transaksionin. Raportoni çdo aktivitet të dyshimtë tek ekipi ynë i sigurisë në safety@carmarket365.com. Ne do të hetojmë dhe do të marrim veprime të përshtatshme.'
+          answer: 'Besojini instinkteve tuaja. Nëse diçka duket e dyshimtë, mos vazhdoni me transaksionin. Raportoni çdo aktivitet të dyshimtë tek ekipi ynë i sigurisë në info@carmarket365.com. Ne do të hetojmë dhe do të marrim veprime të përshtatshme.'
         },
         {
           id: 'safety-3',
@@ -4471,7 +4570,7 @@ export const sqTranslations: TranslationStrings = {
       },
       helpSection: {
         title: 'Keni nevojë për ndihmë? Ne jemi këtu për ju!',
-        message: 'Ekipi ynë i mbështetjes së dilerëve është i disponueshëm për t\'ju ndihmojë të suksedoni. Na kontaktoni në dealers@carmarket365.com ose përmes panelit tuaj të dilerit.',
+        message: 'Ekipi ynë i mbështetjes së dilerëve është i disponueshëm për t\'ju ndihmojë të suksedoni. Na kontaktoni në info@carmarket365.com ose përmes panelit tuaj të dilerit.',
         returnToPlatform: 'Kthehu në Platformë',
         goToDealerDashboard: 'Shko në Panelin e Dilerit',
       },
@@ -4486,7 +4585,7 @@ export const sqTranslations: TranslationStrings = {
       platformCompatibility: 'Pajtueshmëria e Platformës',
       platformCompatibilityDescription: 'Platforma jonë është krijuar për të punuar me teknologjitë ndihmëse dhe mjetet e aksesueshmërisë.',
       weValueYourFeedback: 'Ne Vlerësojmë Mendimin Tuaj',
-      feedbackMessage: 'Nëse hasni ndonjë pengesë aksesueshmërie ose keni sugjerime për përmirësim, mos hezitoni të na kontaktoni në accessibility@carmarket365.com',
+      feedbackMessage: 'Nëse hasni ndonjë pengesë aksesueshmërie ose keni sugjerime për përmirësim, mos hezitoni të na kontaktoni në info@carmarket365.com',
       returnToPlatform: 'Kthehu në Platformë',
       contactAccessibilityTeam: 'Kontakto Ekipin e Aksesueshmërisë',
       visualFeatures: [
@@ -4522,7 +4621,7 @@ export const sqTranslations: TranslationStrings = {
       browserSettings: 'Cilësimet e Shfletuesit',
       platformControls: 'Kontrollet e Platformës',
       questionsAboutCookies: 'Pyetje Rreth Cookies?',
-      questionsMessage: 'Nëse keni pyetje rreth politikës sonë të cookies ose keni nevojë për ndihmë në menaxhimin e preferencave tuaja, na kontaktoni në cookies@carmarket365.com',
+      questionsMessage: 'Nëse keni pyetje rreth politikës sonë të cookies ose keni nevojë për ndihmë në menaxhimin e preferencave tuaja, na kontaktoni në info@carmarket365.com',
       returnToPlatform: 'Kthehu në Platformë',
       cookieSupport: 'Mbështetja për Cookies',
       browserSettingsItems: [
@@ -4624,7 +4723,7 @@ export const sqTranslations: TranslationStrings = {
       },
       emergency: {
         title: 'Qëndroni të Sigurt dhe Raportoni Problemet',
-        message: 'Nëse hasni aktivitet të dyshimtë ose ndjeheni të pasigurt, besoni instinktet tuaja dhe largohuni menjëherë. Raportoni çdo shqetësim në ekipin tonë të sigurisë në safety@carmarket365.com',
+        message: 'Nëse hasni aktivitet të dyshimtë ose ndjeheni të pasigurt, besoni instinktet tuaja dhe largohuni menjëherë. Raportoni çdo shqetësim në ekipin tonë të sigurisë në info@carmarket365.com',
         browseCars: 'Shfletoni Makinat në Siguri',
         reportConcern: 'Raportoni Shqetësim Sigurie',
       },

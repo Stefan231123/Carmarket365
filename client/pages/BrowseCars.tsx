@@ -27,6 +27,7 @@ import { POPULAR_MAKE_NAMES, POPULAR_MOTORCYCLE_MAKES, POPULAR_TRUCK_MAKES } fro
 import { useFavorites } from "@/hooks/useFavorites";
 import { ContactCarModal } from "@/components/ContactCarModal";
 import { useTranslation } from "@/hooks/useTranslation";
+import { VehicleSpecTranslator } from '@/utils/vehicleSpecTranslations';
 import { SEO } from "@/components/SEO";
 
 interface CarFilterParams {
@@ -84,6 +85,7 @@ interface CarFilterParams {
 
 export default function BrowseCars() {
   const { t } = useTranslation();
+  const specs = useMemo(() => new VehicleSpecTranslator(t), [t]);
   const navigate = useNavigate();
   const location = useLocation();
   const [searchQuery, setSearchQuery] = useState("");
@@ -674,15 +676,15 @@ placeholder={t('browseCars.filters.anyLocation')}
                             <div className={`grid gap-3 mb-4 text-sm text-muted-foreground ${viewMode === "list" ? "grid-cols-2 sm:grid-cols-4" : "grid-cols-2"}`}>
                               <div className="flex items-center gap-2">
                                 <Gauge className="h-4 w-4 text-blue-600" />
-<span>{(car.mileage || 0).toLocaleString()} km</span>
+<span>{(car.mileage || 0).toLocaleString('de-DE')} km</span>
                               </div>
                               <div className="flex items-center gap-2">
                                 <Fuel className="h-4 w-4 text-green-600" />
-<span>{car.fuelType || t('browseCars.carCard.gasoline')}</span>
+<span>{car.fuelType ? specs.translateFuelType(car.fuelType) : t('browseCars.carCard.gasoline')}</span>
                               </div>
                               <div className="flex items-center gap-2">
                                 <Calendar className="h-4 w-4 text-purple-600" />
-<span>{car.transmission || t('browseCars.carCard.automatic')}</span>
+<span>{car.transmission ? specs.translateTransmission(car.transmission) : t('browseCars.carCard.automatic')}</span>
                               </div>
                               <div className="flex items-center gap-2">
                                 <MapPin className="h-4 w-4 text-red-600" />
@@ -694,7 +696,7 @@ placeholder={t('browseCars.filters.anyLocation')}
                           <div className={`flex items-center justify-between pt-2 border-t border-zinc-100 ${viewMode === "list" ? "sm:flex-row" : "flex-col"} gap-4`}>
                             <div>
                               <div className={`font-bold text-blue-600 ${viewMode === "list" ? "text-2xl" : "text-xl"} mb-1`}>
-                                €{(car.price || 0).toLocaleString()}
+                                €{(car.price || 0).toLocaleString('de-DE')}
                               </div>
 <div className="text-sm text-muted-foreground">
                                 {car.seller?.dealerName || t('auth.privatePerson')}

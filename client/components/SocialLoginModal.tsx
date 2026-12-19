@@ -162,14 +162,14 @@ export function SocialLoginModal({ isOpen, onClose, provider }: SocialLoginModal
               <div className="bg-red-50 border border-red-200 rounded-lg p-4">
                 <div className="flex items-center gap-2 text-red-700">
                   <Info className="h-4 w-4" />
-                  <span className="text-sm font-medium">Google Login Error</span>
+                  <span className="text-sm font-medium">{t('auth.socialLogin.errorTitle')}</span>
                 </div>
                 <p className="text-red-600 text-sm mt-1">{error}</p>
                 {error.includes('SDK') && (
                   <div className="mt-2 text-xs text-red-500">
-                    <p>Check your internet connection</p>
-                    <p>Disable ad blockers for this site</p>
-                    <p>Try refreshing the page</p>
+                    <p>{t('auth.socialLogin.tipConnection')}</p>
+                    <p>{t('auth.socialLogin.tipAdBlock')}</p>
+                    <p>{t('auth.socialLogin.tipRefresh')}</p>
                   </div>
                 )}
               </div>

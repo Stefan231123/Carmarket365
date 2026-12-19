@@ -1,7 +1,118 @@
 import { TranslationStrings } from '../translations';
 
 export const enTranslations: TranslationStrings = {
+  deleteAccount: {
+    title: 'Delete account and data',
+    subtitle: 'Permanently delete your CarMarket365 account and all associated data.',
+    backToHome: 'Back to home',
+    whatDeleted: {
+      title: 'What will be deleted',
+      profile: 'Your account profile (name, email, phone number)',
+      listings: 'All your vehicle listings and their photos',
+      favorites: 'Your saved cars and search history',
+      messages: 'All messages and enquiries',
+      location: 'Location data linked to your account',
+      sessions: 'Sign-in sessions on all devices',
+      permanent: 'This is permanent and cannot be undone.',
+    },
+    deletedTitle: 'Account deleted',
+    deletedText: 'Your account and all associated data have been permanently deleted.',
+    returnHome: 'Back to home',
+    deleteYourAccount: 'Delete your account',
+    loggedInAs: 'You are signed in as',
+    loggedInText: 'You can delete your account and all data right now.',
+    deleting: 'Deleting account...',
+    deleteNow: 'Permanently delete my account',
+    confirmFirst: 'Are you sure you want to permanently delete your account and ALL its data? This cannot be undone.',
+    confirmFinal: 'FINAL WARNING: this permanently deletes your account, all your listings, photos, saved cars and messages. Continue?',
+    deleteFailed: 'The account could not be deleted. Please try again or email',
+    chooseMethod: 'Choose one of the options below to delete your account and data.',
+    option1: {
+      title: 'Option 1: Sign in and delete instantly',
+      text: 'Sign in to delete your account and all its data straight away.',
+      button: 'Sign in to delete account',
+    },
+    option2: {
+      title: 'Option 2: Send a deletion request',
+      text: 'If you can\'t access your account, enter its email address. We\'ll verify the request and delete the account within 30 days.',
+      emailLabel: 'Email address of your account',
+      emailPlaceholder: 'your@email.com',
+      reasonLabel: 'Reason (optional)',
+      reasonPlaceholder: 'Tell us why you\'re leaving (optional)',
+      submit: 'Send deletion request',
+      sentTitle: 'Request sent',
+      sentText: 'We\'ve received your request and will delete the account within 30 days. A confirmation will be sent to',
+    },
+    requestFailed: 'The request could not be sent. Please try again or email',
+    option3: {
+      title: 'Option 3: Email us',
+      text: 'Send an email with the subject "Account deletion request" and the email address of your account to',
+    },
+    retention: {
+      title: 'Data retention',
+      immediate: 'Deletions by signed-in users take effect immediately.',
+      requests: 'Deletion requests are processed within 30 days.',
+      analytics: 'Anonymous analytics data may be kept to improve the service.',
+      legal: 'Records required by law may be kept for the minimum required period.',
+      backups: 'Backup copies are removed within 90 days.',
+    },
+  },
+  advancedSearch: {
+    activeFilters: 'Active filters',
+    bodyColor: 'Exterior color',
+    bodyType: 'Body type',
+    clearAll: 'Clear all',
+    condition: 'Condition',
+    euroEmission: 'Emission class',
+    filterHint: 'Tip: use specific filters to narrow down your results',
+    fuelType: 'Fuel type',
+    fullServiceHistory: 'Full service history',
+    guarantee: 'Warranty',
+    hadAccident: 'Accident history',
+    interiorColor: 'Interior color',
+    location: 'Location',
+    make: 'Make',
+    mileageFrom: 'Mileage from',
+    mileageTo: 'Mileage to',
+    model: 'Model',
+    nonSmoking: 'Non-smoking vehicle',
+    onlyWithImages: 'With photos only',
+    paintWork: 'Paint type',
+    powerFrom: 'Horsepower from',
+    powerTo: 'Horsepower to',
+    previousOwners: 'Previous owners',
+    priceFrom: 'Price from',
+    priceTo: 'Price to',
+    radius: 'Radius',
+    searchTerm: 'Search',
+    seller: 'Seller',
+    transmission: 'Transmission',
+    upholstery: 'Upholstery',
+    yearFrom: 'Year from',
+    yearTo: 'Year to',
+    carFound: 'car found',
+    carsFound: 'cars found',
+    endOfResults: 'You\'ve seen all available cars',
+    loadMore: 'Load more cars',
+    loadingMore: 'Loading more cars...',
+    noResults: 'No cars found',
+    noResultsDescription: 'Try adjusting your filters or widening your search.',
+    page: 'Page',
+    popularSearches: 'Popular:',
+    searchError: 'Search error',
+    searching: 'Searching...',
+    sortByDate: 'Date added',
+    sortByMileage: 'Mileage',
+    sortByPrice: 'Price',
+    sortByYear: 'Year',
+    suggestion1: 'Remove some filters',
+    suggestion2: 'Widen the price range',
+    suggestion3: 'Increase the location radius',
+    suggestions: 'Suggestions:',
+  },
   messenger: {
+    backToConversations: 'Back to conversations',
+    openFullMessages: 'Open all messages',
     title: 'Messages',
     empty: 'No conversations yet. Message a seller from a listing to start one.',
     messageTo: 'Message {name}',
@@ -20,11 +131,13 @@ export const enTranslations: TranslationStrings = {
     name: 'CarMarket365'
   },
   contact: {
-    phone: '+49 (0) 30 12345678',
-    email: 'info@carmarket365.com',
-    address: 'Berlin, Germany'
+    phone: 'Phone',
+    email: 'Email',
+    address: 'Address'
   },
   common: {
+    noImages: 'No images available',
+    tryAgain: 'Try again',
     loading: 'Loading...',
     error: 'Error',
     retry: 'Retry',
@@ -89,6 +202,9 @@ export const enTranslations: TranslationStrings = {
 
   // Forms - validation, labels, placeholders, actions
   forms: {
+    errors: {
+      sendFailed: 'Failed to send the message. Please try again.',
+    },
     validation: {
       nameRequired: 'Name is required',
       emailRequired: 'Email is required',
@@ -129,6 +245,24 @@ export const enTranslations: TranslationStrings = {
 
   // Modals - titles, descriptions, success messages
   modals: {
+    badges: {
+      new: 'New',
+      certified: 'Certified',
+      financing: 'Financing available',
+      warrantyIncluded: 'Warranty included',
+    },
+    share: {
+      close: 'Close',
+      copyLink: 'Copy link',
+      description: 'Share this listing with friends and family',
+      facebook: 'Facebook',
+      linkCopied: 'Link copied!',
+      linkCopiedToClipboard: 'Link copied to the clipboard',
+      shareOnWhatsApp: 'Share on WhatsApp',
+      shareViaEmail: 'Share by email',
+      title: 'Share this car',
+      twitter: 'X (Twitter)',
+    },
     contactCar: {
       title: 'Contact Seller',
       description: 'Send message about this car',
@@ -450,6 +584,7 @@ export const enTranslations: TranslationStrings = {
   },
 
   auth: {
+    resetLinkInvalid: 'This reset link is invalid or has expired.',
     signIn: 'Sign In',
     signUp: 'Sign Up',
     signOut: 'Sign Out',
@@ -549,6 +684,10 @@ export const enTranslations: TranslationStrings = {
     
     // Social login
     socialLogin: {
+      errorTitle: 'Google sign-in error',
+      tipConnection: 'Check your internet connection',
+      tipAdBlock: 'Turn off ad blockers for this site',
+      tipRefresh: 'Try refreshing the page',
       signingIn: 'Signing in...',
       google: {
         description: 'Use your Google account to quickly sign in or create a new account.',
@@ -1044,6 +1183,8 @@ export const enTranslations: TranslationStrings = {
 
 
   footer: {
+    companyName: 'Car Market 365 LLC',
+    companyAddress: 'Sheridan, Wyoming, USA',
     aboutUs: 'Your trusted market for quality used cars. Find your ideal car among thousands of listings.',
     quickLinks: 'Quick Links',
     searchCars: 'Search Cars',
@@ -1157,6 +1298,58 @@ export const enTranslations: TranslationStrings = {
   },
 
   pages: {
+    imprint: {
+      title: 'Legal Notice',
+      subtitle: 'Legal information and details about our company.',
+      backToHome: 'Back to home',
+      legalInfoTitle: 'Legal information',
+      legalInfoDescription: 'Required legal information for transparency and accountability.',
+      legalInfoText: 'This page contains the legally required information about Car Market 365 LLC, provided in line with applicable transparency rules.',
+      companyDetails: {
+        title: 'Company details',
+        companyName: 'Company name',
+        companyNameValue: 'Car Market 365 LLC',
+        registrationNumber: 'Registration number',
+        registrationNumberValue: '2026-002070923',
+        vatId: 'Entity type',
+        vatIdValue: 'Limited Liability Company (LLC)',
+        commercialRegister: 'Registry',
+        commercialRegisterValue: 'Wyoming Secretary of State',
+      },
+      businessAddress: {
+        title: 'Registered address',
+        registeredAddress: 'Registered address',
+        addressLine1: '30 N Gould St Ste N',
+        addressLine2: 'Sheridan, WY 82801',
+        addressLine3: 'United States',
+      },
+      management: {
+        title: 'Registered agent',
+        managingDirector: 'Registered agent',
+        managingDirectorValue: 'Northwest Registered Agent Service Inc',
+        authorizedRepresentative: 'Authorized representative',
+        authorizedRepresentativeValue: 'Northwest Registered Agent Service Inc',
+      },
+      contactInfo: {
+        title: 'Contact information',
+        phone: 'Phone',
+        phoneValue: '',
+        email: 'Email',
+        emailValue: 'info@carmarket365.com',
+        businessHours: 'Date formed',
+        businessHoursValue: '1 September 2026',
+      },
+      legalNotice: {
+        title: 'Legal notice',
+        paragraph1: 'The content of this website has been created with the greatest possible care. However, we cannot guarantee that it is accurate, complete or up to date.',
+        paragraph2: 'As a service provider we are responsible for our own content on these pages under general law. We are not obliged to monitor third-party information that is transmitted or stored, or to look for circumstances that indicate illegal activity.',
+        paragraph3: 'Obligations to remove or block the use of information under general law remain unaffected. Liability in this respect is only possible from the moment we become aware of a specific infringement.',
+      },
+      questionsTitle: 'Legal questions?',
+      questionsText: 'If you have questions about the legal side of our service or this notice, email us at info@carmarket365.com.',
+      returnToPlatform: 'Back to the platform',
+      contactLegal: 'Contact us',
+    },
     help: {
       title: 'Help Center',
     },
@@ -1232,7 +1425,7 @@ export const enTranslations: TranslationStrings = {
         'Copyright infringement policies'
       ],
       questionsAboutTerms: 'Questions about these terms?',
-      questionsText: 'If you have questions about these terms or need clarification on any provisions, please contact our legal team at legal@carmarket365.com',
+      questionsText: 'If you have questions about these terms or need clarification on any provisions, please contact our legal team at info@carmarket365.com',
       returnToPlatform: 'Return to Platform',
       contactLegalTeam: 'Contact Legal Team'
     },
@@ -1290,7 +1483,7 @@ export const enTranslations: TranslationStrings = {
         'Location data (if permitted)'
       ],
       questionsAboutPrivacy: 'Questions about privacy?',
-      privacyQuestionsText: 'If you have questions about this privacy policy or our data handling practices, please contact our privacy team at privacy@carmarket365.com',
+      privacyQuestionsText: 'If you have questions about this privacy policy or our data handling practices, please contact our privacy team at info@carmarket365.com',
       returnToPlatform: 'Return to Platform',
       contactPrivacyTeam: 'Contact Privacy Team'
     },
@@ -1355,7 +1548,7 @@ export const enTranslations: TranslationStrings = {
         'Reset all cookie preferences'
       ],
       questionsAboutCookies: 'Questions about cookies?',
-      questionsMessage: 'If you have questions about our cookie policy or how we use tracking technologies, please contact our team at privacy@carmarket365.com',
+      questionsMessage: 'If you have questions about our cookie policy or how we use tracking technologies, please contact our team at info@carmarket365.com',
       returnToPlatform: 'Return to Platform',
       cookieSupport: 'Cookie Support'
     },
@@ -1558,7 +1751,7 @@ export const enTranslations: TranslationStrings = {
         },
         {
           question: 'How do I contact customer support?',
-          answer: 'Use the "Contact Us" page, call (555) 123-HELP, email support@carmaket365.com or use the chat function in the lower right corner of any page.'
+          answer: 'Use the Contact Us page or email us at info@carmarket365.com, and we\'ll get back to you as soon as possible.'
         }
       ]
     },
@@ -1709,7 +1902,7 @@ export const enTranslations: TranslationStrings = {
     phone: 'Phone',
     phoneNumber: '1-800-555-0199',
     email: 'Email',
-    emailAddress: 'dealers@carmaket365.com',
+    emailAddress: 'info@carmarket365.com',
     liveChat: 'Zhivoy chat',
     startChat: 'Nachat chat',
     businotssHours: 'Rabochie chasy',
@@ -2053,7 +2246,7 @@ export const enTranslations: TranslationStrings = {
       ],
       
       questionsTitle: 'Voprosy o cookies?',
-      questionsText: 'Esli u vas est questions o our politike cookies ili nuzhna help v upravlenii nastroykami, contact s nami po adresu cookies@carmaket365.com',
+      questionsText: 'Esli u vas est questions o our politike cookies ili nuzhna help v upravlenii nastroykami, contact s nami po adresu info@carmarket365.com',
       returnToPlatform: 'Return to Platform',
       cookieSupport: 'Support cookies'
     },
@@ -2455,6 +2648,7 @@ export const enTranslations: TranslationStrings = {
 
     // All Listings tab
     allListings: {
+      confirmDelete: 'Are you sure you want to delete this listing?',
       title: 'All Listings',
       searchPlaceholder: 'Search listings...',
       filterByStatus: 'Filter by status',
@@ -2614,90 +2808,6 @@ export const enTranslations: TranslationStrings = {
 
   // Static content for About page
   about: {
-    staticContent: {
-      team: [
-        {
-          name: 'Alex Peterson',
-          role: 'CEO & Founder',
-          bio: '15+ years in the automotive industry. Former VP at AutoNation.',
-          image: 'https://images.pexels.com/photos/3764984/pexels-photo-3764984.jpeg?auto=compress&cs=tinysrgb&w=300&h=300&fit=crop',
-          linkedin: '#'
-        },
-        {
-          name: 'Michael Smith',
-          role: 'Chief Technology Officer',
-          bio: 'Former Tesla engineer with expertise in automotive technologies.',
-          image: 'https://images.pexels.com/photos/110844/pexels-photo-110844.jpeg?auto=compress&cs=tinysrgb&w=300&h=300&fit=crop',
-          linkedin: '#'
-        },
-        {
-          name: 'Sarah Johnson',
-          role: 'Head of Customer Service',
-          bio: '10+ years in customer excellence and team leadership.',
-          image: 'https://images.pexels.com/photos/33419739/pexels-photo-33419739.jpeg?auto=compress&cs=tinysrgb&w=300&h=300&fit=crop',
-          linkedin: '#'
-        },
-        {
-          name: 'David Wilson',
-          role: 'VP of Operations',
-          bio: 'Supply chain expert with experience in automotive logistics.',
-          image: 'https://images.pexels.com/photos/3764984/pexels-photo-3764984.jpeg?auto=compress&cs=tinysrgb&w=300&h=300&fit=crop',
-          linkedin: '#'
-        }
-      ],
-      milestonots: [
-        {
-          year: '2009',
-          title: 'Osnovanie company',
-          description: 'Nachali kak notbolsh torgov ploshchadka poderzhann carey v Moskve s videniem revolyutsionizirovat buyu carey.'
-        },
-        {
-          year: '2012',
-          title: 'Zapusk tsifrovoy platform',
-          description: 'Zapustili nashu pervuyu online-ploshchadku, sdelav buyu carey bolee accessnoy.'
-        },
-        {
-          year: '2015',
-          title: '500th Partnotr Dealer',
-          description: 'Reached an important milestonot by partnotring with our 500th verified dealer.'
-        },
-        {
-          year: '2018',
-          title: 'Natsionaln ekspansiya',
-          description: 'Rasshirili operatsii dlya of service clientov po vsey Rossii i stranam SNG.'
-        },
-        {
-          year: '2020',
-          title: 'Zapusk mobiln prilozheniya',
-          description: 'Launched our mobile app, making car shopping even more convenient.'
-        },
-        {
-          year: '2023',
-          title: '50,000 prodata carey',
-          description: 'Otprazdnovali help bolee chem 45,000 clientam v poiske ikh idealn car.'
-        }
-      ],
-      awards: [
-        {
-          title: 'Luchsh carn ploshchadka 2023',
-          organization: 'Premiya vybora potrebiteley',
-          year: '2023',
-          description: 'Recognized for outstanding customer service and platform innovation'
-        },
-        {
-          title: 'Samyy bystrorastushchiy startap',
-          organization: 'Premiya tekhnologicheskikh innovatsiy',
-          year: '2022',
-          description: 'Otmechena za bystryy rost i advancedie rynka'
-        },
-        {
-          title: 'Prevoskhodstvo v obsluzhivanii clientov',
-          organization: 'Premii carnoy industrii',
-          year: '2023',
-          description: 'Nagrazhdena za isklyuchiteln udovletvorenie clientov i podderzhku'
-        }
-      ]
-    },
   },
 
   carReviews: {

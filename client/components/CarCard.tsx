@@ -48,7 +48,7 @@ export function CarCard({ car, layout }: CarCardProps) {
   };
 
   const formatMileage = (mileage: number) => {
-    return new Intl.NumberFormat('en-US').format(mileage);
+    return new Intl.NumberFormat('de-DE').format(mileage);
   };
 
   // Handle both old and new car data structures

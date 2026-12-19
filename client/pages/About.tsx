@@ -1,17 +1,14 @@
+import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { ImageWithFallback } from "@/components/ImageWithFallback";
 import { useTranslation } from "@/hooks/useTranslation";
 import { SEO } from "@/components/SEO";
 import {
-  Users,
   Target,
-  Award,
   TrendingUp,
   Shield,
   Heart,
   Car,
-  Linkedin,
   Mail
 } from "lucide-react";
 
@@ -45,11 +42,7 @@ const getValues = (t: any) => [
 export default function About() {
   const { t } = useTranslation();
   const values = getValues(t);
-  const aboutData = (t('about') as any) || {};
-  const staticContent = aboutData.staticContent || {};
-  const team: any[] = Array.isArray(staticContent.team) ? staticContent.team : [];
-  const milestones: any[] = Array.isArray(staticContent.milestones) ? staticContent.milestones : [];
-  const awards: any[] = Array.isArray(staticContent.awards) ? staticContent.awards : [];
+  const navigate = useNavigate();
   
   return (
     <div className="min-h-screen bg-background">
@@ -63,10 +56,10 @@ export default function About() {
           <p className="text-lg md:text-xl text-muted-foreground mb-8 max-w-3xl mx-auto leading-relaxed">
             {t('about.content.heroSubtitle')}
           </p>
-          <Button size="lg" className="mr-4">
-            {t('about.content.joinTeam')}
+          <Button size="lg" className="mr-4" onClick={() => navigate('/cars')}>
+            {t('about.content.browseCars')}
           </Button>
-          <Button variant="outline" size="lg">
+          <Button variant="outline" size="lg" onClick={() => navigate('/contact')}>
             {t('about.content.contactUs')}
           </Button>
         </div>
@@ -138,117 +131,6 @@ export default function About() {
         </div>
       </div>
 
-      {/* Team Section */}
-      {team.length > 0 && (
-      <div className="py-16">
-        <div className="container mx-auto px-4">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
-              {t('about.content.teamTitle')}
-            </h2>
-            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              {t('about.content.teamDescription')}
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-            {team.map((member: any, index: number) => (
-              <Card key={index} className="text-center hover:shadow-lg transition-shadow">
-                <CardContent className="pt-6">
-                  <div className="relative mb-4">
-                    <ImageWithFallback
-                      src={member.image}
-                      alt={member.name}
-                      className="w-24 h-24 rounded-full mx-auto object-cover"
-                    />
-                  </div>
-                  <h3 className="text-xl font-semibold text-foreground mb-1">{member.name}</h3>
-                  <p className="text-primary font-medium mb-3">{member.role}</p>
-                  <p className="text-sm text-muted-foreground mb-4">{member.bio}</p>
-                  <Button variant="ghost" size="sm">
-                    <Linkedin className="h-4 w-4 mr-2" />
-                    {t('about.content.connect')}
-                  </Button>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-        </div>
-      </div>
-      )}
-
-      {/* Timeline Section */}
-      {milestones.length > 0 && (
-      <div className="py-16 bg-background">
-        <div className="container mx-auto px-4">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
-              {t('about.content.journeyTitle')}
-            </h2>
-            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              {t('about.content.journeyDescription')}
-            </p>
-          </div>
-
-          <div className="max-w-4xl mx-auto">
-            <div className="space-y-8">
-              {milestones.map((milestone: any, index: number) => (
-                <div key={index} className="flex items-start gap-6">
-                  <div className="flex-shrink-0">
-                    <div className="w-12 h-12 bg-primary rounded-full flex items-center justify-center">
-                      <span className="text-white font-bold text-sm">{milestone.year}</span>
-                    </div>
-                  </div>
-                  <div className="flex-1">
-                    <h3 className="text-xl font-semibold text-foreground mb-2">
-                      {milestone.title}
-                    </h3>
-                    <p className="text-muted-foreground">{milestone.description}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </div>
-      )}
-
-      {/* Awards & Recognition */}
-      {awards.length > 0 && (
-      <div className="py-16 bg-muted/20">
-        <div className="container mx-auto px-4 text-center">
-          <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
-            {t('about.content.awardsTitle')}
-          </h2>
-          <p className="text-lg text-muted-foreground mb-12 max-w-2xl mx-auto">
-            {t('about.content.awardsDescription')}
-          </p>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-4xl mx-auto">
-            {awards.map((award: any, index: number) => {
-              const iconColors = [
-                { bg: 'bg-yellow-100', text: 'text-yellow-600', Icon: Award },
-                { bg: 'bg-blue-100', text: 'text-blue-600', Icon: TrendingUp },
-                { bg: 'bg-green-100', text: 'text-green-600', Icon: Users }
-              ];
-              const iconStyle = iconColors[index % iconColors.length];
-              const Icon = iconStyle.Icon;
-              
-              return (
-                <div key={index} className="text-center">
-                  <div className={`${iconStyle.bg} rounded-full p-4 w-16 h-16 flex items-center justify-center mx-auto mb-4`}>
-                    <Icon className={`h-8 w-8 ${iconStyle.text}`} />
-                  </div>
-                  <h3 className="font-semibold text-foreground mb-2">{award.title}</h3>
-                  <p className="text-sm text-muted-foreground">{award.organization} {award.year}</p>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </div>
-      )}
-
       {/* Contact CTA */}
       <div className="py-16 bg-primary">
         <div className="container mx-auto px-4 text-center">
@@ -259,11 +141,11 @@ export default function About() {
             {t('about.content.ctaDescription')}
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button variant="secondary" size="lg">
+            <Button variant="secondary" size="lg" onClick={() => navigate('/cars')}>
               <Car className="h-5 w-5 mr-2" />
               {t('about.content.browseCars')}
             </Button>
-            <Button variant="outline" size="lg">
+            <Button variant="outline" size="lg" onClick={() => navigate('/contact')}>
               <Mail className="h-5 w-5 mr-2" />
               {t('about.content.contactUs')}
             </Button>

@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { ArrowLeft, MapPin, Phone, Shield, Clock, Star, Loader2 } from "lucide-react";
+import { ArrowLeft, MapPin, Phone, Shield, Star, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { ImageWithFallback } from '@/components/ImageWithFallback';
@@ -56,10 +56,6 @@ export default function RegisteredDealers() {
               <div className="flex items-center space-x-1">
                 <Star className="h-4 w-4" />
                 <span>{t('registeredDealers.customerRated')}</span>
-              </div>
-              <div className="flex items-center space-x-1">
-                <Clock className="h-4 w-4" />
-                <span>{t('registeredDealers.supportAvailable')}</span>
               </div>
             </div>
           </div>

@@ -460,7 +460,7 @@ export default function DealerDashboard() {
                           <div className="min-w-0">
                             <h3 className="font-medium text-sm truncate">{listing.title}</h3>
                             <p className="text-lg font-bold text-primary">€{listing.price.toLocaleString()}</p>
-                            <p className="text-xs text-muted-foreground">{listing.mileage?.toLocaleString()} km • {listing.year}</p>
+                            <p className="text-xs text-muted-foreground">{listing.mileage?.toLocaleString('de-DE')} km • {listing.year}</p>
                           </div>
                           <div className="flex-shrink-0">
                             {getStatusBadge(listing.status)}
@@ -524,7 +524,7 @@ export default function DealerDashboard() {
                           />
                           <div>
                             <p className="font-medium">{listing.title}</p>
-                            <p className="text-sm text-muted-foreground">{listing.mileage?.toLocaleString()} km • {listing.year}</p>
+                            <p className="text-sm text-muted-foreground">{listing.mileage?.toLocaleString('de-DE')} km • {listing.year}</p>
                           </div>
                         </div>
                       </TableCell>
@@ -728,7 +728,7 @@ export default function DealerDashboard() {
                     <div className="text-sm text-muted-foreground">
                       <p>
                         {listing.details || [
-                          listing.mileage ? `${listing.mileage.toLocaleString()} km` : '',
+                          listing.mileage ? `${listing.mileage.toLocaleString('de-DE')} km` : '',
                           listing.fuelType ? vehicleTranslator.translateFuelType(listing.fuelType) : '',
                           listing.transmission ? vehicleTranslator.translateTransmission(listing.transmission) : '',
                         ].filter(Boolean).join(' • ')}

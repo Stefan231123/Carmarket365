@@ -61,9 +61,9 @@ export default function ResetPassword() {
       <div className="min-h-screen flex items-center justify-center bg-muted/30 px-4">
         <Card className="w-full max-w-md rounded-2xl">
           <CardContent className="pt-6 text-center">
-            <p className="text-muted-foreground mb-4">Invalid or expired reset link.</p>
+            <p className="text-muted-foreground mb-4">{t('auth.resetLinkInvalid')}</p>
             <Button onClick={() => navigate('/signin')} className="rounded-full">
-              Back to Sign In
+              {t('auth.backToSignIn')}
             </Button>
           </CardContent>
         </Card>
