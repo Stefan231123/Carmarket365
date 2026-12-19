@@ -660,6 +660,49 @@ export default function AdvancedSearch() {
   const guaranteeOptions = getTranslatedArray('guaranteeOptions', fallbackGuaranteeOptions);
   const previousOwnersOptions = getTranslatedArray('previousOwnersOptions', fallbackPreviousOwnersOptions);
   
+  // Option lists whose VALUES match what listings store (enums / canonical
+  // English strings from the sell form) and whose LABELS are translated.
+  // Previously the translated label itself was sent as the filter value
+  // (e.g. "Дизел"), which the API rejects or never matches.
+  const opt = (pairs: Array<[string, string]>) => pairs.map(([value, key]) => ({ value, label: t(key) }));
+  const fuelOptions = opt([
+    ['GASOLINE', 'sell.fuelTypes.gasoline'], ['DIESEL', 'sell.fuelTypes.diesel'], ['ELECTRIC', 'sell.fuelTypes.electric'],
+    ['HYBRID', 'sell.fuelTypes.hybrid'], ['PLUGIN_HYBRID', 'sell.fuelTypes.pluginHybrid'], ['LPG', 'sell.fuelTypes.lpg'],
+    ['CNG', 'sell.fuelTypes.cng'], ['HYDROGEN', 'sell.fuelTypes.hydrogen'],
+  ]);
+  const gearOptions = opt([
+    ['MANUAL', 'sell.transmissions.manual'], ['AUTOMATIC', 'sell.transmissions.automatic'],
+    ['SEMI_AUTOMATIC', 'sell.transmissions.semiAutomatic'], ['CVT', 'sell.transmissions.cvt'],
+  ]);
+  const sellerOptions = [
+    { value: 'private', label: getSimpleText('Приватен продавач', 'Shitës privat', 'Private seller') },
+    { value: 'dealer', label: getSimpleText('Дилер', 'Diler', 'Dealer') },
+  ];
+  // Same scale as the sell form (excellent -> CERTIFIED, good -> USED, fair -> DAMAGED).
+  const conditionOptions = opt([
+    ['CERTIFIED', 'sell.conditions.excellent'], ['USED', 'sell.conditions.good'], ['DAMAGED', 'sell.conditions.fair'],
+  ]);
+  const colorOptions = opt(
+    ['Black', 'White', 'Silver', 'Gray', 'Red', 'Blue', 'Green', 'Brown', 'Gold', 'Orange', 'Purple', 'Yellow', 'Beige']
+      .map((c): [string, string] => [c, `sell.colors.${c.toLowerCase()}`]),
+  );
+  const paintOptions = opt([
+    ['Solid', 'sell.paintWorkTypes.solid'], ['Metallic', 'sell.paintWorkTypes.metallic'], ['Pearl', 'sell.paintWorkTypes.pearl'],
+    ['Matte', 'sell.paintWorkTypes.matte'], ['Two-tone', 'sell.paintWorkTypes.twoTone'], ['Custom', 'sell.paintWorkTypes.custom'],
+  ]);
+  const upholsteryOptions = opt([
+    ['Fabric', 'sell.upholsteryTypes.fabric'], ['Leather', 'sell.upholsteryTypes.leather'], ['Leatherette', 'sell.upholsteryTypes.leatherette'],
+    ['Alcantara', 'sell.upholsteryTypes.alcantara'], ['Vinyl', 'sell.upholsteryTypes.vinyl'], ['Combination', 'sell.upholsteryTypes.combination'],
+  ]);
+  const optionLabel = (field: string, value: string): string | undefined => {
+    const lists: Record<string, Array<{ value: string; label: string }>> = {
+      fuelType: fuelOptions, gear: gearOptions, seller: sellerOptions, sellerType: sellerOptions,
+      vehicleCondition: conditionOptions, bodyColor: colorOptions, interiorColor: colorOptions,
+      paintWork: paintOptions, upholstery: upholsteryOptions,
+    };
+    return lists[field]?.find((o) => o.value === value)?.label;
+  };
+
   // Arrays that don't have translations yet (keep as fallback)
   const numberOfSeatsOptions = fallbackNumberOfSeatsOptions;
   const radiusOptions = fallbackRadiusOptions;
@@ -1098,6 +1141,7 @@ export default function AdvancedSearch() {
         {getActiveFilterCount() > 0 && (
           <FilterChips
             filters={filters}
+            optionLabel={optionLabel}
             onRemoveFilter={handleRemoveFilter}
             onClearAll={clearAllFilters}
             className="mb-8"
@@ -1211,8 +1255,8 @@ export default function AdvancedSearch() {
                     </SelectTrigger>
                     <SelectContent>
                       <SelectItem value="any">{getAdvancedSearchText('placeholders.any', 'Any Fuel Type')}</SelectItem>
-                      {fuelTypes.map(fuel => (
-                        <SelectItem key={fuel} value={fuel}>{fuel}</SelectItem>
+                      {fuelOptions.map(o => (
+                        <SelectItem key={o.value} value={o.value}>{o.label}</SelectItem>
                       ))}
                     </SelectContent>
                   </Select>
@@ -1554,8 +1598,8 @@ export default function AdvancedSearch() {
                       </SelectTrigger>
                       <SelectContent>
                         <SelectItem value="any">{getAdvancedSearchText('placeholders.anyTransmission', 'Any Transmission')}</SelectItem>
-                        {gearTypes.map(gear => (
-                          <SelectItem key={gear} value={gear}>{gear}</SelectItem>
+                        {gearOptions.map(o => (
+                          <SelectItem key={o.value} value={o.value}>{o.label}</SelectItem>
                         ))}
                       </SelectContent>
                     </Select>
@@ -1729,8 +1773,8 @@ export default function AdvancedSearch() {
                     </SelectTrigger>
                     <SelectContent>
                       <SelectItem value="any">{getAdvancedSearchText('placeholders.anySeller', 'Any Seller')}</SelectItem>
-                      {sellerTypes.map(seller => (
-                        <SelectItem key={seller} value={seller}>{seller}</SelectItem>
+                      {sellerOptions.map(o => (
+                        <SelectItem key={o.value} value={o.value}>{o.label}</SelectItem>
                       ))}
                     </SelectContent>
                   </Select>
@@ -1744,8 +1788,8 @@ export default function AdvancedSearch() {
                     </SelectTrigger>
                     <SelectContent>
                       <SelectItem value="any">{getAdvancedSearchText('placeholders.anyCondition', 'Any Condition')}</SelectItem>
-                      {vehicleConditionTypes.map(condition => (
-                        <SelectItem key={condition} value={condition}>{condition}</SelectItem>
+                      {conditionOptions.map(o => (
+                        <SelectItem key={o.value} value={o.value}>{o.label}</SelectItem>
                       ))}
                     </SelectContent>
                   </Select>
@@ -1815,8 +1859,8 @@ export default function AdvancedSearch() {
                     </SelectTrigger>
                     <SelectContent>
                       <SelectItem value="any">{getAdvancedSearchText('placeholders.anyColor', 'Било која боја')}</SelectItem>
-                      {bodyColors.map(color => (
-                        <SelectItem key={color} value={color}>{color}</SelectItem>
+                      {colorOptions.map(o => (
+                        <SelectItem key={o.value} value={o.value}>{o.label}</SelectItem>
                       ))}
                     </SelectContent>
                   </Select>
@@ -1830,8 +1874,8 @@ export default function AdvancedSearch() {
                     </SelectTrigger>
                     <SelectContent>
                       <SelectItem value="any">{getAdvancedSearchText('placeholders.anyPaintType', 'Any Paint Type')}</SelectItem>
-                      {paintWorkTypes.map(paint => (
-                        <SelectItem key={paint} value={paint}>{paint}</SelectItem>
+                      {paintOptions.map(o => (
+                        <SelectItem key={o.value} value={o.value}>{o.label}</SelectItem>
                       ))}
                     </SelectContent>
                   </Select>
@@ -1855,8 +1899,8 @@ export default function AdvancedSearch() {
                     </SelectTrigger>
                     <SelectContent>
                       <SelectItem value="any">{getAdvancedSearchText('placeholders.anyColor', 'Било која боја')}</SelectItem>
-                      {interiorColors.map(color => (
-                        <SelectItem key={color} value={color}>{color}</SelectItem>
+                      {colorOptions.map(o => (
+                        <SelectItem key={o.value} value={o.value}>{o.label}</SelectItem>
                       ))}
                     </SelectContent>
                   </Select>
@@ -1870,8 +1914,8 @@ export default function AdvancedSearch() {
                     </SelectTrigger>
                     <SelectContent>
                       <SelectItem value="any">{getAdvancedSearchText('placeholders.anyMaterial', 'Било кој материјал')}</SelectItem>
-                      {upholsteryTypes.map(material => (
-                        <SelectItem key={material} value={material}>{material}</SelectItem>
+                      {upholsteryOptions.map(o => (
+                        <SelectItem key={o.value} value={o.value}>{o.label}</SelectItem>
                       ))}
                     </SelectContent>
                   </Select>
