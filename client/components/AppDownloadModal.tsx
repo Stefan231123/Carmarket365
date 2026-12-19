@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
-import { Dialog, DialogContent } from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
+import { COOKIE_CONSENT_EVENT, hasAnsweredCookieConsent } from "@/components/CookieConsent";
 import { useTranslation } from "@/hooks/useTranslation";
 import { Zap, Bell, Smartphone } from "lucide-react";
 
@@ -43,13 +44,26 @@ export function AppDownloadModal() {
     if (!IOS_URL && !ANDROID_URL) return;
     if (readShowCount() >= MAX_SHOWS) return;
 
-    const timer = setTimeout(() => {
-      // Recheck at fire time in case another tab bumped it.
-      if (readShowCount() >= MAX_SHOWS) return;
-      setOpen(true);
-      bumpShowCount();
-    }, SHOW_DELAY_MS);
-    return () => clearTimeout(timer);
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const schedule = () => {
+      timer = setTimeout(() => {
+        // Recheck at fire time in case another tab bumped it.
+        if (readShowCount() >= MAX_SHOWS) return;
+        setOpen(true);
+        bumpShowCount();
+      }, SHOW_DELAY_MS);
+    };
+
+    // Never open on top of the cookie banner: wait until it has been answered.
+    if (hasAnsweredCookieConsent()) {
+      schedule();
+    } else {
+      window.addEventListener(COOKIE_CONSENT_EVENT, schedule, { once: true });
+    }
+    return () => {
+      window.removeEventListener(COOKIE_CONSENT_EVENT, schedule);
+      if (timer) clearTimeout(timer);
+    };
   }, []);
 
   const s = (mk: string, en: string, sq: string): string => {
@@ -71,13 +85,13 @@ export function AppDownloadModal() {
               className="rounded-2xl shadow-lg"
             />
           </div>
-          <h2 className="text-center text-2xl font-bold tracking-tight text-balance">
+          <DialogTitle className="text-center text-2xl font-bold tracking-tight text-balance">
             {s(
               "Симни ја апликацијата CarMarket365",
               "Get the CarMarket365 app",
               "Merr aplikacionin CarMarket365",
             )}
-          </h2>
+          </DialogTitle>
           <p className="text-center text-sm text-white/70 mt-2 max-w-sm mx-auto">
             {s(
               "Побрзо пребарување, push известувања за нови огласи и сè што ти треба на едно место.",

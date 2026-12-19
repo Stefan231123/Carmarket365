@@ -14,89 +14,28 @@ export interface GeolocationProvider {
   detect(): Promise<GeolocationResult | null>;
 }
 
-// ipapi.co service (free HTTPS, 1000 requests/day, no API key required)
-class IPAPIProvider implements GeolocationProvider {
-  name = 'ipapi.co';
+// Vercel edge function (api/geo.ts) that reads the x-vercel-ip-country header.
+// No third-party service, no rate limit.
+class EdgeGeoProvider implements GeolocationProvider {
+  name = 'edge';
 
   async detect(): Promise<GeolocationResult | null> {
     try {
       const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), 5000);
-
-      const response = await fetch('https://ipapi.co/json/', {
-        signal: controller.signal,
-      });
-
+      const timeoutId = setTimeout(() => controller.abort(), 3000);
+      const response = await fetch('/api/geo', { signal: controller.signal });
       clearTimeout(timeoutId);
-
-      if (!response.ok) {
-        throw new Error(`HTTP ${response.status}`);
-      }
-
+      if (!response.ok) return null;
+      const contentType = response.headers.get('content-type') || '';
+      if (!contentType.includes('application/json')) return null; // dev server / SPA fallback
       const data = await response.json();
-
-      if (data.error) {
-        throw new Error(data.reason || 'API error');
-      }
-
-      return {
-        countryCode: data.country_code?.toLowerCase() || '',
-        country: data.country_name || '',
-        region: data.region,
-        city: data.city,
-        ip: data.ip,
-        confidence: 0.8,
-      };
+      const countryCode = typeof data?.countryCode === 'string' ? data.countryCode.toLowerCase() : '';
+      if (!/^[a-z]{2}$/.test(countryCode)) return null;
+      return { countryCode, country: countryCode.toUpperCase(), confidence: 0.9 };
     } catch (error) {
-      console.warn('ipapi.co geolocation failed:', error);
+      console.warn('Edge geolocation failed:', error);
       return null;
     }
-  }
-}
-
-// IPify + IPStack fallback (requires API key for production)
-class IPifyProvider implements GeolocationProvider {
-  name = 'IPify';
-
-  async detect(): Promise<GeolocationResult | null> {
-    try {
-      // First get the IP
-      const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), 5000);
-      
-      const ipResponse = await fetch('https://api.ipify.org?format=json', {
-        signal: controller.signal,
-      });
-      
-      clearTimeout(timeoutId);
-      const ipData = await ipResponse.json();
-      
-      // For demo, we'll use a mock geolocation based on IP pattern
-      // In production, you'd use a service like IPStack, MaxMind, etc.
-      const mockLocation = this.getMockLocationFromIP(ipData.ip);
-      
-      return {
-        countryCode: mockLocation.countryCode,
-        country: mockLocation.country,
-        ip: ipData.ip,
-        confidence: 0.6, // Lower confidence for mock data
-      };
-    } catch (error) {
-      console.warn('IPify geolocation failed:', error);
-      return null;
-    }
-  }
-
-  private getMockLocationFromIP(ip: string): { countryCode: string; country: string } {
-    // Mock geolocation based on IP patterns (for development/demo)
-    // In production, replace with actual geolocation service
-    const lastOctet = parseInt(ip.split('.').pop() || '0');
-    
-    if (lastOctet < 85) return { countryCode: 'mk', country: 'North Macedonia' };
-    if (lastOctet < 170) return { countryCode: 'al', country: 'Albania' };
-    if (lastOctet < 255) return { countryCode: 'xk', country: 'Kosovo' };
-
-    return { countryCode: 'mk', country: 'North Macedonia' }; // Default
   }
 }
 
@@ -149,15 +88,25 @@ class TimezoneProvider implements GeolocationProvider {
 export class GeolocationService {
   private providers: GeolocationProvider[] = [
     new TimezoneProvider(),
-    new IPAPIProvider(),
-    new IPifyProvider(),
+    new EdgeGeoProvider(),
   ];
 
   private cache: { result: GeolocationResult; timestamp: number } | null = null;
-  private readonly CACHE_DURATION = 30 * 60 * 1000; // 30 minutes
+  private readonly CACHE_DURATION = 24 * 60 * 60 * 1000; // 24 hours
+  private readonly STORAGE_KEY = 'cm365_geo';
+
+  private readStored(): { result: GeolocationResult; timestamp: number } | null {
+    try {
+      const raw = typeof localStorage !== 'undefined' ? localStorage.getItem(this.STORAGE_KEY) : null;
+      return raw ? JSON.parse(raw) : null;
+    } catch {
+      return null;
+    }
+  }
 
   async detectCountry(): Promise<GeolocationResult | null> {
-    // Check cache first
+    // Check cache first (memory, then localStorage so we look up once per visitor per day)
+    if (!this.cache) this.cache = this.readStored();
     if (this.cache && Date.now() - this.cache.timestamp < this.CACHE_DURATION) {
       return this.cache.result;
     }
@@ -169,6 +118,7 @@ export class GeolocationService {
 
         if (result && result.countryCode) {
           this.cache = { result, timestamp: Date.now() };
+          try { localStorage.setItem(this.STORAGE_KEY, JSON.stringify(this.cache)); } catch { /* private mode */ }
           return result;
         }
       } catch (error) {
@@ -217,6 +167,7 @@ export class GeolocationService {
   // Clear cache (useful for testing)
   clearCache(): void {
     this.cache = null;
+    try { localStorage.removeItem(this.STORAGE_KEY); } catch { /* ignore */ }
   }
 }
 

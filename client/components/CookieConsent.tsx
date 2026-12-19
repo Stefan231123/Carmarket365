@@ -4,6 +4,19 @@ import { useTranslation } from "@/hooks/useTranslation";
 import { UPDATE_COOKIE_CONSENT } from "@/lib/graphql/operations";
 
 const COOKIE_CONSENT_KEY = "carmarket365_cookie_consent";
+export const COOKIE_CONSENT_EVENT = "cm365:cookie-consent";
+
+export function hasAnsweredCookieConsent(): boolean {
+  try {
+    return localStorage.getItem(COOKIE_CONSENT_KEY) !== null;
+  } catch {
+    return true; // storage blocked: the banner can't persist either, don't hold other UI back
+  }
+}
+
+function announceConsent() {
+  try { window.dispatchEvent(new Event(COOKIE_CONSENT_EVENT)); } catch {}
+}
 
 export function hasAnalyticsConsent(): boolean {
   try {
@@ -40,12 +53,14 @@ export function CookieConsent() {
     try { localStorage.setItem(COOKIE_CONSENT_KEY, "accepted"); } catch {}
     syncConsentToBackend(true);
     setIsVisible(false);
+    announceConsent();
   };
 
   const handleDecline = () => {
     try { localStorage.setItem(COOKIE_CONSENT_KEY, "declined"); } catch {}
     syncConsentToBackend(false);
     setIsVisible(false);
+    announceConsent();
   };
 
   // Waiting for the translations avoids a flash of English before the banner settles.
