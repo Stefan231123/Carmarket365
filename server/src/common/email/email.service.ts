@@ -1,5 +1,6 @@
 import { Injectable, Logger } from '@nestjs/common';
 import { Resend } from 'resend';
+import { priceDropEmail } from './price-drop.email';
 
 export interface EmailTemplate {
   to: string;
@@ -374,43 +375,12 @@ export class EmailService {
     oldPrice: number,
     newPrice: number,
     carId: string,
+    language?: string,
   ): Promise<boolean> {
     const carUrl = `${this.frontendUrl}/cars/${carId}`;
-    const savings = Math.round(oldPrice - newPrice);
-    const pct = Math.round(((oldPrice - newPrice) / oldPrice) * 100);
-    const safeName = this.escapeHtml(name);
-    const safeCarTitle = this.escapeHtml(carTitle);
     return this.sendEmail({
       to: email,
-      subject: `Price drop on a saved car: ${carTitle}`,
-      html: `
-        <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
-          <div style="background: #000; padding: 24px; text-align: center;">
-            <h1 style="color: #fff; margin: 0; font-size: 24px;">CarMarket365</h1>
-          </div>
-          <div style="padding: 32px 24px;">
-            <h2 style="color: #111;">Price dropped on a car you saved!</h2>
-            <p style="color: #555; line-height: 1.6;">Hi${safeName ? ' ' + safeName : ''},</p>
-            <p style="color: #555; line-height: 1.6;">
-              The price on <strong>${safeCarTitle}</strong>, which you saved, has been reduced.
-            </p>
-            <div style="background: #f0fdf4; border-radius: 12px; padding: 20px; margin: 20px 0; text-align: center;">
-              <p style="margin: 0 0 4px; color: #999; text-decoration: line-through; font-size: 18px;">€${oldPrice.toLocaleString()}</p>
-              <p style="margin: 0; color: #16a34a; font-size: 28px; font-weight: bold;">€${newPrice.toLocaleString()}</p>
-              <p style="margin: 8px 0 0; color: #16a34a; font-size: 14px;">Save €${savings.toLocaleString()} (${pct}% off)</p>
-            </div>
-            <div style="text-align: center; margin: 32px 0;">
-              <a href="${carUrl}" style="display: inline-block; background: #000; color: #fff; padding: 14px 40px; border-radius: 24px; text-decoration: none; font-weight: bold;">
-                View Listing
-              </a>
-            </div>
-          </div>
-          <div style="background: #f5f5f5; padding: 16px 24px; text-align: center; color: #999; font-size: 12px;">
-            &copy; ${new Date().getFullYear()} CarMarket365. All rights reserved.
-          </div>
-        </div>
-      `,
-      text: `Price drop on "${carTitle}": was €${oldPrice.toLocaleString()}, now €${newPrice.toLocaleString()} (save €${savings.toLocaleString()}). View: ${carUrl}`,
+      ...priceDropEmail(language, { name, carTitle, oldPrice, newPrice, carUrl }),
     });
   }
 
