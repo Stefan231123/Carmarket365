@@ -1,6 +1,11 @@
 import { TranslationStrings } from '../translations';
 
 export const enTranslations: TranslationStrings = {
+  faq: {
+    title: 'Frequently asked questions',
+    subtitle: 'Find answers to common questions about buying, selling, safety and using CarMarket365.',
+    searchPlaceholder: 'Search the FAQ...',
+  },
   deleteAccount: {
     title: 'Delete account and data',
     subtitle: 'Permanently delete your CarMarket365 account and all associated data.',
@@ -131,11 +136,82 @@ export const enTranslations: TranslationStrings = {
     name: 'CarMarket365'
   },
   contact: {
+    backToHome: 'Back to home',
+    title: 'Contact us',
+    subtitle: 'We\'re here to help. Get in touch with any questions or for support.',
+    mainTitle: 'How can we help?',
+    mainDescription: 'Our team is here to answer your questions and help you.',
+    contactOverview: 'Whether you need help buying a car, have questions about selling, or want to know more about CarMarket365, email us and we\'ll get back to you.',
+    emailSupport: {
+      title: 'Email support',
+      generalInquiries: 'General inquiries',
+    },
+    form: {
+      title: 'Send us a message',
+      subtitle: 'Fill in the form below and we\'ll reply as soon as possible.',
+      inquiryType: {
+        label: 'Inquiry type',
+        placeholder: 'Choose an inquiry type',
+        options: {
+          buying: 'Buying a car',
+          selling: 'Selling a car',
+          financing: 'Financing',
+          dealer: 'Dealer services',
+          support: 'Technical support',
+          other: 'Other',
+        },
+      },
+      required: '*',
+      fields: {
+        fullName: 'Full name',
+        email: 'Email',
+        phone: 'Phone',
+        subject: 'Subject',
+        message: 'Message',
+      },
+      placeholders: {
+        name: 'Your name',
+        email: 'your.email@example.com',
+        phone: '+389 XX XXX XXX',
+        subject: 'Briefly describe your question',
+        message: 'Describe your question or request in detail...',
+      },
+      submitButton: 'Send message',
+      disclaimer: 'By sending this form, you agree to our Terms of Service and Privacy Policy.',
+    },
+    success: {
+      title: 'Message sent!',
+      message: 'Thank you for contacting us. We\'ll reply within 24 hours.',
+    },
+    quickHelp: {
+      title: 'Quick help',
+      subtitle: 'Find quick answers to common questions',
+      options: {
+        buyingGuide: {
+          title: 'Buying guide',
+          description: 'Learn how to buy a car on our platform',
+        },
+        sellingGuide: {
+          title: 'Selling guide',
+          description: 'Find out how to sell your car',
+        },
+        faq: {
+          title: 'Frequently asked questions',
+          description: 'Find answers to common questions',
+        },
+        safetyTips: {
+          title: 'Safety tips',
+          description: 'Important tips for a safe transaction',
+        },
+      },
+    },
     phone: 'Phone',
     email: 'Email',
     address: 'Address'
   },
   common: {
+    backToHome: 'Back to home',
+    saving: 'Saving…',
     noImages: 'No images available',
     tryAgain: 'Try again',
     loading: 'Loading...',
@@ -206,6 +282,8 @@ export const enTranslations: TranslationStrings = {
       sendFailed: 'Failed to send the message. Please try again.',
     },
     validation: {
+      passwordMinLength: 'Password must be at least 8 characters',
+      passwordMismatch: 'Passwords do not match',
       nameRequired: 'Name is required',
       emailRequired: 'Email is required',
       emailInvalid: 'Please enter a valid email',
@@ -233,6 +311,7 @@ export const enTranslations: TranslationStrings = {
       message: 'Message',
     },
     placeholders: {
+      egFiftyThousand: 'e.g. 50.000 km',
       enterFullName: 'Enter your full name',
       enterEmail: 'Enter your email',
       enterPhone: 'Enter your Phone number',
@@ -428,6 +507,7 @@ export const enTranslations: TranslationStrings = {
     upholstery: 'Upholstery Type',
   },
     searchForm: {
+      anyLocation: 'Any location',
       make: 'Make',
       model: 'Model',
       priceFrom: 'Price From',
@@ -507,6 +587,7 @@ export const enTranslations: TranslationStrings = {
   },
 
   header: {
+    userMenu: 'User menu',
     welcome: 'Welcome to CarMarket365',
     signIn: 'Sign In',
     signOut: 'Sign Out',
@@ -584,6 +665,10 @@ export const enTranslations: TranslationStrings = {
   },
 
   auth: {
+    newPassword: 'New password',
+    enterNewPassword: 'Enter your new password below.',
+    passwordResetSuccess: 'Password changed',
+    passwordResetSuccessMessage: 'Your password has been updated. You can now sign in with your new password.',
     resetLinkInvalid: 'This reset link is invalid or has expired.',
     signIn: 'Sign In',
     signUp: 'Sign Up',
@@ -793,6 +878,31 @@ export const enTranslations: TranslationStrings = {
   },
 
   sell: {
+    validation: {
+      makeModelRequired: 'Make and model are required',
+      priceRequired: 'Enter a valid price',
+      mileageRequired: 'Enter a valid mileage',
+      locationRequired: 'Location is required',
+      imageRequired: 'Upload at least one photo',
+    },
+    success: 'Success',
+    makeLabel: 'Make',
+    modelLabel: 'Model',
+    yearLabel: 'Year',
+    priceLabel: 'Price',
+    mileageLabel: 'Mileage',
+    locationLabel: 'Location',
+    fuelTypeLabel: 'Fuel type',
+    transmissionLabel: 'Transmission',
+    conditionLabel: 'Condition',
+    exteriorColorLabel: 'Exterior color',
+    interiorColorLabel: 'Interior color',
+    descriptionLabel: 'Description',
+    contactInfoTitle: 'Contact information',
+    phoneLabel: 'Phone',
+    emailLabel: 'Email',
+    addPhotosTitle: 'Add photos',
+    existingPhotos: 'Existing photos',
     title: 'Sell Your Car',
     expressTitle: 'Express Sale',
     sellYourCar: 'Sell Your Vehicle',
@@ -864,6 +974,10 @@ export const enTranslations: TranslationStrings = {
     
     // Form fields and labels
     fields: {
+      licenseClass: 'Licence category',
+      cylinders: 'Cylinders',
+      coolingType: 'Cooling type',
+      starterType: 'Starter type',
       make: 'Make',
       model: 'Model',
       year: 'Year',
@@ -906,6 +1020,10 @@ export const enTranslations: TranslationStrings = {
     
     // Placeholders
     placeholders: {
+      selectLicenseClass: 'Choose a licence category',
+      selectCylinders: 'Choose number of cylinders',
+      selectCoolingType: 'Choose a cooling type',
+      selectStarterType: 'Choose a starter type',
       selectMake: 'Select make',
       enterModel: 'Enter model',
       selectYear: 'Select year',
@@ -947,6 +1065,7 @@ export const enTranslations: TranslationStrings = {
 
     // Button labels
     buttons: {
+      startSelling: 'Sell your car',
       nextStep: 'Next Step',
       previous: 'Previous',
       createListing: 'Create Listing',
@@ -1032,6 +1151,7 @@ export const enTranslations: TranslationStrings = {
     
     // Conditions
     conditions: {
+      needsWork: 'Needs work',
       new: 'New',
       likeNew: 'Like New',
       excellent: 'Excellent',
@@ -1116,6 +1236,7 @@ export const enTranslations: TranslationStrings = {
 
     // Progress messages
     progress: {
+      uploadingImage: 'Uploading image',
       creatingListing: 'Creating listing...',
     },
     photoFailed: 'Photo {number}',
@@ -1183,6 +1304,11 @@ export const enTranslations: TranslationStrings = {
 
 
   footer: {
+    recaptchaNotice: 'This site is protected by reCAPTCHA and the Google ',
+    googlePrivacy: 'Privacy Policy',
+    and: 'and',
+    googleTerms: 'Terms of Service',
+    ofGoogle: 'apply.',
     companyName: 'Car Market 365 LLC',
     companyAddress: 'Sheridan, Wyoming, USA',
     aboutUs: 'Your trusted market for quality used cars. Find your ideal car among thousands of listings.',
@@ -1219,7 +1345,14 @@ export const enTranslations: TranslationStrings = {
   errors: {
     generic: 'Something went wrong. Please try again.',
     network: 'Network error. Please check your connection.',
-    notFound: 'The requested item was not found.',
+    notFound: {
+      title: '404',
+      heading: 'Page not found',
+      message: "The page you're looking for doesn't exist or has been moved.",
+      goHome: 'Go to home page',
+      goBack: 'Go back',
+      supportMessage: 'If you think this is a mistake, contact us at info@carmarket365.com',
+    },
     unauthorized: 'You do not have permission to access this resource.',
     forbidden: 'Access to this resource is forbidden.',
     serverError: 'Server error. Please try again later.',
@@ -1244,11 +1377,12 @@ export const enTranslations: TranslationStrings = {
 
 
   admin: {
-    panotl: 'Administrator Panel',
+    panel: 'Administrator Panel',
     dashboard: 'Administrator Dashboard',
   },
 
   dealer: {
+    confirmDeleteListing: 'Are you sure you want to delete this listing?',
     notFound: 'Dealer Not Found',
     information: 'Dealer Information',
     businessHours: 'Business Hours',
@@ -1616,6 +1750,104 @@ export const enTranslations: TranslationStrings = {
 
     // Chasto asked questions
     faq: {
+      faqCategories: [
+        {
+          "id": "buying",
+          "name": "Buying a car",
+          "icon": "Car",
+          "color": "bg-blue-100 text-blue-600",
+          "faqs": [
+            {
+              "question": "How do I find a car?",
+              "answer": "Use the search on the home page or \"Browse cars\". You can filter by make, model, price, year, mileage, fuel and location, and \"Advanced search\" offers more options."
+            },
+            {
+              "question": "Are listings checked?",
+              "answer": "We review and approve every dealer before they can post. Private listings are not checked in advance, but we remove listings that are reported or look suspicious. Always inspect the car and its papers before you pay."
+            },
+            {
+              "question": "How do I contact the seller?",
+              "answer": "On the car page you can call the seller or send them a message through CarMarket365. You need to be signed in to send a message."
+            },
+            {
+              "question": "Does CarMarket365 sell cars?",
+              "answer": "No. CarMarket365 is a listings platform. Price, payment and handover are agreed directly between buyer and seller."
+            }
+          ]
+        },
+        {
+          "id": "selling",
+          "name": "Selling a car",
+          "icon": "Euro",
+          "color": "bg-green-100 text-green-600",
+          "faqs": [
+            {
+              "question": "How do I post a listing?",
+              "answer": "Sign in and click \"Sell your car\". Enter the vehicle details, add photos and a price. Your listing is visible as soon as you publish it."
+            },
+            {
+              "question": "Does it cost anything to list a car?",
+              "answer": "No. Posting a listing is free for both private sellers and dealers."
+            },
+            {
+              "question": "How do I edit or delete my listing?",
+              "answer": "In your dashboard, under \"My listings\", you can edit a listing, mark it as sold or delete it."
+            },
+            {
+              "question": "What is Express Sell?",
+              "answer": "If you want to sell quickly, enter your car in \"Express Sell\". Only approved dealers see that listing, and they can send you an offer directly."
+            }
+          ]
+        },
+        {
+          "id": "safety",
+          "name": "Safety",
+          "icon": "Shield",
+          "color": "bg-red-100 text-red-600",
+          "faqs": [
+            {
+              "question": "How do I buy a car safely?",
+              "answer": "Meet in a public place during the day. Check the registration papers and the seller's ID, ask for the service history and, if you can, have a mechanic inspect the car. Never pay in advance for a car you have not seen."
+            },
+            {
+              "question": "What should I do if I suspect fraud?",
+              "answer": "Stop the conversation and do not pay anything. Email us at info@carmarket365.com with a link to the listing and we will look into it."
+            }
+          ]
+        },
+        {
+          "id": "account",
+          "name": "Profile and account",
+          "icon": "Users",
+          "color": "bg-purple-100 text-purple-600",
+          "faqs": [
+            {
+              "question": "How do I create an account?",
+              "answer": "Click \"Sign in\" and register with your email or your Google account."
+            },
+            {
+              "question": "I forgot my password. What do I do?",
+              "answer": "On the sign-in page, click \"Forgot password?\" and we will email you a link to set a new one."
+            },
+            {
+              "question": "How do I delete my account?",
+              "answer": "In your dashboard, under \"Settings\", choose \"Delete account\". You can also send a request from carmarket365.com/delete-account."
+            }
+          ]
+        }
+      ],
+      content: {
+        browseByCategory: 'Browse by category',
+        browseDescription: 'Choose a category to find relevant questions and answers.',
+        allQuestions: 'All questions',
+        commonQuestionsAbout: 'Common questions about',
+        noResultsFound: 'No results found',
+        noResultsText: 'Try different keywords or browse by category.',
+        clearSearch: 'Clear search',
+        stillNeedHelp: 'Still need help?',
+        stillNeedHelpDescription: 'Can\'t find what you\'re looking for? We\'re happy to help.',
+        emailUs: 'Email us',
+      },
       title: 'Frequently Asked Questions',
       subtitle: 'Find answers to common questions about buying, selling, financing, and using CarMarket365.',
       searchPlaceholder: 'Search in FAQ...',
@@ -1761,6 +1993,25 @@ export const enTranslations: TranslationStrings = {
 
   // Browse Cars Page
   browseCars: {
+    results: {
+      results: 'results',
+      showing: 'showing',
+      noResults: 'No results',
+      noResultsMessage: 'No listings match your filters. Try widening your search.',
+      sellCta: 'Have a car to sell? Post your listing for free.',
+    },
+    filters: {
+      title: 'Filters',
+      priceRange: 'Price range',
+      minPrice: 'Min. price',
+      noMin: 'No min.',
+      maxPrice: 'Max. price',
+      noMax: 'No max.',
+      yearRange: 'Year range',
+      location: 'Location',
+      anyLocation: 'Any location',
+      clearAll: 'Clear filters',
+    },
     title: 'For Sale',
     searchPlaceholder: 'Brand, model or keyword',
     filtersButton: 'Show Filters',
@@ -1856,7 +2107,7 @@ export const enTranslations: TranslationStrings = {
     thisMonth: 'this month',
     customerSatisfaction: 'Customer satisfaction',
     responseTime: 'Response time',
-    businotssHours: 'Business hours',
+    businessHours: 'Business hours',
     mondayFriday: 'Monday - Friday:',
     saturday: 'Saturday:',
     sunday: 'Sunday:',
@@ -1879,51 +2130,40 @@ export const enTranslations: TranslationStrings = {
   },
 
   dealerSupport: {
-    backToHome: 'Vernutsya domoy',
-    title: 'Support dealers',
-    subtitle: 'Spetsialn podderzhka dlya registeredn dealers. Poluchite help s vashimi listingsmi, upravleniem accountom i funktsiyami platform.',
-    supportCenter: 'Support Center dealers',
-    supportCenterDescription: 'Kompleksn podderzhka dlya nashikh registeredn dealerskikh partnotrov.',
-    quickActions: 'Bystr deystviya',
-    accountManagement: 'Upravlenie accountom',
-    accountManagementDesc: 'Upravlyayte nastroykami i predpochteniyami vashego dealersk accounta',
-    manageAccount: 'Upravlyat accountom',
-    listingHelp: 'Help s listingsmi',
-    listingHelpDesc: 'Poluchite help s vashimi listingsmi carey i inventarem',
-    getListingHelp: 'Poluchit help s listingsmi',
-    analyticsReports: 'Analitika i reporty',
-    analyticsReportsDesc: 'Prosmatrivayte metriki proizvoditelnotss i genotriruyte reporty',
-    viewAnalytics: 'Posmotret analitiku',
-    contactSupport: 'Svyazatsya s podderzhkoy',
-    contactSupportDesc: 'Svyazhites s our komandoy support',
-    contactUs: 'Contact Us',
-    supportChannotls: 'Kanaly support',
-    supportChannotlsDesc: 'Neskolko sposobov by accessingit help, kogda ona vam nuzhna',
-    phone: 'Phone',
-    phoneNumber: '1-800-555-0199',
-    email: 'Email',
-    emailAddress: 'info@carmarket365.com',
-    liveChat: 'Zhivoy chat',
-    startChat: 'Nachat chat',
-    businotssHours: 'Rabochie chasy',
-    mondayFriday: 'Ponotdelnik - Pyatnitsa: 8:00 - 20:00 EST',
-    weekendHours: 'Subbota: 9:00 - 17:00 EST',
-    PhoneHours: 'Telefonn podderzhka accessna v rabochie chasy',
-    emailHours: 'Email podderzhka: 24/7 otvet v techenie 4 chasov',
-    chatHours: 'Zhivoy chat accessen v rabochie chasy',
-    commonTopics: 'Obshchie temy',
-    commonTopicsDesc: 'Chasto zaprashivaem temy support',
-    gettingStarted: 'Nachalo raboty',
-    gettingStartedDesc: 'Vvedenie nov dealers i nastroyka accounta',
-    listingOptimization: 'Listing Optimization',
-    listingOptimizationDesc: 'Tips to improve visibility of your listings',
-    paymentBilling: 'Payment and Billing',
-    paymentBillingDesc: 'Billing questions and payment issues',
+    backToHome: 'Back to home',
+    title: 'Dealer support',
+    subtitle: 'Dedicated support for registered dealers. Get help with your listings, account management and platform features.',
+    supportCenter: 'Dealer support center',
+    supportCenterDescription: 'Full support for our registered dealer partners.',
   },
 
 
   // Private Dashboard
   privateDashboard: {
+    statusActive: 'Active',
+    statusUnderReview: 'Under review',
+    statusSold: 'Sold',
+    statusExpired: 'Expired',
+    fuelDiesel: 'Diesel',
+    fuelPetrol: 'Petrol',
+    fuelHybrid: 'Hybrid',
+    fuelElectric: 'Electric',
+    fuelGas: 'LPG',
+    avatarBadType: 'Please choose an image.',
+    avatarTooLarge: 'The image must be under 5 MB.',
+    avatarSaved: 'Profile photo updated.',
+    avatarFailed: 'Upload failed. Please try again.',
+    exportDataError: 'Could not export your data. Please try again.',
+    deleteAccountConfirmation: 'Are you sure? This cannot be undone.',
+    deleteAccountError: 'Could not delete your account. Please try again.',
+    confirmDeleteListing: 'Are you sure you want to delete this listing?',
+    noSavedCars: 'No saved cars.',
+    startBrowsing: 'Start browsing.',
+    noRecentSearches: 'No recent searches.',
+    noListingsYet: 'You don\'t have any listings yet.',
+    expressSaleComingSoon: 'Express Sell is coming soon.',
+    uploadingPhoto: 'Uploading…',
+    welcomeBackMessage: 'Welcome back, {name}!',
     title: 'My Dashboard',
     subtitle: 'Manage your vehicle listings and account',
     welcome: 'Welcome back',
@@ -2759,7 +2999,7 @@ export const enTranslations: TranslationStrings = {
   uiDemo: {
     title: 'Demonstration UI-komponotntov',
     subtitle: 'Izuchite nashu dizayn-sistemu i UI-komponotnty',
-    componotnts: 'Components',
+    components: 'Components',
     forms: 'Forms',
     buttons: 'Knopki',
     cards: 'Kartochki',
@@ -2808,6 +3048,40 @@ export const enTranslations: TranslationStrings = {
 
   // Static content for About page
   about: {
+    values: {
+      trustTransparency: 'Trust and transparency',
+      trustTransparencyDesc: 'We believe in fair prices, clear communication and long-term relationships with our users.',
+      customerFirst: 'Customers first',
+      customerFirstDesc: 'Every decision we make is focused on giving our users the best possible experience.',
+      qualityAssurance: 'Verified dealers',
+      qualityAssuranceDesc: 'We review and approve every dealer before they can post, and we remove suspicious listings.',
+      innovation: 'Innovation',
+      innovationDesc: 'We keep improving the platform with modern technology to serve you better.',
+    },
+    content: {
+      heroTitle: 'About CarMarket365',
+      heroSubtitle: 'Our mission is to make buying and selling cars simple, transparent and enjoyable. We connect buyers and sellers across Macedonia and the region with trust and innovation.',
+      joinTeam: 'Join our team',
+      contactUs: 'Contact us',
+      missionTitle: 'Our mission',
+      missionContent: 'To transform how people buy and sell cars with a transparent, trustworthy and easy-to-use platform that connects people with the right car.',
+      missionDescription: 'We believe everyone deserves access to reliable transport and fair prices, without the stress and uncertainty that traditionally come with buying a car.',
+      visionTitle: 'Our vision',
+      visionContent: 'To become the most trusted car marketplace in the region, where every transaction is built on transparency, quality and customer satisfaction.',
+      visionDescription: 'We imagine a future where buying or selling a car takes just a few clicks, with full confidence in the process and the result.',
+      valuesTitle: 'Our values',
+      valuesDescription: 'These core principles guide everything we do',
+      teamTitle: 'Meet our team',
+      teamDescription: 'People dedicated to improving how cars are bought and sold',
+      connect: 'Connect',
+      journeyTitle: 'Our journey',
+      journeyDescription: 'Key milestones in our story',
+      awardsTitle: 'Awards and recognition',
+      awardsDescription: 'Recognition for our innovation and service',
+      ctaTitle: 'Ready to get started?',
+      ctaDescription: 'Whether you\'re looking for your next car or want to sell yours, we\'re here for you.',
+      browseCars: 'Browse cars',
+    },
   },
 
   carReviews: {
@@ -2989,7 +3263,7 @@ export const enTranslations: TranslationStrings = {
     fuelType: 'Fuel type',
     fuelTypeRequired: 'Fuel type *',
     selectFuelType: 'Select Fuel Type',
-    gasolinot: 'Gasoline',
+    gasoline: 'Gasoline',
     diesel: 'Diesel',
     electric: 'Electric',
     hybrid: 'Hybrid',
@@ -3064,6 +3338,8 @@ export const enTranslations: TranslationStrings = {
   },
 
   registeredDealers: {
+    loadFailed: 'We couldn\'t load the dealers. Please try again.',
+    noDealers: 'No registered dealers yet. Check back soon.',
     title: 'Registered Dealers',
     subtitle: 'Browse our network of verified car dealers',
     viewProfile: 'View Profile',
@@ -3114,6 +3390,40 @@ export const enTranslations: TranslationStrings = {
 
   // Additional translations for hardcoded text
   hardcodedFixes: {
+    dealerSupport: {
+      supportCenterText: 'We help dealers get the most out of CarMarket365: managing inventory, handling buyer enquiries and using the platform features.',
+      dashboardSupport: {
+        title: 'Dashboard support',
+      },
+      customerRelations: {
+        title: 'Customer relations',
+      },
+      performanceOptimization: {
+        title: 'Performance optimization',
+      },
+      technicalSupport: {
+        title: 'Technical support',
+      },
+      gettingStarted: {
+        title: 'Getting started as a dealer',
+        description: 'Step-by-step guidance for setting up your dealer profile and getting results.',
+        accountSetup: {
+          title: 'Profile setup',
+        },
+        inventoryManagement: {
+          title: 'Inventory management',
+        },
+        performanceTracking: {
+          title: 'Performance tracking',
+        },
+      },
+      helpSection: {
+        title: 'Need help? We\'re here for you!',
+        message: 'Email us at info@carmarket365.com or reach us through your dealer dashboard.',
+        returnToPlatform: 'Back to the platform',
+        goToDealerDashboard: 'Go to dealer dashboard',
+      },
+    },
     // Spetsifichno dlya CountryTestPage
     countryTestPage: {
       codeLabel: 'Kod:',
@@ -3178,6 +3488,50 @@ export const enTranslations: TranslationStrings = {
 
   // Okonchateln ispravleniya dlya ostavshegosya zhestko kodirovann angliysk teksta
   finalFixes: {
+    expressSell: {
+      carDetails: 'Car details',
+      carDetailsDescription: 'Tell us about your car so dealers can make an offer',
+      makeRequired: 'Make *',
+      selectMake: 'Choose a make',
+      modelRequired: 'Model *',
+      selectModel: 'Choose a model',
+      yearRequired: 'Year *',
+      selectYear: 'Choose a year',
+      mileageRequired: 'Mileage *',
+      fuelTypeRequired: 'Fuel type *',
+      selectFuelType: 'Choose a fuel type',
+      transmissionRequired: 'Transmission *',
+      selectTransmission: 'Choose a transmission',
+      conditionLabel: 'Vehicle condition *',
+      conditionPlaceholder: 'Choose a condition',
+      uploadPhotos: 'Upload photos',
+      uploadPhotosDescription: 'Add photos of your car to get better offers',
+      priceAndDescription: 'Price and description',
+      setPriceAndDescription: 'Set your price and describe your car',
+      askingPriceEuros: 'Asking price (EUR) *',
+      priceExample: 'e.g. 25.000',
+      descriptionPlaceholder: 'Describe your car\'s key features, condition and history. More detail means more interested buyers.',
+      contactInformation: 'Contact information',
+      howShouldBuyersContact: 'How should dealers contact you?',
+      fullNameRequired: 'Full name *',
+      namePlaceholder: 'Enter your name',
+      phoneNumberRequired: 'Phone number *',
+      phonePlaceholder: '+389 XX XXX XXX',
+      emailAddressRequired: 'Email address *',
+      yourEmail: 'your.email@example.com',
+      locationRequired: 'Location *',
+      locationPlaceholder: 'Skopje, Macedonia',
+      carDetailsStep: 'Car details',
+      photosStep: 'Photos',
+      priceDescriptionStep: 'Price and description',
+      contactInfoStep: 'Contact information',
+      backToHome: 'Back to home',
+      title: 'Express Sell',
+      listMyCarQuickly: 'Sell your car quickly to approved dealers',
+      previous: 'Previous',
+      next: 'Next',
+      listMyCar: 'List my car',
+    },
     // Page ExpressSell - Marki carey, model i zapolniteli
     
     // Page DealerSignUp - Zapolniteli form
@@ -3276,6 +3630,7 @@ export const enTranslations: TranslationStrings = {
 
     // Action Buttons
     actions: {
+      showPhone: 'Show',
       callDealer: 'Call Seller',
       messageSeller: 'Message on CarMarket365',
       sendMessage: 'Send Email',
