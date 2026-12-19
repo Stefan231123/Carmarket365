@@ -2,7 +2,7 @@ import { Injectable, Logger } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import * as XLSX from 'xlsx';
-import { randomBytes } from 'crypto';
+import { createHash, randomBytes } from 'crypto';
 import * as bcrypt from 'bcryptjs';
 import { Car, VehicleType, FuelType, TransmissionType, CarCondition, DrivetrainType } from '../cars/car.entity';
 import { CarImage } from '../cars/car-image.entity';
@@ -523,14 +523,15 @@ export class BulkImportService {
       role: UserRole.USER,
       isActive: false,
       isEmailVerified: false,
-      passwordResetToken: activationToken,
+      // Stored hashed, like every reset token (resetPassword compares sha256).
+      passwordResetToken: createHash('sha256').update(activationToken).digest('hex'),
       passwordResetExpires: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000), // 30 days
     });
 
     const saved = await this.userRepo.save(user);
 
     // Send activation email
-    const activationUrl = `${this.frontendUrl}/activate?token=${activationToken}`;
+    const activationUrl = `${this.frontendUrl}/reset-password?token=${activationToken}&email=${encodeURIComponent(email)}`;
     await this.emailService.sendEmail({
       to: email,
       subject: 'Your car listing has been posted — activate your account',
@@ -539,15 +540,15 @@ export class BulkImportService {
           <h2>Your listing is live on CarMarket365</h2>
           <p>Hello${firstName ? ` ${firstName}` : ''},</p>
           <p>A car listing has been posted on your behalf on <strong>CarMarket365</strong>.</p>
-          <p>To manage your listings, view inquiries, and set your own password, please activate your account:</p>
+          <p>To manage your listings and view inquiries, set a password to activate your account:</p>
           <p style="text-align:center;margin:32px 0">
             <a href="${activationUrl}" style="background:#2563eb;color:white;padding:12px 24px;border-radius:8px;text-decoration:none;font-weight:600">
-              Activate My Account
+              Set my password
             </a>
           </p>
           <p style="color:#666;font-size:13px">This link expires in 30 days. If you did not expect this email, please ignore it.</p>
           <hr style="margin:24px 0;border:none;border-top:1px solid #eee"/>
-          <p style="color:#999;font-size:12px">CarMarket365 — The region's leading car marketplace</p>
+          <p style="color:#999;font-size:12px">CarMarket365 · info@carmarket365.com</p>
         </div>
       `,
     });

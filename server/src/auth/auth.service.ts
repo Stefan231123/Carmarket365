@@ -273,6 +273,8 @@ export class AuthService {
     // Hash new password and save
     const hashedPassword = await bcrypt.hash(newPassword, 10);
     await this.usersService.updatePassword(user.id, hashedPassword);
+    // Accounts created by bulk import are activated by setting a password.
+    await this.usersService.activatePendingAccount(user);
 
     // Notify user that their password was changed (security notice)
     this.emailService.sendPasswordChangedEmail(user.email, user.name || '').catch(err =>
