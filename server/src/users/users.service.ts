@@ -1,9 +1,9 @@
 import { Injectable, NotFoundException, ConflictException, Logger } from '@nestjs/common';
-import { BadRequestException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository, DataSource } from 'typeorm';
 import { User, UserRole, DealerStatus } from './user.entity';
 import { SavedCar } from './saved-car.entity';
+import { BadRequestException } from '@nestjs/common';
 import { SearchAlert } from './search-alert.entity';
 import { Car } from '../cars/car.entity';
 import { CarInquiry } from '../cars/car-inquiry.entity';
