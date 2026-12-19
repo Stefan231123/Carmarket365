@@ -1855,10 +1855,10 @@ export default function AdvancedSearch() {
                   <label className="block text-sm mb-2 text-muted-foreground">{getAdvancedSearchText('fields.bodyColor', 'Body Color')}</label>
                   <Select value={localFilters.bodyColor} onValueChange={(value) => setLocalFilters(prev => ({ ...prev, bodyColor: value }))}>
                     <SelectTrigger className="h-12 bg-zinc-100 rounded-full border-none focus-visible:ring-0">
-                      <SelectValue placeholder={getAdvancedSearchText('placeholders.anyColor', 'Било која боја')} />
+                      <SelectValue placeholder={getAdvancedSearchText('placeholders.anyColor', 'Any color')} />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="any">{getAdvancedSearchText('placeholders.anyColor', 'Било која боја')}</SelectItem>
+                      <SelectItem value="any">{getAdvancedSearchText('placeholders.anyColor', 'Any color')}</SelectItem>
                       {colorOptions.map(o => (
                         <SelectItem key={o.value} value={o.value}>{o.label}</SelectItem>
                       ))}
@@ -1892,13 +1892,13 @@ export default function AdvancedSearch() {
             >
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-sm mb-2 text-muted-foreground">{getAdvancedSearchText('fields.interiorColor', 'Боја на ентериер')}</label>
+                  <label className="block text-sm mb-2 text-muted-foreground">{getAdvancedSearchText('fields.interiorColor', 'Interior color')}</label>
                   <Select value={localFilters.interiorColor} onValueChange={(value) => setLocalFilters(prev => ({ ...prev, interiorColor: value }))}>
                     <SelectTrigger className="h-12 bg-zinc-100 rounded-full border-none focus-visible:ring-0">
-                      <SelectValue placeholder={getAdvancedSearchText('placeholders.anyColor', 'Било која боја')} />
+                      <SelectValue placeholder={getAdvancedSearchText('placeholders.anyColor', 'Any color')} />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="any">{getAdvancedSearchText('placeholders.anyColor', 'Било која боја')}</SelectItem>
+                      <SelectItem value="any">{getAdvancedSearchText('placeholders.anyColor', 'Any color')}</SelectItem>
                       {colorOptions.map(o => (
                         <SelectItem key={o.value} value={o.value}>{o.label}</SelectItem>
                       ))}
@@ -1907,13 +1907,13 @@ export default function AdvancedSearch() {
                 </div>
 
                 <div>
-                  <label className="block text-sm mb-2 text-muted-foreground">{getAdvancedSearchText('fields.upholstery', 'Тапацирање')}</label>
+                  <label className="block text-sm mb-2 text-muted-foreground">{getAdvancedSearchText('fields.upholstery', 'Upholstery')}</label>
                   <Select value={localFilters.upholstery} onValueChange={(value) => setLocalFilters(prev => ({ ...prev, upholstery: value }))}>
                     <SelectTrigger className="h-12 bg-zinc-100 rounded-full border-none focus-visible:ring-0">
-                      <SelectValue placeholder={getAdvancedSearchText('placeholders.anyMaterial', 'Било кој материјал')} />
+                      <SelectValue placeholder={getAdvancedSearchText('placeholders.anyMaterial', 'Any material')} />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="any">{getAdvancedSearchText('placeholders.anyMaterial', 'Било кој материјал')}</SelectItem>
+                      <SelectItem value="any">{getAdvancedSearchText('placeholders.anyMaterial', 'Any material')}</SelectItem>
                       {upholsteryOptions.map(o => (
                         <SelectItem key={o.value} value={o.value}>{o.label}</SelectItem>
                       ))}
@@ -2096,7 +2096,7 @@ export default function AdvancedSearch() {
                       }}
                     >
                       <SelectTrigger className="h-12 bg-zinc-100 rounded-full border-none focus-visible:ring-0">
-                        <SelectValue placeholder={getAdvancedSearchText('placeholders.from', 'Од')} />
+                        <SelectValue placeholder={getAdvancedSearchText('placeholders.from', 'From')} />
                       </SelectTrigger>
                       <SelectContent>
                         {engineDisplacementRanges.map(displacement => (
@@ -2120,7 +2120,7 @@ export default function AdvancedSearch() {
                       }}
                     >
                       <SelectTrigger className="h-12 bg-zinc-100 rounded-full border-none focus-visible:ring-0">
-                        <SelectValue placeholder={getAdvancedSearchText('placeholders.to', 'До')} />
+                        <SelectValue placeholder={getAdvancedSearchText('placeholders.to', 'To')} />
                       </SelectTrigger>
                       <SelectContent>
                         {engineDisplacementRanges.map(displacement => (
@@ -2158,7 +2158,7 @@ export default function AdvancedSearch() {
                       }}
                     >
                       <SelectTrigger className="h-12 bg-zinc-100 rounded-full border-none focus-visible:ring-0">
-                        <SelectValue placeholder={getAdvancedSearchText('placeholders.from', 'Од')} />
+                        <SelectValue placeholder={getAdvancedSearchText('placeholders.from', 'From')} />
                       </SelectTrigger>
                       <SelectContent>
                         <SelectItem value="0">0 l/100km</SelectItem>
@@ -2183,7 +2183,7 @@ export default function AdvancedSearch() {
                       }}
                     >
                       <SelectTrigger className="h-12 bg-zinc-100 rounded-full border-none focus-visible:ring-0">
-                        <SelectValue placeholder={getAdvancedSearchText('placeholders.to', 'До')} />
+                        <SelectValue placeholder={getAdvancedSearchText('placeholders.to', 'To')} />
                       </SelectTrigger>
                       <SelectContent>
                         {fuelConsumptionRanges.map(fuel => (
