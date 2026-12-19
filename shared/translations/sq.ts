@@ -74,6 +74,8 @@ export const sqTranslations: TranslationStrings = {
     option: 'Opsioni',
     backToHome: 'Kthehu tek faqja kryesore',
     saving: 'Duke u ruajtur…',
+    eg: 'p.sh.',
+    processing: 'Duke u përpunuar...',
   },
 
   // Forms - validation, labels, placeholders, actions
@@ -338,6 +340,7 @@ export const sqTranslations: TranslationStrings = {
     faq: 'Pyetje të shpeshta',
     help: 'Ndihmë',
     userMenu: 'Menyja e përdoruesit',
+    messages: 'Mesazhe',
   },
 
   hero: {
@@ -612,6 +615,11 @@ export const sqTranslations: TranslationStrings = {
     passwordMinEightChars: 'Fjalëkalimi duhet të ketë të paktën 8 karaktere',
     acceptTermsRequired: 'Duhet të pranoni kushtet e përgjithshme',
     acceptPrivacyRequired: 'Duhet të pranoni politikën e privatësisë',
+    roles: {
+      USER: 'Përdorues privat',
+      DEALER: 'Diler',
+      ADMIN: 'Administrator',
+    },
   },
 
   sell: {
@@ -810,6 +818,7 @@ export const sqTranslations: TranslationStrings = {
       flexFuel: 'Karburant fleksibël',
       cng: 'CNG (Gaz natyror i ngjeshur)',
       lpg: 'LPG (Gaz i lëngshëm petroleum)',
+      hydrogen: 'Hidrogjen',
     },
     
     // Transmissions
@@ -983,6 +992,11 @@ export const sqTranslations: TranslationStrings = {
     addPhotosTitle: 'Shto fotografi',
     existingPhotos: 'Fotografitë ekzistuese',
     success: 'Sukses',
+    photoFailed: 'Fotografia {number}',
+    photosFailedToUpload: 'Shpallja u krijua, por {count} fotografi nuk u ngarkuan: {errors}. Mund t\'i shtoni më vonë nga paneli juaj.',
+    photosNotProcessed: 'Shpallja u krijua, por fotografitë nuk mund të përpunoheshin. Shtojini nga paneli juaj.',
+    createFailed: 'Shpallja nuk u krijua',
+    updateFailed: 'Shpallja nuk u përditësua',
   },
 
   dealer: {
@@ -1908,7 +1922,7 @@ export const sqTranslations: TranslationStrings = {
       noMax: 'Pa maksimum',
       anyLocation: 'Shkruani qytetin ose kodin postar',
       kilometers: 'km',
-      miles: 'milje',
+      miles: 'km',
       any: 'Çfarëdo',
     },
     results: {
@@ -3198,6 +3212,7 @@ export const sqTranslations: TranslationStrings = {
         views: 'shikimet',
         inquiries: 'pyetjet',
       },
+      deleteFailed: 'Shpallja nuk u fshi. Provoni përsëri.',
     },
 
     // Skeda Pyetjeve
@@ -3218,6 +3233,7 @@ export const sqTranslations: TranslationStrings = {
       status: {
         new: 'e re',
         responded: 'u përgjigj',
+        closed: 'e mbyllur',
       },
       
       // Veprimet
@@ -3241,6 +3257,15 @@ export const sqTranslations: TranslationStrings = {
       time: {
         hoursAgo: 'orë më parë',
         dayAgo: 'ditë më parë',
+      },
+      typeLabels: {
+        GENERAL: 'Pyetje e përgjithshme',
+        TEST_DRIVE: 'Provë vozitjeje',
+        FINANCING: 'Financim',
+        TRADE_IN: 'Këmbim',
+        PRICE_NEGOTIATION: 'Negociim i çmimit',
+        TECHNICAL_DETAILS: 'Detaje teknike',
+        INSPECTION: 'Kontroll i automjetit',
       },
     },
     
@@ -4799,7 +4824,7 @@ export const sqTranslations: TranslationStrings = {
       drivetrain: 'Sistemi i transmetimit',
       vin: 'VIN',
       description: 'Përshkrimi',
-      miles: 'milje',
+      miles: 'km',
     },
     
     // Features Tab
@@ -5227,5 +5252,26 @@ export const sqTranslations: TranslationStrings = {
   // Navigimi
   navigation: {
     backToHome: 'Kthehu tek faqja kryesore',
+  },
+  imageUpload: {
+    dropActive: 'Lëshoni fotografitë këtu',
+    drop: 'Tërhiqni fotografitë këtu',
+    or: 'ose',
+    browse: 'zgjidhni skedarë',
+    limit: '{formats}, deri në {size}MB secila',
+    count: 'Fotografi të ngarkuara: {count}/{max}',
+    unsupportedType: 'Ky lloj skedari nuk mbështetet. Përdorni {formats}.',
+    tooLarge: 'Skedari është më i madh se {size}MB.',
+    tooMany: 'Nuk mund të ngarkoni më shumë se {max} fotografi.',
+    processFailed: 'Fotografia nuk mund të përpunohej',
+    processed: 'Të përpunuara: {done} nga {total}',
+    totalSize: 'Madhësia totale: {size}MB',
+  },
+  cookieBanner: {
+    title: 'Ne përdorim cookies',
+    body: 'Përdorim cookies për të përmirësuar përvojën tuaj dhe për të analizuar trafikun e faqes.',
+    learnMore: 'Mësoni më shumë',
+    decline: 'Refuzo',
+    accept: 'Prano',
   },
 };

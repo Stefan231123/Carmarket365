@@ -39,6 +39,8 @@ const ImageUpload: React.FC<ImageUploadProps> = ({
   const [images, setImages] = useState<ImageFile[]>([]);
   const [globalError, setGlobalError] = useState<string>('');
 
+  const formatList = acceptedFormats.map(format => format.replace('image/', '')).join(', ').toUpperCase();
+
   const compressImage = async (file: File): Promise<File> => {
     const options = {
       maxSizeMB: maxSizePerFile * 0.8, // Compress to 80% of max size
@@ -57,11 +59,11 @@ const ImageUpload: React.FC<ImageUploadProps> = ({
 
   const validateFile = (file: File): string | null => {
     if (!acceptedFormats.includes(file.type)) {
-      return `File type ${file.type} is not supported. Please use ${acceptedFormats.join(', ')}.`;
+      return t('imageUpload.unsupportedType', { formats: formatList });
     }
 
     if (file.size > maxSizePerFile * 1024 * 1024) {
-      return `File size exceeds ${maxSizePerFile}MB limit.`;
+      return t('imageUpload.tooLarge', { size: maxSizePerFile });
     }
 
     return null;
@@ -73,7 +75,7 @@ const ImageUpload: React.FC<ImageUploadProps> = ({
     setGlobalError('');
 
     if (images.length + acceptedFiles.length > maxFiles) {
-      setGlobalError(`Cannot upload more than ${maxFiles} images.`);
+      setGlobalError(t('imageUpload.tooMany', { max: maxFiles }));
       return;
     }
 
@@ -127,14 +129,14 @@ const ImageUpload: React.FC<ImageUploadProps> = ({
             updated[imageIndex] = {
               ...updated[imageIndex],
               uploading: false,
-              error: 'Failed to process image',
+              error: t('imageUpload.processFailed'),
             };
             return updated;
           });
         }
       }
     }
-  }, [images, maxFiles, maxSizePerFile, acceptedFormats, disabled, onImagesChange]);
+  }, [images, maxFiles, maxSizePerFile, acceptedFormats, disabled, onImagesChange, t]);
 
   const removeImage = (id: string) => {
     const updatedImages = images.filter(img => {
@@ -177,16 +179,16 @@ const ImageUpload: React.FC<ImageUploadProps> = ({
           <input {...getInputProps()} />
           <Upload className="mx-auto h-12 w-12 text-gray-400 mb-4" />
           <p className="text-lg font-medium text-gray-900 mb-2">
-            {isDragActive ? 'Drop images here' : 'Drag & drop images here'}
+            {isDragActive ? t('imageUpload.dropActive') : t('imageUpload.drop')}
           </p>
           <p className="text-sm text-gray-500 mb-4">
-            or <span className="text-blue-600 underline">browse files</span>
+            {t('imageUpload.or')} <span className="text-blue-600 underline">{t('imageUpload.browse')}</span>
           </p>
           <p className="text-xs text-gray-400">
-            {acceptedFormats.map(format => format.replace('image/', '')).join(', ').toUpperCase()} up to {maxSizePerFile}MB each
+            {t('imageUpload.limit', { formats: formatList, size: maxSizePerFile })}
           </p>
           <p className="text-xs text-gray-400 mt-1">
-            {images.length}/{maxFiles} images uploaded
+            {t('imageUpload.count', { count: images.length, max: maxFiles })}
           </p>
         </div>
       )}
@@ -279,10 +281,10 @@ const ImageUpload: React.FC<ImageUploadProps> = ({
       {images.length > 0 && (
         <div className="text-sm text-gray-500 flex justify-between items-center">
           <span>
-            {images.filter(img => img.uploaded && !img.error).length} of {images.length} processed
+            {t('imageUpload.processed', { done: images.filter(img => img.uploaded && !img.error).length, total: images.length })}
           </span>
           <span>
-            Total size: {(images.reduce((acc, img) => acc + (img.compressed || img.file).size, 0) / 1024 / 1024).toFixed(1)}MB
+            {t('imageUpload.totalSize', { size: (images.reduce((acc, img) => acc + (img.compressed || img.file).size, 0) / 1024 / 1024).toFixed(1) })}
           </span>
         </div>
       )}

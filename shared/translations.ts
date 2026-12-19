@@ -2,6 +2,28 @@
 export type SupportedLanguage = 'mk' | 'sq' | 'en';
 
 export interface TranslationStrings {
+  imageUpload: {
+    dropActive: string;
+    drop: string;
+    or: string;
+    browse: string;
+    limit: string;
+    count: string;
+    unsupportedType: string;
+    tooLarge: string;
+    tooMany: string;
+    processFailed: string;
+    processed: string;
+    totalSize: string;
+  };
+  cookieBanner: {
+    title: string;
+    body: string;
+    learnMore: string;
+    decline: string;
+    accept: string;
+  };
+
   // Common/Global
   common: {
     loading: string;
@@ -54,6 +76,7 @@ export interface TranslationStrings {
     small: string;
     large: string;
     option: string;
+    eg: string;
   };
 
   // Forms - validation, labels, placeholders, actions (removed duplicate - more comprehensive version below)
@@ -76,6 +99,7 @@ export interface TranslationStrings {
     contact: string;
     faq: string;
     help: string;
+    messages: string;
   };
 
   // Hero Section
@@ -197,6 +221,7 @@ export interface TranslationStrings {
 
   // Authentication
   auth: {
+    roles: { USER: string; DEALER: string; ADMIN: string };
     signIn: string;
     signUp: string;
     signOut: string;
@@ -340,6 +365,11 @@ export interface TranslationStrings {
   // Selling
   sell: {
     title: string;
+    photoFailed: string;
+    photosFailedToUpload: string;
+    photosNotProcessed: string;
+    createFailed: string;
+    updateFailed: string;
     expressTitle: string;
     sellYourCar: string;
     carInformation: string;
@@ -517,6 +547,7 @@ export interface TranslationStrings {
       flexFuel: string;
       cng: string;
       lpg: string;
+      hydrogen: string;
     };
     
     // Transmissions
@@ -2891,6 +2922,7 @@ export interface TranslationStrings {
         editListing: string;
         deleteListing: string;
       };
+      deleteFailed: string;
       
       // Mobile view
       mobileView: {
@@ -2918,6 +2950,16 @@ export interface TranslationStrings {
       status: {
         new: string;
         responded: string;
+        closed: string;
+      };
+      typeLabels: {
+        GENERAL: string;
+        TEST_DRIVE: string;
+        FINANCING: string;
+        TRADE_IN: string;
+        PRICE_NEGOTIATION: string;
+        TECHNICAL_DETAILS: string;
+        INSPECTION: string;
       };
 
       // Actions

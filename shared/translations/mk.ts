@@ -78,7 +78,8 @@ export const mkTranslations: TranslationStrings = {
     processing: 'Процесирање...',
     errorLoadingImage: 'Грешка при вчитување слика',
     backToHome: 'Назад на почетна',
-    saving: 'Се зачувува…'
+    saving: 'Се зачувува…',
+    eg: 'пр.',
   },
 
   // Forms - validation, labels, placeholders, actions
@@ -422,7 +423,8 @@ export const mkTranslations: TranslationStrings = {
     contact: 'Контакт',
     faq: 'Често поставувани прашања',
     help: 'Помош',
-    userMenu: 'Кориснички мени'
+    userMenu: 'Кориснички мени',
+    messages: 'Пораки',
   },
 
   cars: {
@@ -675,7 +677,12 @@ export const mkTranslations: TranslationStrings = {
     validVatNumber: 'Ве молиме внесете валиден ДДВ број (нпр. MK1234567890123)',
     passwordMinEightChars: 'Лозинката мора да содржи најмалку 8 знаци',
     acceptTermsRequired: 'Морате да ги прифатите условите и одредбите',
-    acceptPrivacyRequired: 'Морате да ја прифатите политиката за приватност'
+    acceptPrivacyRequired: 'Морате да ја прифатите политиката за приватност',
+    roles: {
+      USER: 'Приватен корисник',
+      DEALER: 'Дилер',
+      ADMIN: 'Администратор',
+    },
   },
 
   // Advanced Search
@@ -857,7 +864,8 @@ export const mkTranslations: TranslationStrings = {
       pluginHybrid: 'Приклучлив хибрид',
       flexFuel: 'Флекс гориво',
       cng: 'Природен гас',
-      lpg: 'ТНГ'
+      lpg: 'ТНГ',
+      hydrogen: 'Водород',
     },
 
     // Transmissions
@@ -1047,6 +1055,11 @@ export const mkTranslations: TranslationStrings = {
     addPhotosTitle: 'Додајте фотографии',
     existingPhotos: 'Постојни фотографии',
     success: 'Успешно',
+    photoFailed: 'Фотографија {number}',
+    photosFailedToUpload: 'Огласот е создаден, но {count} фотографии не се прикачија: {errors}. Можете да ги додадете подоцна од контролната табла.',
+    photosNotProcessed: 'Огласот е создаден, но фотографиите не можеа да се обработат. Додадете ги од контролната табла.',
+    createFailed: 'Огласот не се создаде',
+    updateFailed: 'Огласот не се ажурираше',
   },
 
   dealer: {
@@ -2362,6 +2375,7 @@ export const mkTranslations: TranslationStrings = {
         views: 'прегледи',
         inquiries: 'барања',
       },
+      deleteFailed: 'Огласот не се избриша. Обидете се повторно.',
     },
 
     // Inquiries tab
@@ -2378,6 +2392,7 @@ export const mkTranslations: TranslationStrings = {
       status: {
         new: 'ново',
         responded: 'одговорено',
+        closed: 'затворено',
       },
       actions: {
         respond: 'Одговори',
@@ -2397,6 +2412,15 @@ export const mkTranslations: TranslationStrings = {
       time: {
         hoursAgo: 'часа',
         dayAgo: 'ден',
+      },
+      typeLabels: {
+        GENERAL: 'Општо прашање',
+        TEST_DRIVE: 'Тест возење',
+        FINANCING: 'Финансирање',
+        TRADE_IN: 'Замена',
+        PRICE_NEGOTIATION: 'Договор за цена',
+        TECHNICAL_DETAILS: 'Технички детали',
+        INSPECTION: 'Преглед на возилото',
       },
     },
 
@@ -3446,6 +3470,27 @@ export const mkTranslations: TranslationStrings = {
       browseCars: 'Прегледај автомобили',
       connect: 'Поврзи се',
     },
-  }
+  },
+  imageUpload: {
+    dropActive: 'Пуштете ги фотографиите тука',
+    drop: 'Повлечете ги фотографиите тука',
+    or: 'или',
+    browse: 'изберете датотеки',
+    limit: '{formats}, до {size}MB по фотографија',
+    count: 'Прикачени фотографии: {count}/{max}',
+    unsupportedType: 'Овој тип датотека не е поддржан. Користете {formats}.',
+    tooLarge: 'Датотеката е поголема од {size}MB.',
+    tooMany: 'Не можете да прикачите повеќе од {max} фотографии.',
+    processFailed: 'Фотографијата не можеше да се обработи',
+    processed: 'Обработени: {done} од {total}',
+    totalSize: 'Вкупна големина: {size}MB',
+  },
+  cookieBanner: {
+    title: 'Користиме колачиња',
+    body: 'Користиме колачиња за подобро искуство и за анализа на посетеноста на страницата.',
+    learnMore: 'Дознајте повеќе',
+    decline: 'Одбиј',
+    accept: 'Прифати',
+  },
 };
 

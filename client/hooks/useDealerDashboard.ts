@@ -212,7 +212,10 @@ export const useExpressSaleOpportunities = () => {
     const mapped: ExpressSaleListing[] = (listings || []).map((l: any) => ({
       id: l.id,
       vehicleDescription: `${l.year || ''} ${l.make || ''} ${l.model || ''}`.trim(),
-      details: l.description || `${l.mileage ? l.mileage + ' km' : ''} ${l.fuelType || ''} ${l.transmission || ''}`.trim(),
+      details: l.description || '',
+      mileage: l.mileage || undefined,
+      fuelType: l.fuelType || undefined,
+      transmission: l.transmission || undefined,
       askingPrice: l.price || 0,
       location: l.location || '',
       imageUrls: l.images?.map((img: any) => typeof img === 'string' ? img : img.url) || [],
