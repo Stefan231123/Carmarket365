@@ -201,29 +201,43 @@ export class UsersService {
       relations: ['car'],
     });
 
-    // Strip sensitive internal fields
-    const { password, passwordResetToken, passwordResetExpires, emailVerificationToken, ...profileData } = user;
+    // Internal fields and loaded relations stay out of the profile block; each
+    // relation is exported below with only the fields that belong to this user.
+    const {
+      password,
+      passwordResetToken,
+      passwordResetExpires,
+      emailVerificationToken,
+      cars,
+      savedCars,
+      searchAlerts,
+      ...profileData
+    } = user;
 
     return {
       exportedAt: new Date().toISOString(),
       profile: profileData,
-      listings: (user.cars || []).map(car => ({
+      listings: (cars || []).map(car => ({
         id: car.id,
         make: car.make,
         model: car.model,
         year: car.year,
         price: car.price,
+        mileage: car.mileage,
+        description: car.description,
+        contactPhone: car.contactPhone,
+        contactEmail: car.contactEmail,
         location: car.location,
         createdAt: car.createdAt,
         images: (car.images || []).map(img => ({ url: img.url, isMain: img.isMain })),
       })),
-      savedCars: (user.savedCars || []).map(sc => ({
+      savedCars: (savedCars || []).map(sc => ({
         carId: sc.carId,
         make: sc.car?.make,
         model: sc.car?.model,
         savedAt: sc.createdAt,
       })),
-      searchAlerts: (user.searchAlerts || []).map(sa => ({
+      searchAlerts: (searchAlerts || []).map(sa => ({
         name: sa.name,
         make: sa.make,
         model: sa.model,
