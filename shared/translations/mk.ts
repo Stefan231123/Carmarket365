@@ -1,6 +1,16 @@
 import { TranslationStrings } from '../translations';
 
 export const mkTranslations: TranslationStrings = {
+  a11y: {
+    back: 'Назад',
+    close: 'Затвори',
+    send: 'Испрати',
+    messenger: 'Пораки',
+    shareOnFacebook: 'Сподели на Facebook',
+    shareOnX: 'Сподели на X',
+    listView: 'Приказ во листа',
+    gridView: 'Приказ во мрежа',
+  },
   deleteAccount: {
     title: 'Бришење на сметка и податоци',
     subtitle: 'Трајно избришете ја вашата CarMarket365 сметка и сите поврзани податоци.',
@@ -456,7 +466,7 @@ export const mkTranslations: TranslationStrings = {
 
   hero: {
     title: 'Најди го својот идеален автомобил',
-    subtitle: 'Прегледај низ илјадници квалитетни половни возила',
+    subtitle: 'Квалитетни половни возила од приватни продавачи и дилери',
     searchButton: 'Најди автомобили',
     advancedSearch: 'Напредно пребарување',
     vehicleTypes: {
@@ -545,6 +555,7 @@ export const mkTranslations: TranslationStrings = {
   },
 
   header: {
+    chooseLanguage: 'Јазик',
     welcome: 'Добредојдовте на CarMarket365',
     signIn: 'Најави се',
     signOut: 'Одјави се',
@@ -623,6 +634,8 @@ export const mkTranslations: TranslationStrings = {
   },
 
   auth: {
+    showPassword: 'Прикажи лозинка',
+    hidePassword: 'Скриј лозинка',
     resetLinkInvalid: 'Овој линк за ресетирање е неважечки или е истечен.',
     checkEmailInbox: 'Проверете го вашето сандаче (и папката за спам)',
     checkYourEmail: 'Проверете ја е-поштата',
@@ -683,7 +696,7 @@ export const mkTranslations: TranslationStrings = {
 
     // UserSignUp page specific
     createYourAccount: 'Создај го твојот профил',
-    joinThousands: 'Приклучи се на илјадници ентузијасти за автомобили',
+    joinThousands: 'Придружете се на CarMarket365',
     privateAccount: 'Приватен профил',
     buyAndSellCars: 'Купувај и продавај автомобили, зачувувај омилени и управувај со огласи',
     fullName: 'Целосно име',
@@ -1290,9 +1303,10 @@ export const mkTranslations: TranslationStrings = {
 
 
   footer: {
+    cookieSettings: 'Поставки за колачиња',
     companyName: 'Car Market 365 LLC',
     companyAddress: 'Шеридан, Вајоминг, САД',
-    aboutUs: 'Вашиот доверлив пазар за квалитетни половни автомобили. Најдете го вашиот идеален автомобил меѓу илјадници огласи.',
+    aboutUs: 'Пазар за купување и продажба на половни автомобили во Северна Македонија и Албанија. Бесплатно за купувачите и продавачите.',
     quickLinks: 'Брзи врски',
     searchCars: 'Пребарувај автомобили',
     sellYourCar: 'Продај го твојот автомобил',
@@ -1370,16 +1384,16 @@ export const mkTranslations: TranslationStrings = {
 
   meta: {
     defaultTitle: 'CarMarket365 - Пронајдете го вашиот совршен автомобил',
-    defaultDescription: 'CarMarket365 - Водечки повеќејазичен пазар за автомобили. Купувајте и продавајте автомобили низ Европа.',
+    defaultDescription: 'CarMarket365 - купувајте и продавајте половни автомобили во Северна Македонија и Албанија. Бесплатни огласи за приватни продавачи и дилери.',
     pages: {
       about: 'За нас',
       browseCars: 'Пребарај автомобили',
-      browseCarsDescription: 'Пребарајте илјадници автомобили за продажба низ Европа. Филтрирајте по марка, модел, цена, година и повеќе.',
+      browseCarsDescription: 'Пребарајте автомобили за продажба во Северна Македонија и Албанија. Филтрирајте по марка, модел, цена, година и друго.',
       sellCar: 'Продај го твојот автомобил',
       expressSell: 'Експрес продажба',
       advancedSearch: 'Напредно пребарување',
       contact: 'Контактирајте нè',
-      contactDescription: 'Контактирајте го CarMarket365. Тука сме да ви помогнеме со купување и продажба на автомобили низ Европа.',
+      contactDescription: 'Контактирајте го CarMarket365. Тука сме да ви помогнеме со купување и продажба на автомобили.',
       faq: 'Најчесто поставувани прашања',
       safetyTips: 'Совети за безбедност',
       carReviews: 'Рецензии на автомобили',

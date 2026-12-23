@@ -194,7 +194,7 @@ export function MessengerWidget() {
           <div className="flex items-center gap-2 px-3 py-2.5 bg-primary text-primary-foreground">
             {active ? (
               <>
-                <button onClick={() => setActive(null)} aria-label="Back" className="p-1 hover:bg-white/10 rounded-full">
+                <button onClick={() => setActive(null)} aria-label={t('a11y.back', 'Back')} className="p-1 hover:bg-white/10 rounded-full">
                   <ChevronLeft className="h-5 w-5" />
                 </button>
                 <Avatar className="h-7 w-7">
@@ -223,7 +223,7 @@ export function MessengerWidget() {
                 </button>
               </>
             )}
-            <button onClick={() => { setOpen(false); setActive(null); }} aria-label="Close" className="p-1 hover:bg-white/10 rounded-full">
+            <button onClick={() => { setOpen(false); setActive(null); }} aria-label={t('a11y.close', 'Close')} className="p-1 hover:bg-white/10 rounded-full">
               <X className="h-5 w-5" />
             </button>
           </div>
@@ -326,7 +326,7 @@ export function MessengerWidget() {
                         <div key={m.id} className={`flex ${mine ? "justify-end" : "justify-start"}`}>
                           <div className={`max-w-[80%] rounded-2xl px-3 py-1.5 ${mine ? "bg-primary text-primary-foreground" : "bg-muted"}`}>
                             <p className="whitespace-pre-wrap break-words text-sm">{m.content}</p>
-                            <span className={`block text-[10px] mt-0.5 ${mine ? "text-primary-foreground/70" : "text-muted-foreground"}`}>{timeLabel(m.createdAt)}</span>
+                            <span className={`block text-[10px] mt-0.5 ${mine ? "text-white/90" : "text-muted-foreground"}`}>{timeLabel(m.createdAt)}</span>
                           </div>
                         </div>
                       );
@@ -344,7 +344,7 @@ export function MessengerWidget() {
                   disabled={sending}
                   className="h-9"
                 />
-                <Button onClick={send} disabled={sending || !draft.trim()} size="icon" className="h-9 w-9 shrink-0" aria-label="Send">
+                <Button onClick={send} disabled={sending || !draft.trim()} size="icon" className="h-9 w-9 shrink-0" aria-label={t('a11y.send', 'Send')}>
                   {sending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
                 </Button>
               </div>
@@ -356,7 +356,7 @@ export function MessengerWidget() {
       {/* Floating bubble — large, bold, high-contrast */}
       <button
         onClick={() => setOpen((o) => !o)}
-        aria-label="Messenger"
+        aria-label={t('a11y.messenger', 'Messenger')}
         className="relative h-16 w-16 rounded-full bg-primary text-primary-foreground shadow-xl ring-4 ring-primary/20 hover:scale-105 active:scale-95 transition-transform flex items-center justify-center"
       >
         {open ? <X className="h-8 w-8" strokeWidth={2.5} /> : <MessageSquare className="h-8 w-8" strokeWidth={2.5} />}

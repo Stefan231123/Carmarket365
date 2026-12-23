@@ -137,7 +137,7 @@ export default function About() {
           <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
             {t('about.content.ctaTitle')}
           </h2>
-          <p className="text-lg text-primary-foreground/90 mb-8 max-w-2xl mx-auto">
+          <p className="text-lg text-white/90 mb-8 max-w-2xl mx-auto">
             {t('about.content.ctaDescription')}
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">

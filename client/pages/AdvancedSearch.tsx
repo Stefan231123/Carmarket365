@@ -2280,7 +2280,7 @@ export default function AdvancedSearch() {
                         <div className="text-sm text-primary font-medium">
                           {getAdvancedSearchText('carsFound', 'Cars Found')}
                         </div>
-                        <div className="text-xs text-blue-500 mt-1">
+                        <div className="text-xs text-blue-700 mt-1">
                           {searchResults.hasNextPage ? getAdvancedSearchText('hasMore', 'More available') : getAdvancedSearchText('allShown', 'All shown')}
                         </div>
                       </div>

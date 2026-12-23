@@ -114,7 +114,7 @@ export default function SignIn() {
                   <User className="h-4 w-4 flex-shrink-0" />
                   <div className="text-center w-full overflow-hidden">
                     <div className="text-xs font-medium truncate">{t('auth.privatePerson')}</div>
-                    <div className="text-[10px] opacity-70 truncate">
+                    <div className="text-[10px] opacity-90 truncate">
                       {t('auth.privatePersonDescription')}
                     </div>
                   </div>
@@ -132,7 +132,7 @@ export default function SignIn() {
                   <Building2 className="h-4 w-4 flex-shrink-0" />
                   <div className="text-center w-full overflow-hidden">
                     <div className="text-xs font-medium truncate">{t('common.dealer')}</div>
-                    <div className="text-[10px] opacity-70 truncate">
+                    <div className="text-[10px] opacity-90 truncate">
                       {t('auth.dealerDescription')}
                     </div>
                   </div>
@@ -188,6 +188,8 @@ export default function SignIn() {
                   <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
+                    aria-label={showPassword ? t('auth.hidePassword', 'Hide password') : t('auth.showPassword', 'Show password')}
+                    aria-pressed={showPassword}
                     className="absolute right-3 top-1/2 transform -translate-y-1/2 text-muted-foreground hover:text-foreground"
                   >
                     {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}

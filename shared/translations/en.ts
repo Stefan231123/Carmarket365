@@ -1,6 +1,16 @@
 import { TranslationStrings } from '../translations';
 
 export const enTranslations: TranslationStrings = {
+  a11y: {
+    back: 'Back',
+    close: 'Close',
+    send: 'Send',
+    messenger: 'Messages',
+    shareOnFacebook: 'Share on Facebook',
+    shareOnX: 'Share on X',
+    listView: 'List view',
+    gridView: 'Grid view',
+  },
   faq: {
     title: 'Frequently asked questions',
     subtitle: 'Find answers to common questions about buying, selling, safety and using CarMarket365.',
@@ -470,7 +480,7 @@ export const enTranslations: TranslationStrings = {
 
   hero: {
     title: 'Find Your Ideal Car',
-    subtitle: 'Browse thousands of quality pre-owned vehicles',
+    subtitle: 'Quality used vehicles from private sellers and dealers',
     searchButton: 'Find Cars',
     advancedSearch: 'Advanced Search',
     vehicleTypes: {
@@ -587,6 +597,7 @@ export const enTranslations: TranslationStrings = {
   },
 
   header: {
+    chooseLanguage: 'Language',
     userMenu: 'User menu',
     welcome: 'Welcome to CarMarket365',
     signIn: 'Sign In',
@@ -665,6 +676,8 @@ export const enTranslations: TranslationStrings = {
   },
 
   auth: {
+    showPassword: 'Show password',
+    hidePassword: 'Hide password',
     newPassword: 'New password',
     enterNewPassword: 'Enter your new password below.',
     passwordResetSuccess: 'Password changed',
@@ -725,7 +738,7 @@ export const enTranslations: TranslationStrings = {
     
     // UserSignUp page specific
     createYourAccount: 'Create your account',
-    joinThousands: 'Join thousands of car enthusiasts',
+    joinThousands: 'Join CarMarket365',
     privateAccount: 'Private Account',
     buyAndSellCars: 'Buy and sell cars, save favorites and manage listings',
     fullName: 'Full Name',
@@ -1304,6 +1317,7 @@ export const enTranslations: TranslationStrings = {
 
 
   footer: {
+    cookieSettings: 'Cookie settings',
     recaptchaNotice: 'This site is protected by reCAPTCHA and the Google ',
     googlePrivacy: 'Privacy Policy',
     and: 'and',
@@ -1311,7 +1325,7 @@ export const enTranslations: TranslationStrings = {
     ofGoogle: 'apply.',
     companyName: 'Car Market 365 LLC',
     companyAddress: 'Sheridan, Wyoming, USA',
-    aboutUs: 'Your trusted market for quality used cars. Find your ideal car among thousands of listings.',
+    aboutUs: 'A marketplace for buying and selling used cars in North Macedonia and Albania. Free for buyers and sellers.',
     quickLinks: 'Quick Links',
     searchCars: 'Search Cars',
     sellYourCar: 'Sell Your Car',
@@ -1407,16 +1421,16 @@ export const enTranslations: TranslationStrings = {
 
   meta: {
     defaultTitle: 'CarMarket365 - Find Your Perfect Car',
-    defaultDescription: 'CarMarket365 - The leading multilingual car marketplace. Buy and sell cars across Europe.',
+    defaultDescription: 'CarMarket365 - buy and sell used cars in North Macedonia and Albania. Free listings for private sellers and dealers.',
     pages: {
       about: 'About Us',
       browseCars: 'Browse Cars',
-      browseCarsDescription: 'Browse thousands of cars for sale across Europe. Filter by make, model, price, year, and more.',
+      browseCarsDescription: 'Browse cars for sale in North Macedonia and Albania. Filter by make, model, price, year and more.',
       sellCar: 'Sell Your Car',
       expressSell: 'Express Sell',
       advancedSearch: 'Advanced Car Search',
       contact: 'Contact Us',
-      contactDescription: 'Get in touch with CarMarket365. We\'re here to help with buying and selling cars across Europe.',
+      contactDescription: 'Get in touch with CarMarket365. We\'re here to help with buying and selling cars.',
       faq: 'Frequently Asked Questions',
       safetyTips: 'Safety Tips',
       carReviews: 'Car Reviews',

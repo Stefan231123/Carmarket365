@@ -577,6 +577,8 @@ placeholder={t('browseCars.filters.anyLocation')}
                       variant="ghost"
                       size="sm"
                       onClick={() => setViewMode("list")}
+                      aria-label={t('a11y.listView')}
+                      aria-pressed={viewMode === "list"}
                       className={`rounded-full h-11 px-3 ${
                         viewMode === "list"
                           ? "bg-primary text-white shadow-sm hover:bg-primary/90"
@@ -589,6 +591,8 @@ placeholder={t('browseCars.filters.anyLocation')}
                       variant="ghost"
                       size="sm"
                       onClick={() => setViewMode("grid")}
+                      aria-label={t('a11y.gridView')}
+                      aria-pressed={viewMode === "grid"}
                       className={`rounded-full h-11 px-3 ${
                         viewMode === "grid"
                           ? "bg-primary text-white shadow-sm hover:bg-primary/90"
@@ -655,8 +659,10 @@ placeholder={t('browseCars.filters.anyLocation')}
                                 e.stopPropagation();
                                 handleFavoriteClick(car);
                               }}
+                              aria-label={isFavorite(car.id) ? t('savedCars.removeFromSaved') : t('carDetail.saveCar')}
+                              aria-pressed={isFavorite(car.id)}
                             >
-                              <Heart className={`h-5 w-5 transition-colors ${isFavorite(car.id) ? 'fill-red-500 text-red-500' : 'hover:text-red-500'}`} />
+                              <Heart aria-hidden="true" className={`h-5 w-5 transition-colors ${isFavorite(car.id) ? 'fill-red-500 text-red-500' : 'hover:text-red-500'}`} />
                             </Button>
                           </div>
                         </div>

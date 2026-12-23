@@ -1,5 +1,6 @@
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { useCountry } from '@/contexts/CountryContext';
+import { useTranslation } from '@/hooks/useTranslation';
 import { getAvailableCountries, CountryConfig } from '@shared/country-config';
 import { redirectService } from '@shared/redirect-service';
 
@@ -10,6 +11,7 @@ interface CountrySwitcherProps {
 
 export function CountrySwitcher({ className, variant }: CountrySwitcherProps) {
   const { country, currentLanguage, setLanguage } = useCountry();
+  const { t } = useTranslation();
   
   const handleLanguageChange = (languageCode: string) => {
     // Use the CountryContext setLanguage function
@@ -29,9 +31,12 @@ export function CountrySwitcher({ className, variant }: CountrySwitcherProps) {
   
   return (
     <Select value={currentLanguage} onValueChange={handleLanguageChange}>
-      <SelectTrigger className={`w-auto min-w-[44px] min-h-[44px] border-none bg-transparent hover:bg-white/10 ${className}`}>
+      <SelectTrigger
+        aria-label={`${t('header.chooseLanguage', 'Language')}: ${currentLanguageDetails?.name ?? currentLanguage}`}
+        className={`w-auto min-w-[44px] min-h-[44px] border-none bg-transparent hover:bg-white/10 ${className}`}
+      >
         <SelectValue>
-          <span className="text-lg">{currentLanguageDetails?.flag}</span>
+          <span className="text-lg" aria-hidden="true">{currentLanguageDetails?.flag}</span>
         </SelectValue>
       </SelectTrigger>
       <SelectContent>

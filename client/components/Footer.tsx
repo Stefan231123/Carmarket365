@@ -1,6 +1,7 @@
 import { Car, Mail, MapPin, User, Building2, Settings } from "lucide-react";
 import { useSafeAuth } from "@/contexts/AuthContextSafe";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import { openCookieSettings } from "@/components/CookieConsent";
 import { useTranslation } from "@/hooks/useTranslation";
 
 interface FooterProps {
@@ -113,30 +114,21 @@ export function Footer({ onAdvancedSearchClick, onSellClick, onContactUsClick, o
                 </button>
               </li>
               <li>
-                <button 
-                  onClick={() => navigate('/safety-tips')}
-                  className="text-white/80 hover:text-white transition-colors text-center w-full"
-                >
+                <Link to="/safety-tips" className="text-white/80 hover:text-white transition-colors">
                   {t('footer.safetyTips')}
-                </button>
+                </Link>
               </li>
               {isAuthenticated && user?.role === 'DEALER' && (
                 <li>
-                  <button 
-                    onClick={() => navigate('/dealer-support')}
-                    className="text-white/80 hover:text-white transition-colors text-center w-full"
-                  >
+                  <Link to="/dealer-support" className="text-white/80 hover:text-white transition-colors">
                     {t('footer.dealerSupport')}
-                  </button>
+                  </Link>
                 </li>
               )}
               <li>
-                <button 
-                  onClick={() => navigate('/faq')}
-                  className="text-white/80 hover:text-white transition-colors text-center w-full"
-                >
+                <Link to="/faq" className="text-white/80 hover:text-white transition-colors">
                   {t('footer.faq')}
-                </button>
+                </Link>
               </li>
             </ul>
           </div>
@@ -146,43 +138,37 @@ export function Footer({ onAdvancedSearchClick, onSellClick, onContactUsClick, o
             <h3 className="font-semibold mb-4">{t('footer.legal')}</h3>
             <ul className="space-y-2 text-sm">
               <li>
-                <button 
-                  onClick={() => navigate('/privacy-policy')}
-                  className="text-white/80 hover:text-white transition-colors text-center w-full"
-                >
+                <Link to="/privacy-policy" className="text-white/80 hover:text-white transition-colors">
                   {t('footer.privacyPolicy')}
-                </button>
+                </Link>
               </li>
               <li>
-                <button 
-                  onClick={() => navigate('/terms-of-service')}
-                  className="text-white/80 hover:text-white transition-colors text-center w-full"
-                >
+                <Link to="/terms-of-service" className="text-white/80 hover:text-white transition-colors">
                   {t('footer.termsOfService')}
-                </button>
+                </Link>
               </li>
               <li>
-                <button 
-                  onClick={() => navigate('/cookie-policy')}
-                  className="text-white/80 hover:text-white transition-colors text-center w-full"
-                >
+                <Link to="/cookie-policy" className="text-white/80 hover:text-white transition-colors">
                   {t('footer.cookiePolicy')}
-                </button>
+                </Link>
               </li>
               <li>
-                <button 
-                  onClick={() => navigate('/imprint')}
-                  className="text-white/80 hover:text-white transition-colors text-center w-full"
-                >
+                <Link to="/imprint" className="text-white/80 hover:text-white transition-colors">
                   {t('footer.imprint')}
-                </button>
+                </Link>
               </li>
               <li>
-                <button 
-                  onClick={() => navigate('/accessibility')}
-                  className="text-white/80 hover:text-white transition-colors text-center w-full"
-                >
+                <Link to="/accessibility" className="text-white/80 hover:text-white transition-colors">
                   {t('footer.accessibility')}
+                </Link>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  onClick={openCookieSettings}
+                  className="text-white/80 hover:text-white transition-colors"
+                >
+                  {t('footer.cookieSettings', 'Cookie settings')}
                 </button>
               </li>
             </ul>

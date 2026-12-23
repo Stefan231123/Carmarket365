@@ -264,7 +264,7 @@ export default function Messages() {
                               }`}
                             >
                               <p className="whitespace-pre-wrap break-words text-sm">{m.content}</p>
-                              <span className={`block text-[10px] mt-1 ${mine ? "text-primary-foreground/70" : "text-muted-foreground"}`}>
+                              <span className={`block text-[10px] mt-1 ${mine ? "text-white/90" : "text-muted-foreground"}`}>
                                 {timeLabel(m.createdAt)}
                               </span>
                             </div>
@@ -288,7 +288,7 @@ export default function Messages() {
                     placeholder={t("messenger.typeMessage")}
                     disabled={sending}
                   />
-                  <Button onClick={send} disabled={sending || !draft.trim()} size="icon" aria-label="Send">
+                  <Button onClick={send} disabled={sending || !draft.trim()} size="icon" aria-label={t('a11y.send', 'Send')}>
                     {sending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
                   </Button>
                 </div>

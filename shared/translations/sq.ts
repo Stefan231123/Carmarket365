@@ -1,6 +1,16 @@
 import { TranslationStrings } from '../translations';
 
 export const sqTranslations: TranslationStrings = {
+  a11y: {
+    back: 'Kthehu',
+    close: 'Mbyll',
+    send: 'Dërgo',
+    messenger: 'Mesazhet',
+    shareOnFacebook: 'Ndaje në Facebook',
+    shareOnX: 'Ndaje në X',
+    listView: 'Pamje listë',
+    gridView: 'Pamje rrjetë',
+  },
   deleteAccount: {
     title: 'Fshirja e llogarisë dhe e të dhënave',
     subtitle: 'Fshini përgjithmonë llogarinë tuaj në CarMarket365 dhe të gjitha të dhënat e lidhura me të.',
@@ -409,6 +419,7 @@ export const sqTranslations: TranslationStrings = {
   },
 
   header: {
+    chooseLanguage: 'Gjuha',
     welcome: 'Mirë se vini në CarMarket365',
     signIn: 'Kyçu',
     signOut: 'Dil',
@@ -429,7 +440,7 @@ export const sqTranslations: TranslationStrings = {
 
   hero: {
     title: 'Gjeni makinën tuaj ideale',
-    subtitle: 'Shfletoni mijëra automjete cilësore të përdorura',
+    subtitle: 'Automjete cilësore të përdorura nga shitës privatë dhe tregtarë',
     searchButton: 'Kërko makina',
     advancedSearch: 'Kërkim i avancuar',
     vehicleTypes: {
@@ -545,6 +556,8 @@ export const sqTranslations: TranslationStrings = {
   },
 
   auth: {
+    showPassword: 'Shfaq fjalëkalimin',
+    hidePassword: 'Fshih fjalëkalimin',
     resetLinkInvalid: 'Kjo lidhje rivendosjeje është e pavlefshme ose ka skaduar.',
     checkEmailInbox: 'Kontrolloni kutinë postare (edhe dosjen e spam-it)',
     checkYourEmail: 'Kontrolloni email-in',
@@ -621,7 +634,7 @@ export const sqTranslations: TranslationStrings = {
     
     // UserSignUp page specific
     createYourAccount: 'Krijo llogarinë tënde',
-    joinThousands: 'Bashkohu me mijëra pasionantë të automjeteve',
+    joinThousands: 'Bashkohu me CarMarket365',
     privateAccount: 'Llogari private',
     buyAndSellCars: 'Blej dhe shit makina, ruaj të preferuarat dhe menaxho shpalljet e tua',
     fullName: 'Emri i plotë',
@@ -1184,16 +1197,16 @@ export const sqTranslations: TranslationStrings = {
 
   meta: {
     defaultTitle: 'CarMarket365 - Gjeni makinën tuaj perfekte',
-    defaultDescription: 'CarMarket365 - Tregu kryesor shumëgjuhësh i makinave. Blini dhe shisni makina në të gjithë Evropën.',
+    defaultDescription: 'CarMarket365 - blini dhe shisni makina të përdorura në Maqedoninë e Veriut dhe Shqipëri. Shpallje falas për shitës privatë dhe tregtarë.',
     pages: {
       about: 'Rreth nesh',
       browseCars: 'Shfleto makina',
-      browseCarsDescription: 'Shfletoni mijëra makina për shitje në të gjithë Evropën. Filtroni sipas markës, modelit, çmimit, vitit dhe më shumë.',
+      browseCarsDescription: 'Shfletoni makina për shitje në Maqedoninë e Veriut dhe Shqipëri. Filtroni sipas markës, modelit, çmimit, vitit dhe më shumë.',
       sellCar: 'Shit makinën tënde',
       expressSell: 'Shitje ekspres',
       advancedSearch: 'Kërkim i avancuar',
       contact: 'Na kontaktoni',
-      contactDescription: 'Kontaktoni CarMarket365. Jemi këtu për t\'ju ndihmuar me blerjen dhe shitjen e makinave në të gjithë Evropën.',
+      contactDescription: 'Kontaktoni CarMarket365. Jemi këtu për t\'ju ndihmuar me blerjen dhe shitjen e makinave.',
       faq: 'Pyetjet e bëra shpesh',
       safetyTips: 'Këshilla sigurie',
       carReviews: 'Vlerësime të makinave',
@@ -1928,9 +1941,10 @@ export const sqTranslations: TranslationStrings = {
   },
 
   footer: {
+    cookieSettings: 'Cilësimet e cookies',
     companyName: 'Car Market 365 LLC',
     companyAddress: 'Sheridan, Wyoming, SHBA',
-    aboutUs: 'Tregu juaj i besuar për makina cilësore të përdorura. Gjeni automjetin tuaj të përkryer nga mijëra shpallje.',
+    aboutUs: 'Një treg për blerjen dhe shitjen e makinave të përdorura në Maqedoninë e Veriut dhe Shqipëri. Falas për blerësit dhe shitësit.',
     quickLinks: 'Lidhje të shpejta',
     searchCars: 'Kërkoni makina',
     sellYourCar: 'Shisni makinën tuaj',
@@ -2989,7 +3003,7 @@ export const sqTranslations: TranslationStrings = {
   indexPage: {
     hero: {
       title: 'Gjej automjetin tënd të përsosur',
-      subtitle: 'Shfleto mijëra automjete të verifikuara nga shitës të besueshëm dhe privatë',
+      subtitle: 'Shfleto automjete nga shitës privatë dhe tregtarë',
       searchPlaceholder: 'Kërko sipas markës, modelit ose vendndodhjes...',
       search: 'Kërko',
       advancedSearch: 'Kërkim i avancuar'
