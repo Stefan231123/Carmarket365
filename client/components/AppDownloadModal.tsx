@@ -75,7 +75,7 @@ export function AppDownloadModal() {
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogContent className="sm:max-w-md p-0 overflow-hidden border-none bg-white rounded-3xl">
-        <div className="bg-black text-white px-6 pt-8 pb-6">
+        <div className="bg-brand text-white px-6 pt-8 pb-6">
           <div className="flex justify-center mb-4">
             <img
               src="/favicon-512.png"
@@ -107,7 +107,7 @@ export function AppDownloadModal() {
               <Bell className="w-4 h-4 text-rose-600" />
             </div>
             <div>
-              <div className="text-sm font-semibold text-gray-900">
+              <div className="text-sm font-semibold text-foreground">
                 {s("Push известувања", "Push notifications", "Njoftime push")}
               </div>
               <div className="text-xs text-gray-500 leading-relaxed">
@@ -125,7 +125,7 @@ export function AppDownloadModal() {
               <Zap className="w-4 h-4 text-amber-600" />
             </div>
             <div>
-              <div className="text-sm font-semibold text-gray-900">
+              <div className="text-sm font-semibold text-foreground">
                 {s("Побрзо и полесно", "Faster and smoother", "Më shpejt dhe më lehtë")}
               </div>
               <div className="text-xs text-gray-500 leading-relaxed">
@@ -140,10 +140,10 @@ export function AppDownloadModal() {
 
           <div className="flex items-start gap-3">
             <div className="w-9 h-9 rounded-lg bg-blue-50 grid place-items-center shrink-0">
-              <Smartphone className="w-4 h-4 text-blue-600" />
+              <Smartphone className="w-4 h-4 text-primary" />
             </div>
             <div>
-              <div className="text-sm font-semibold text-gray-900">
+              <div className="text-sm font-semibold text-foreground">
                 {s(
                   "Секогаш при рака",
                   "Always in your pocket",
@@ -203,7 +203,7 @@ export function AppDownloadModal() {
         <button
           type="button"
           onClick={() => setOpen(false)}
-          className="w-full pb-5 -mt-1 text-xs text-gray-500 hover:text-gray-800 transition-colors"
+          className="w-full pb-5 -mt-1 text-xs text-gray-500 hover:text-foreground transition-colors"
         >
           {s(
             "Продолжи на веб",

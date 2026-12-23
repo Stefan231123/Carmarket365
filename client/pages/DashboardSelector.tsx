@@ -43,7 +43,7 @@ function DashboardCard({ title, description, icon: Icon, onClick, color, badge, 
             </Badge>
           )}
         </div>
-        <CardTitle className="text-xl font-bold text-gray-900 group-hover:text-black transition-colors">
+        <CardTitle className="text-xl font-bold text-foreground group-hover:text-primary transition-colors">
           {title}
         </CardTitle>
         <CardDescription className="text-gray-600">
@@ -181,11 +181,11 @@ export default function DashboardSelector() {
         {/* Header Section */}
         <div className="text-center mb-12">
           <div className="flex items-center justify-center mb-4">
-            <div className="p-3 bg-gradient-to-br from-black to-gray-800 rounded-2xl mr-4">
+            <div className="p-3 bg-gradient-to-br from-brand to-primary rounded-2xl mr-4">
               <Crown className="h-8 w-8 text-white" />
             </div>
             <div className="text-left">
-              <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-2">
+              <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-2">
                 Admin Dashboard Center
               </h1>
               <p className="text-lg text-gray-600">
@@ -203,7 +203,7 @@ export default function DashboardSelector() {
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-12">
           <Card className="text-center border-zinc-200 rounded-2xl">
             <CardContent className="p-4">
-              <div className="text-2xl font-bold text-gray-900">
+              <div className="text-2xl font-bold text-foreground">
                 {isLoading ? '...' : (adminStats.totalUsers || 2847).toLocaleString()}
               </div>
               <div className="text-sm text-gray-600">Total Users</div>
@@ -211,7 +211,7 @@ export default function DashboardSelector() {
           </Card>
           <Card className="text-center border-zinc-200 rounded-2xl">
             <CardContent className="p-4">
-              <div className="text-2xl font-bold text-gray-900">
+              <div className="text-2xl font-bold text-foreground">
                 {isLoading ? '...' : (adminStats.activeListings || 1284).toLocaleString()}
               </div>
               <div className="text-sm text-gray-600">Active Listings</div>
@@ -219,7 +219,7 @@ export default function DashboardSelector() {
           </Card>
           <Card className="text-center border-zinc-200 rounded-2xl">
             <CardContent className="p-4">
-              <div className="text-2xl font-bold text-gray-900">
+              <div className="text-2xl font-bold text-foreground">
                 {isLoading ? '...' : (adminStats.totalDealers || 156).toLocaleString()}
               </div>
               <div className="text-sm text-gray-600">Dealers</div>
@@ -227,7 +227,7 @@ export default function DashboardSelector() {
           </Card>
           <Card className="text-center border-zinc-200 rounded-2xl">
             <CardContent className="p-4">
-              <div className="text-2xl font-bold text-gray-900">
+              <div className="text-2xl font-bold text-foreground">
                 {isLoading ? '...' : `€${Math.floor((adminStats.totalRevenue || 89240) / 1000)}k`}
               </div>
               <div className="text-sm text-gray-600">Revenue</div>

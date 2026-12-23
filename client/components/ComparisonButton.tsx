@@ -61,7 +61,7 @@ export function ComparisonButton({ car, variant = "outline", size = "sm" }: Comp
       variant={isInCompare ? "default" : variant}
       size={size}
       onClick={handleClick}
-      className={isInCompare ? "bg-blue-600 hover:bg-blue-700 text-white" : ""}
+      className={isInCompare ? "bg-primary hover:bg-primary/90 text-white" : ""}
     >
       {isInCompare ? (
         <>

@@ -25,7 +25,7 @@ export default function FAQ() {
       id: 'buying',
       name: 'Buying Cars',
       icon: 'Car',
-      color: 'bg-blue-100 text-blue-600',
+      color: 'bg-blue-100 text-primary',
       faqs: [
         {
           question: 'How do I buy a car on CarMarket365?',
@@ -148,7 +148,7 @@ export default function FAQ() {
                   onClick={() => setSelectedCategory(null)}
                   className={`rounded-full ${
                     selectedCategory === null 
-                      ? 'bg-black text-white hover:bg-black/90' 
+                      ? 'bg-primary text-white hover:bg-primary/90' 
                       : ''
                   }`}
                 >
@@ -164,7 +164,7 @@ export default function FAQ() {
                       onClick={() => setSelectedCategory(category.id)}
                       className={`rounded-full ${
                         selectedCategory === category.id 
-                          ? 'bg-black text-white hover:bg-black/90' 
+                          ? 'bg-primary text-white hover:bg-primary/90' 
                           : ''
                       }`}
                     >
@@ -223,7 +223,7 @@ export default function FAQ() {
                 <p className="text-muted-foreground mb-4">
                   {t('pages.faq.content.noResultsText')}
                 </p>
-                <Button onClick={() => setSearchQuery("")} className="bg-black text-white hover:bg-black/90 rounded-full px-6">
+                <Button onClick={() => setSearchQuery("")} className="bg-primary text-white hover:bg-primary/90 rounded-full px-6">
                   {t('pages.faq.content.clearSearch')}
                 </Button>
               </CardContent>

@@ -262,7 +262,7 @@ export default function ContactUs() {
                     )}
 
                     {/* Submit Button */}
-                    <Button type="submit" disabled={isLoading} className="w-full bg-black text-white hover:bg-black/90 rounded-full h-12" size="lg">
+                    <Button type="submit" disabled={isLoading} className="w-full bg-primary text-white hover:bg-primary/90 rounded-full h-12" size="lg">
                       <Send className="h-4 w-4 mr-2" />
                       {isLoading ? t('common.sending') : t('contact.form.submitButton')}
                     </Button>

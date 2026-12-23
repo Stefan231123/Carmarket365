@@ -159,7 +159,7 @@ export default function RegisteredDealers() {
                         </div>
                       )}
 
-                      <Button className="w-full mt-4 bg-black text-white hover:bg-black/90 rounded-full h-12">
+                      <Button className="w-full mt-4 bg-primary text-white hover:bg-primary/90 rounded-full h-12">
                         {t('registeredDealers.viewDealerProfile')}
                       </Button>
                     </CardContent>

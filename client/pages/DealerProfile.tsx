@@ -25,7 +25,7 @@ const FILTER_LABELS: Record<VehicleCategory, string> = {
 };
 
 // The theme's primary colour does not resolve in this Tailwind 3 setup, so use black
-const SOLID_BUTTON = "bg-black text-white hover:bg-black/90 hover:text-white";
+const SOLID_BUTTON = "bg-primary text-white hover:bg-primary/90 hover:text-white";
 
 export default function DealerProfile() {
   const { id } = useParams();

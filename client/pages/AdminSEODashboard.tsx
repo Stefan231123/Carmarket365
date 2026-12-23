@@ -307,7 +307,7 @@ export default function AdminSEODashboard() {
                 <div>
                   <h3 className="text-lg font-semibold mb-2">Overall SEO Health</h3>
                   <div className="flex items-center gap-4">
-                    <div className="text-3xl font-bold text-blue-600">{seoHealthScore.overall}/100</div>
+                    <div className="text-3xl font-bold text-primary">{seoHealthScore.overall}/100</div>
                     <div className="space-y-1">
                       <div className="flex items-center gap-2">
                         <span className="text-sm text-muted-foreground w-16">Technical:</span>

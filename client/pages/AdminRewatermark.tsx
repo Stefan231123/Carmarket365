@@ -106,7 +106,7 @@ export default function AdminRewatermark() {
 
           <CardContent className="space-y-6">
             {status === 'idle' && (
-              <Button onClick={run} className="w-full bg-black text-white hover:bg-black/90 h-12 rounded-full">
+              <Button onClick={run} className="w-full bg-primary text-white hover:bg-primary/90 h-12 rounded-full">
                 Start Re-Watermarking All Images
               </Button>
             )}

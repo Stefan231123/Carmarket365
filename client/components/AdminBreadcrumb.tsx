@@ -36,7 +36,7 @@ export function AdminBreadcrumb({ currentPage, showHomeLink = true }: AdminBread
                   variant="ghost"
                   size="sm"
                   onClick={handleHome}
-                  className="text-gray-600 hover:text-gray-900 hover:bg-gray-100 rounded-full px-2 sm:px-3 flex-shrink-0"
+                  className="text-gray-600 hover:text-foreground hover:bg-gray-100 rounded-full px-2 sm:px-3 flex-shrink-0"
                 >
                   <Home className="h-4 w-4 sm:mr-2" />
                   <span className="hidden sm:inline">Home</span>
@@ -48,13 +48,13 @@ export function AdminBreadcrumb({ currentPage, showHomeLink = true }: AdminBread
               variant="ghost"
               size="sm"
               onClick={handleBackToDashboard}
-              className="text-gray-600 hover:text-gray-900 hover:bg-gray-100 rounded-full px-2 sm:px-3 flex-shrink-0"
+              className="text-gray-600 hover:text-foreground hover:bg-gray-100 rounded-full px-2 sm:px-3 flex-shrink-0"
             >
               <Crown className="h-4 w-4 sm:mr-2" />
               <span className="hidden sm:inline">Admin Center</span>
             </Button>
             <span className="text-gray-400 flex-shrink-0">/</span>
-            <span className="font-medium text-gray-900 text-sm truncate">{currentPage}</span>
+            <span className="font-medium text-foreground text-sm truncate">{currentPage}</span>
           </div>
 
           <Button
@@ -71,7 +71,7 @@ export function AdminBreadcrumb({ currentPage, showHomeLink = true }: AdminBread
             variant="ghost"
             size="sm"
             onClick={handleBackToDashboard}
-            className="sm:hidden text-gray-600 hover:text-gray-900 hover:bg-gray-100 rounded-full p-2 flex-shrink-0"
+            className="sm:hidden text-gray-600 hover:text-foreground hover:bg-gray-100 rounded-full p-2 flex-shrink-0"
           >
             <ChevronLeft className="h-4 w-4" />
           </Button>

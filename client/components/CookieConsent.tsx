@@ -89,7 +89,7 @@ export function CookieConsent() {
         gap: '16px',
       }}>
         <div style={{ flex: 1, minWidth: '200px' }}>
-          <p style={{ fontSize: '14px', fontWeight: 600, marginBottom: '4px', color: '#18181b' }}>
+          <p style={{ fontSize: '14px', fontWeight: 600, marginBottom: '4px', color: '#071A36' }}>
             🍪 {t('cookieBanner.title')}
           </p>
           <p style={{ fontSize: '12px', color: '#71717a' }}>
@@ -118,7 +118,7 @@ export function CookieConsent() {
               fontSize: '12px',
               borderRadius: '9999px',
               border: 'none',
-              background: '#18181b',
+              background: '#0A5FE0',
               color: '#ffffff',
               cursor: 'pointer',
             }}

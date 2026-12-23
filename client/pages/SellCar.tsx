@@ -533,7 +533,7 @@ export default function SellCar() {
               <ArrowLeft className="h-4 w-4 mr-2" />
               {t('common.back')}
             </Button>
-            <h1 className="text-xl font-semibold text-gray-900">{t('sell.sellYourCar')}</h1>
+            <h1 className="text-xl font-semibold text-foreground">{t('sell.sellYourCar')}</h1>
           </div>
         </div>
       </div>
@@ -544,7 +544,7 @@ export default function SellCar() {
             {/* Sidebar - Preview */}
             <div className="lg:col-span-1">
               <div className="bg-white rounded-2xl border border-zinc-100 p-6 sticky top-8">
-                <h2 className="text-lg font-semibold text-gray-900 mb-4">{t('sell.preview.title')}</h2>
+                <h2 className="text-lg font-semibold text-foreground mb-4">{t('sell.preview.title')}</h2>
                 <div className="space-y-3">
                   <div className="aspect-video bg-gray-100 rounded-lg flex items-center justify-center overflow-hidden">
                     {vehicleDetails.images.length > 0 && vehicleDetails.images[0].preview ? (
@@ -558,7 +558,7 @@ export default function SellCar() {
                     )}
                   </div>
                   <div>
-                    <h3 className="font-medium text-gray-900">
+                    <h3 className="font-medium text-foreground">
                       {vehicleDetails.make && vehicleDetails.model 
                         ? `${vehicleDetails.year} ${vehicleDetails.make} ${vehicleDetails.model}`
                         : t('sell.preview.yourVehicle')
@@ -588,18 +588,18 @@ export default function SellCar() {
                       <div className="flex flex-col items-center">
                         <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
                           step.completed 
-                            ? 'bg-black text-white' 
+                            ? 'bg-primary text-white' 
                             : step.active 
-                            ? 'bg-black text-white' 
+                            ? 'bg-primary text-white' 
                             : 'bg-gray-200 text-gray-500'
                         }`}>
                           {step.completed ? <CheckCircle className="h-4 w-4" /> : step.number}
                         </div>
-                        <span className="mt-2 text-xs font-medium text-gray-900">{step.title}</span>
+                        <span className="mt-2 text-xs font-medium text-foreground">{step.title}</span>
                       </div>
                       {index < steps.length - 1 && (
                         <div className={`w-16 h-px mx-4 ${
-                          step.completed ? 'bg-black' : 'bg-gray-200'
+                          step.completed ? 'bg-primary' : 'bg-gray-200'
                         }`} />
                       )}
                     </div>
@@ -613,7 +613,7 @@ export default function SellCar() {
                 {currentStep === 1 && (
                   <div className="space-y-6">
                     <div>
-                      <h2 className="text-xl font-semibold text-gray-900 mb-2">
+                      <h2 className="text-xl font-semibold text-foreground mb-2">
                         {t('sell.headers.vehicleTypeQuestion')}
                       </h2>
                     </div>
@@ -627,14 +627,14 @@ export default function SellCar() {
                             onClick={() => handleVehicleTypeSelect(type.id as VehicleType)}
                             className={`p-6 rounded-2xl border-2 transition-all duration-200 text-center hover:border-gray-300 ${
                               vehicleDetails.type === type.id
-                                ? 'border-black bg-gray-50'
+                                ? 'border-primary bg-gray-50'
                                 : 'border-gray-200 bg-white'
                             }`}
                           >
                             <Icon className={`h-12 w-12 mx-auto mb-3 ${
-                              vehicleDetails.type === type.id ? 'text-black' : 'text-gray-400'
+                              vehicleDetails.type === type.id ? 'text-primary' : 'text-gray-400'
                             }`} />
-                            <h3 className="font-medium text-gray-900 mb-1">{type.name}</h3>
+                            <h3 className="font-medium text-foreground mb-1">{type.name}</h3>
                             <p className="text-xs text-gray-500">{type.description}</p>
                           </button>
                         );
@@ -645,7 +645,7 @@ export default function SellCar() {
                       <Button 
                         onClick={handleNextStep} 
                         disabled={!vehicleDetails.type}
-                        className="bg-black hover:bg-gray-800 text-white"
+                        className="bg-primary hover:bg-primary/90 text-white"
                       >
                         {t('sell.buttons.nextStep')}
                       </Button>
@@ -657,7 +657,7 @@ export default function SellCar() {
                 {currentStep === 2 && (
                   <div className="space-y-6">
                     <div>
-                      <h2 className="text-xl font-semibold text-gray-900 mb-2">{t('sell.headers.basicInformation')}</h2>
+                      <h2 className="text-xl font-semibold text-foreground mb-2">{t('sell.headers.basicInformation')}</h2>
                       <p className="text-gray-600">{t('sell.headers.basicInfoDescription').replace('{vehicleType}', vehicleDetails.type ? t(`sell.vehicleTypes.${vehicleDetails.type}.name`).toLowerCase() : t('common.vehicle'))}</p>
                     </div>
 
@@ -878,7 +878,7 @@ export default function SellCar() {
                               onClick={() => setVehicleDetails({...vehicleDetails, doors: option.value})}
                               className={`flex-1 text-sm font-medium transition-colors ${
                                 vehicleDetails.doors === option.value
-                                  ? 'bg-black text-white'
+                                  ? 'bg-primary text-white'
                                   : 'bg-white text-gray-700 hover:bg-gray-50'
                               } ${option.value !== '' ? 'border-l border-input' : ''}`}
                             >
@@ -999,7 +999,7 @@ export default function SellCar() {
                       <Button variant="outline" onClick={handlePrevStep}>
                         {t('sell.buttons.previous')}
                       </Button>
-                      <Button onClick={handleNextStep} className="bg-black hover:bg-gray-800 text-white">
+                      <Button onClick={handleNextStep} className="bg-primary hover:bg-primary/90 text-white">
                         {t('sell.buttons.nextStep')}
                       </Button>
                     </div>
@@ -1010,7 +1010,7 @@ export default function SellCar() {
                 {currentStep === 3 && (
                   <div className="space-y-6">
                     <div>
-                      <h2 className="text-xl font-semibold text-gray-900 mb-2">{t('sell.headers.additionalDetails')}</h2>
+                      <h2 className="text-xl font-semibold text-foreground mb-2">{t('sell.headers.additionalDetails')}</h2>
                       <p className="text-gray-600">{t('sell.headers.additionalDetailsDescription').replace('{vehicleType}', vehicleDetails.type ? t(`sell.vehicleTypes.${vehicleDetails.type}.name`).toLowerCase() : t('common.vehicle'))}</p>
                     </div>
 
@@ -1058,7 +1058,7 @@ export default function SellCar() {
                       </div>
                     </div>
 
-                    <h3 className="text-lg font-medium text-gray-900 mt-8 mb-4">{t('sell.headers.vehicleHistory')}</h3>
+                    <h3 className="text-lg font-medium text-foreground mt-8 mb-4">{t('sell.headers.vehicleHistory')}</h3>
 
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                       <div>
@@ -1216,7 +1216,7 @@ export default function SellCar() {
                           const onChange = isSafety ? handleSafetyFeatureChange : handleFeatureChange;
                           return (
                             <details key={cat.key} className="rounded-lg border border-gray-200 bg-white">
-                              <summary className="cursor-pointer select-none px-4 py-3 text-sm font-semibold text-gray-800 hover:bg-gray-50 flex items-center justify-between">
+                              <summary className="cursor-pointer select-none px-4 py-3 text-sm font-semibold text-foreground hover:bg-gray-50 flex items-center justify-between">
                                 <span>{EQUIPMENT_CATEGORY_LABELS[equipLang][cat.key]}</span>
                                 <span className="text-xs font-normal text-gray-500">
                                   {cat.items.filter(k => selected.includes(k)).length} / {cat.items.length}
@@ -1259,7 +1259,7 @@ export default function SellCar() {
                       <Button variant="outline" onClick={handlePrevStep}>
                         {t('sell.buttons.previous')}
                       </Button>
-                      <Button onClick={handleNextStep} className="bg-black hover:bg-gray-800 text-white">
+                      <Button onClick={handleNextStep} className="bg-primary hover:bg-primary/90 text-white">
                         {t('sell.buttons.nextStep')}
                       </Button>
                     </div>
@@ -1270,7 +1270,7 @@ export default function SellCar() {
                 {currentStep === 4 && (
                   <div className="space-y-6">
                     <div>
-                      <h2 className="text-xl font-semibold text-gray-900 mb-2">{t('sell.headers.photosAndContact')}</h2>
+                      <h2 className="text-xl font-semibold text-foreground mb-2">{t('sell.headers.photosAndContact')}</h2>
                       <p className="text-gray-600">{t('sell.headers.photosAndContactDescription')}</p>
                     </div>
 
@@ -1330,9 +1330,9 @@ export default function SellCar() {
                               variant="outline"
                               role="combobox"
                               aria-expanded={locationOpen}
-                              className="w-full justify-between font-normal h-11 rounded-2xl bg-white border-gray-200 text-gray-900 hover:bg-gray-50"
+                              className="w-full justify-between font-normal h-11 rounded-2xl bg-white border-gray-200 text-foreground hover:bg-gray-50"
                             >
-                              <span className={vehicleDetails.location ? "text-gray-900" : "text-gray-400"}>
+                              <span className={vehicleDetails.location ? "text-foreground" : "text-gray-400"}>
                                 {vehicleDetails.location || t('sell.placeholders.selectLocation')}
                               </span>
                               <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
@@ -1367,7 +1367,7 @@ export default function SellCar() {
                     </div>
 
                     <div>
-                      <h3 className="text-lg font-medium text-gray-900 mb-4">{t('sell.headers.listingOptions')}</h3>
+                      <h3 className="text-lg font-medium text-foreground mb-4">{t('sell.headers.listingOptions')}</h3>
                       <div className="flex flex-wrap gap-6">
                         <div className="flex items-center space-x-2">
                           <Checkbox
@@ -1412,7 +1412,7 @@ export default function SellCar() {
                     )}
 
                     {uploadProgress && (
-                      <p className="text-sm text-blue-600 font-medium">{uploadProgress}</p>
+                      <p className="text-sm text-primary font-medium">{uploadProgress}</p>
                     )}
 
                     <div className="flex justify-between pt-6">

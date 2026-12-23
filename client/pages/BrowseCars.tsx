@@ -579,7 +579,7 @@ placeholder={t('browseCars.filters.anyLocation')}
                       onClick={() => setViewMode("list")}
                       className={`rounded-full h-11 px-3 ${
                         viewMode === "list"
-                          ? "bg-black text-white shadow-sm hover:bg-black/90"
+                          ? "bg-primary text-white shadow-sm hover:bg-primary/90"
                           : "bg-transparent text-muted-foreground hover:bg-zinc-200"
                       }`}
                     >
@@ -591,7 +591,7 @@ placeholder={t('browseCars.filters.anyLocation')}
                       onClick={() => setViewMode("grid")}
                       className={`rounded-full h-11 px-3 ${
                         viewMode === "grid"
-                          ? "bg-black text-white shadow-sm hover:bg-black/90"
+                          ? "bg-primary text-white shadow-sm hover:bg-primary/90"
                           : "bg-transparent text-muted-foreground hover:bg-zinc-200"
                       }`}
                     >
@@ -664,7 +664,7 @@ placeholder={t('browseCars.filters.anyLocation')}
                         <div className="flex-1 space-y-4">
                           <div>
                             <div className="flex flex-wrap items-center gap-2 mb-2">
-                              <h3 className={`font-bold text-gray-900 ${viewMode === "list" ? "text-xl" : "text-lg"}`}>
+                              <h3 className={`font-bold text-foreground ${viewMode === "list" ? "text-xl" : "text-lg"}`}>
                                 {car.year} {car.make} {car.model}
                               </h3>
                               {car.isFeatured && (
@@ -675,7 +675,7 @@ placeholder={t('browseCars.filters.anyLocation')}
                             </div>
                             <div className={`grid gap-3 mb-4 text-sm text-muted-foreground ${viewMode === "list" ? "grid-cols-2 sm:grid-cols-4" : "grid-cols-2"}`}>
                               <div className="flex items-center gap-2">
-                                <Gauge className="h-4 w-4 text-blue-600" />
+                                <Gauge className="h-4 w-4 text-primary" />
 <span>{(car.mileage || 0).toLocaleString('de-DE')} km</span>
                               </div>
                               <div className="flex items-center gap-2">
@@ -695,7 +695,7 @@ placeholder={t('browseCars.filters.anyLocation')}
 
                           <div className={`flex items-center justify-between pt-2 border-t border-zinc-100 ${viewMode === "list" ? "sm:flex-row" : "flex-col"} gap-4`}>
                             <div>
-                              <div className={`font-bold text-blue-600 ${viewMode === "list" ? "text-2xl" : "text-xl"} mb-1`}>
+                              <div className={`font-bold text-primary ${viewMode === "list" ? "text-2xl" : "text-xl"} mb-1`}>
                                 €{(car.price || 0).toLocaleString('de-DE')}
                               </div>
 <div className="text-sm text-muted-foreground">
@@ -715,7 +715,7 @@ placeholder={t('browseCars.filters.anyLocation')}
                                 <span className="whitespace-nowrap">{t('browseCars.carCard.contactSeller')}</span>
                               </Button>
                               <Button
-                                className="bg-black text-white hover:bg-black/90 rounded-full shadow-md h-10 min-h-[44px] px-4"
+                                className="bg-primary text-white hover:bg-primary/90 rounded-full shadow-md h-10 min-h-[44px] px-4"
                                 onClick={(e) => {
                                   e.stopPropagation();
                                   handleCarClick(car.id);
@@ -752,7 +752,7 @@ placeholder={t('browseCars.filters.anyLocation')}
                     setMileageFilter("");
                     setLocationFilter("");
                     setVehicleTypeFilter("");
-                  }} className="bg-black text-white hover:bg-black/90 rounded-full px-6 h-12 shadow-md">
+                  }} className="bg-primary text-white hover:bg-primary/90 rounded-full px-6 h-12 shadow-md">
 {t('browseCars.filters.clearAll')}
                   </Button>
                   <div className="mt-6 pt-6 border-t border-zinc-100 max-w-md mx-auto">

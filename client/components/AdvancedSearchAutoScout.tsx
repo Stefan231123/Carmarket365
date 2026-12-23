@@ -773,7 +773,7 @@ export function AdvancedSearchAutoScout({ onSearch, onClose }: AdvancedSearchAut
           <div className="flex-1 p-6">
             <div className="text-center py-16">
               <Car className="h-16 w-16 mx-auto text-gray-400 mb-4" />
-              <h3 className="text-lg font-medium text-gray-900 mb-2">Advanced Search</h3>
+              <h3 className="text-lg font-medium text-foreground mb-2">Advanced Search</h3>
               <p className="text-gray-600 mb-6">
                 Configure your search filters on the left to find the perfect car.
                 You have {getActiveFiltersCount()} active filters.
@@ -816,7 +816,7 @@ export function AdvancedSearchAutoScout({ onSearch, onClose }: AdvancedSearchAut
               </Button>
               <Button 
                 onClick={() => onSearch(filters)}
-                className="bg-blue-600 hover:bg-blue-700 text-white"
+                className="bg-primary hover:bg-primary/90 text-white"
               >
                 <Search className="h-4 w-4 mr-2" />
                 Search Cars

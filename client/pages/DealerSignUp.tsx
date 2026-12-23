@@ -614,7 +614,7 @@ export default function DealerSignUp({ onBackToSignIn, onSignUpSuccess }: Dealer
 
             {/* Submit Button */}
             <div className="flex flex-col sm:flex-row gap-4 pt-4 justify-center items-center">
-              <Button type="submit" disabled={isLoading} className="w-full sm:w-auto bg-black text-white hover:bg-black/90 rounded-full px-6 h-12">
+              <Button type="submit" disabled={isLoading} className="w-full sm:w-auto bg-primary text-white hover:bg-primary/90 rounded-full px-6 h-12">
                 {isLoading ? (
                   <><Loader2 className="h-4 w-4 mr-2 animate-spin" /> {t('common.loading')}</>
                 ) : (
