@@ -38,7 +38,7 @@ export function Footer({ onAdvancedSearchClick, onSellClick, onContactUsClick, o
     }
   };
   return (
-    <footer className="bg-black text-white pt-16 pb-12">
+    <footer className="bg-brand text-white pt-16 pb-12">
       <div className="container mx-auto px-4">
         <div className="max-w-6xl mx-auto">
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-8 justify-items-center text-center">
@@ -217,16 +217,16 @@ export function Footer({ onAdvancedSearchClick, onSellClick, onContactUsClick, o
           </div>
           </div>
 
-          <div className="border-t border-white/10 mt-10 pt-6 text-center text-sm text-white/60 space-y-2">
+          <div className="border-t border-white/10 mt-10 pt-6 text-center text-sm text-white/80 space-y-2">
             <p>&copy; {currentYear} {t('brand.name')}. {t('footer.allRightsReserved')}</p>
             {/* Required by Google when hiding the reCAPTCHA v3 badge */}
-            <p className="text-xs text-white/40">
+            <p className="text-xs text-white/80">
               {t('footer.recaptchaNotice', 'Оваа страна е заштитена со reCAPTCHA — важат ')}
               <a
                 href="https://policies.google.com/privacy"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="underline hover:text-white/70"
+                className="underline hover:text-white/80"
               >
                 {t('footer.googlePrivacy', 'Политиката за приватност')}
               </a>
@@ -235,7 +235,7 @@ export function Footer({ onAdvancedSearchClick, onSellClick, onContactUsClick, o
                 href="https://policies.google.com/terms"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="underline hover:text-white/70"
+                className="underline hover:text-white/80"
               >
                 {t('footer.googleTerms', 'Условите за користење')}
               </a>

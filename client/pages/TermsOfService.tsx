@@ -174,7 +174,7 @@ export default function TermsOfService() {
                   </Button>
                   <Button 
                     onClick={() => window.location.href = '/contact'}
-                    className="bg-blue-700 text-white hover:bg-blue-800"
+                    className="bg-primary text-white hover:bg-primary/90"
                   >
                     {t('pages.termsOfService.contactLegalTeam')}
                   </Button>

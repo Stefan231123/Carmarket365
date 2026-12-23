@@ -35,7 +35,7 @@ const BADGE_CLASS: Record<DealerStatus, string> = {
   PENDING: 'bg-amber-100 text-amber-900',
   APPROVED: 'bg-green-100 text-green-900',
   SUSPENDED: 'bg-red-100 text-red-900',
-  REJECTED: 'bg-zinc-200 text-zinc-800',
+  REJECTED: 'bg-zinc-200 text-foreground',
 };
 
 // Unset and pending first. The sort is stable, so newest sign-ups stay on top.
@@ -44,7 +44,7 @@ const statusOf = (dealer: AdminDealer): DealerStatus => dealer.dealerStatus ?? '
 
 // Colours are spelled out (here and on the dialog) because bg-primary and
 // bg-background render with no background in this theme.
-const SOLID_BUTTON = 'bg-black text-white hover:bg-black/80';
+const SOLID_BUTTON = 'bg-primary text-white hover:bg-primary/90';
 
 export function AdminDealers() {
   const { t } = useTranslation();

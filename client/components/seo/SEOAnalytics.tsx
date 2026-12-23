@@ -414,10 +414,10 @@ export default function SEOAnalytics() {
                     </div>
                   </div>
                   <div className="flex items-start gap-3 p-3 bg-blue-50 rounded-lg border border-blue-200">
-                    <Activity className="h-4 w-4 text-blue-600 mt-0.5" />
+                    <Activity className="h-4 w-4 text-primary mt-0.5" />
                     <div>
                       <p className="text-sm font-medium text-blue-800">New Opportunities</p>
-                      <p className="text-xs text-blue-600">3 new keywords in top 20</p>
+                      <p className="text-xs text-primary">3 new keywords in top 20</p>
                     </div>
                   </div>
                 </div>

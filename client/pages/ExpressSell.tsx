@@ -258,7 +258,7 @@ export default function ExpressSell() {
                     onClick={() => setCarData(prev => ({ ...prev, vehicleType: id, make: '', model: '' }))}
                     className={`flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium transition-all ${
                       carData.vehicleType === id
-                        ? 'bg-black text-white'
+                        ? 'bg-primary text-white'
                         : 'bg-zinc-100 text-gray-600 hover:bg-zinc-200'
                     }`}
                   >
@@ -533,7 +533,7 @@ export default function ExpressSell() {
               )}
 
               {uploadProgress && (
-                <p className="text-sm text-blue-600 font-medium">{uploadProgress}</p>
+                <p className="text-sm text-primary font-medium">{uploadProgress}</p>
               )}
             </CardContent>
           </Card>
@@ -581,9 +581,9 @@ export default function ExpressSell() {
                     <div
                       className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium transition-all ${
                         step.completed
-                          ? 'bg-black text-white'
+                          ? 'bg-primary text-white'
                           : currentStep === step.number
-                          ? 'bg-black text-white'
+                          ? 'bg-primary text-white'
                           : 'bg-zinc-100 text-muted-foreground border-zinc-200'
                       }`}
                     >
@@ -615,14 +615,14 @@ export default function ExpressSell() {
               {t('finalFixes.expressSell.previous')}
             </Button>
             {currentStep < 4 ? (
-              <Button onClick={nextStep} className="bg-black text-white hover:bg-black/90 rounded-full px-6 h-12">
+              <Button onClick={nextStep} className="bg-primary text-white hover:bg-primary/90 rounded-full px-6 h-12">
                 {t('finalFixes.expressSell.next')}
               </Button>
             ) : (
               <Button
                 onClick={handleSubmit}
                 disabled={isSubmitting}
-                className="bg-black text-white hover:bg-black/90 rounded-full px-6 h-12"
+                className="bg-primary text-white hover:bg-primary/90 rounded-full px-6 h-12"
               >
                 {isSubmitting ? (uploadProgress || t('common.loading') || 'Creating...') : t('finalFixes.expressSell.listMyCar')}
               </Button>

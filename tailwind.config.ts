@@ -18,8 +18,10 @@ export default {
         ring: "var(--color-ring)",
         background: "var(--color-background)",
         foreground: "var(--color-foreground)",
+        brand: "var(--color-brand)",
         primary: {
-          DEFAULT: "var(--color-primary)",
+          // Channels, so that shades such as bg-primary/90 (button hover) work
+          DEFAULT: "rgb(var(--primary-rgb) / <alpha-value>)",
           foreground: "var(--color-primary-foreground)",
         },
         secondary: {

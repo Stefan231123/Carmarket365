@@ -366,7 +366,7 @@ export default function PrivateDashboard() {
                     aria-pressed={isActive}
                     className={`flex items-center gap-2 px-4 py-2 rounded-full transition-colors ${
                       isActive
-                        ? 'bg-black text-white'
+                        ? 'bg-primary text-white'
                         : 'bg-zinc-100 text-muted-foreground hover:bg-zinc-200'
                     }`}
                   >
@@ -394,7 +394,7 @@ export default function PrivateDashboard() {
               <div className="text-center py-12">
                 <Heart className="h-12 w-12 mx-auto text-muted-foreground mb-4" />
                 <p className="text-muted-foreground">{t('privateDashboard.noSavedCars') || 'No saved cars yet. Browse listings and save your favorites!'}</p>
-                <Button onClick={() => navigate('/browse')} className="mt-4 bg-black text-white hover:bg-black/90 rounded-full px-6 h-12">
+                <Button onClick={() => navigate('/browse')} className="mt-4 bg-primary text-white hover:bg-primary/90 rounded-full px-6 h-12">
                   <Search className="h-4 w-4 mr-2" />
                   {t('privateDashboard.startBrowsing') || 'Start Browsing'}
                 </Button>
@@ -422,14 +422,14 @@ export default function PrivateDashboard() {
                         <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
                           <div className="flex-1">
                             <div className="flex items-center gap-2 mb-2">
-                              <h3 className="text-xl font-bold text-gray-900">{car.year} {car.make} {car.model}</h3>
+                              <h3 className="text-xl font-bold text-foreground">{car.year} {car.make} {car.model}</h3>
                               <Badge variant="outline" className="rounded-full bg-blue-50 text-blue-700 border-blue-200">
 {t('privateDashboard.saved')}
                               </Badge>
                             </div>
                             <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 mb-4">
                               <div className="flex items-center gap-2 text-sm text-muted-foreground bg-zinc-50 px-3 py-2 rounded-lg">
-                                <Gauge className="h-4 w-4 text-blue-600" />
+                                <Gauge className="h-4 w-4 text-primary" />
                                 <span>{car.mileage.toLocaleString('de-DE')} km</span>
                               </div>
                               <div className="flex items-center gap-2 text-sm text-muted-foreground bg-zinc-50 px-3 py-2 rounded-lg">
@@ -441,7 +441,7 @@ export default function PrivateDashboard() {
                                 <span>{car.location}</span>
                               </div>
                             </div>
-                            <div className="text-2xl font-bold text-blue-600 mb-2">
+                            <div className="text-2xl font-bold text-primary mb-2">
                               €{car.price.toLocaleString()}
                             </div>
                             <div className="text-sm text-muted-foreground bg-zinc-100 px-3 py-2 rounded-lg inline-block">
@@ -449,7 +449,7 @@ export default function PrivateDashboard() {
                             </div>
                           </div>
                           <div className="flex flex-row sm:flex-col gap-3">
-                            <Button size="sm" onClick={() => onViewListing(car.id)} className="flex-1 sm:flex-none bg-black text-white hover:bg-black/90 rounded-full px-6 h-12 shadow-md">
+                            <Button size="sm" onClick={() => onViewListing(car.id)} className="flex-1 sm:flex-none bg-primary text-white hover:bg-primary/90 rounded-full px-6 h-12 shadow-md">
                               <Eye className="h-4 w-4 mr-2" />
 {t('privateDashboard.viewDetails')}
                             </Button>
@@ -472,7 +472,7 @@ export default function PrivateDashboard() {
             </div>
 
             <div className="flex flex-col items-center gap-2 mt-6">
-              <Button size="lg" onClick={() => setActiveTab("search")} className="bg-black text-white hover:bg-black/90 px-8 h-12 rounded-full shadow-md">
+              <Button size="lg" onClick={() => setActiveTab("search")} className="bg-primary text-white hover:bg-primary/90 px-8 h-12 rounded-full shadow-md">
                 <Search className="h-4 w-4 mr-2" />
 {t('privateDashboard.startNewSearch')}
               </Button>
@@ -491,7 +491,7 @@ export default function PrivateDashboard() {
                 <h2 className="text-xl sm:text-2xl">{t('privateDashboard.lastSearches')}</h2>
                 <p className="text-muted-foreground text-sm">{t('privateDashboard.recentSearchHistory')}</p>
               </div>
-              <Button size="sm" onClick={() => navigate('/browse')} className="bg-black text-white hover:bg-black/90 rounded-full px-6 h-12 shadow-md">
+              <Button size="sm" onClick={() => navigate('/browse')} className="bg-primary text-white hover:bg-primary/90 rounded-full px-6 h-12 shadow-md">
                 <Search className="h-4 w-4 mr-2" />
 {t('privateDashboard.newSearch')}
               </Button>
@@ -500,7 +500,7 @@ export default function PrivateDashboard() {
             <div className="text-center py-12">
               <Search className="h-12 w-12 mx-auto text-muted-foreground mb-4" />
               <p className="text-muted-foreground">{t('privateDashboard.noRecentSearches') || 'No recent searches. Start browsing to see your search history here!'}</p>
-              <Button onClick={() => navigate('/browse')} className="mt-4 bg-black text-white hover:bg-black/90 rounded-full px-6 h-12">
+              <Button onClick={() => navigate('/browse')} className="mt-4 bg-primary text-white hover:bg-primary/90 rounded-full px-6 h-12">
                 <Search className="h-4 w-4 mr-2" />
                 {t('privateDashboard.startBrowsing') || 'Start Browsing'}
               </Button>
@@ -516,7 +516,7 @@ export default function PrivateDashboard() {
                 <h2 className="text-xl sm:text-2xl">{t('privateDashboard.myListings')}</h2>
                 <p className="text-muted-foreground text-sm">{t('privateDashboard.carsListedForSale')}</p>
               </div>
-              <Button onClick={onCreateListing} size="sm" className="bg-black text-white hover:bg-black/90 rounded-full px-6 h-12 shadow-md">
+              <Button onClick={onCreateListing} size="sm" className="bg-primary text-white hover:bg-primary/90 rounded-full px-6 h-12 shadow-md">
                 <Car className="h-4 w-4 mr-2" />
                 <span className="hidden sm:inline">{t('privateDashboard.createNewListing')}</span>
                 <span className="sm:hidden">{t('privateDashboard.newListing')}</span>
@@ -533,7 +533,7 @@ export default function PrivateDashboard() {
               <div className="text-center py-12">
                 <Car className="h-12 w-12 mx-auto text-muted-foreground mb-4" />
                 <p className="text-muted-foreground">{t('privateDashboard.noListingsYet') || 'You have no listings yet. Create your first listing!'}</p>
-                <Button onClick={onCreateListing} className="mt-4 bg-black text-white hover:bg-black/90 rounded-full px-6 h-12">
+                <Button onClick={onCreateListing} className="mt-4 bg-primary text-white hover:bg-primary/90 rounded-full px-6 h-12">
                   <Car className="h-4 w-4 mr-2" />
                   {t('privateDashboard.createNewListing')}
                 </Button>
@@ -593,7 +593,7 @@ export default function PrivateDashboard() {
                               <Edit3 className="h-4 w-4 mr-2" />
 {t('privateDashboard.edit')}
                             </Button>
-                            <Button size="sm" onClick={() => onViewListing(listing.id)} className="flex-1 sm:flex-none bg-black text-white hover:bg-black/90 rounded-full h-12 shadow-md">
+                            <Button size="sm" onClick={() => onViewListing(listing.id)} className="flex-1 sm:flex-none bg-primary text-white hover:bg-primary/90 rounded-full h-12 shadow-md">
                               <Eye className="h-4 w-4 mr-2" />
 {t('privateDashboard.view')}
                             </Button>
@@ -625,7 +625,7 @@ export default function PrivateDashboard() {
                 <h2 className="text-xl sm:text-2xl">{t('privateDashboard.expressSaleListings')}</h2>
                 <p className="text-muted-foreground text-sm">{t('privateDashboard.quickSaleRequests')}</p>
               </div>
-              <Button size="sm" onClick={() => navigate('/sell-car')} className="bg-black text-white hover:bg-black/90 rounded-full px-6 h-12 shadow-md">
+              <Button size="sm" onClick={() => navigate('/sell-car')} className="bg-primary text-white hover:bg-primary/90 rounded-full px-6 h-12 shadow-md">
                 <Zap className="h-4 w-4 mr-2" />
                 <span className="hidden sm:inline">{t('privateDashboard.newExpressSale')}</span>
                 <span className="sm:hidden">{t('privateDashboard.newExpress')}</span>
@@ -747,7 +747,7 @@ export default function PrivateDashboard() {
                     <AlertDescription>{profileSaveError}</AlertDescription>
                   </Alert>
                 )}
-                <Button onClick={handleProfileUpdate} disabled={savingProfile} className="w-full sm:w-auto bg-black text-white hover:bg-black/90 rounded-full px-6 h-12 shadow-md">
+                <Button onClick={handleProfileUpdate} disabled={savingProfile} className="w-full sm:w-auto bg-primary text-white hover:bg-primary/90 rounded-full px-6 h-12 shadow-md">
                   {savingProfile ? <Loader2 className="h-4 w-4 mr-2 animate-spin" /> : null}
 {t('privateDashboard.saveChanges')}
                 </Button>

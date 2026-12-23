@@ -150,7 +150,7 @@ export function SocialLoginModal({ isOpen, onClose, provider }: SocialLoginModal
                   {googleIcon}
                 </div>
               </div>
-              <h2 className="text-2xl font-bold text-gray-900">
+              <h2 className="text-2xl font-bold text-foreground">
                 Sign in with Google
               </h2>
               <p className="text-gray-600">
@@ -180,7 +180,7 @@ export function SocialLoginModal({ isOpen, onClose, provider }: SocialLoginModal
                 <Info className="h-4 w-4 mt-0.5" />
                 <div className="text-sm">
                   <p className="font-medium mb-1">Sign in with Google</p>
-                  <p className="text-blue-600">
+                  <p className="text-primary">
                     {t('auth.socialLogin.google.description')}
                   </p>
                 </div>

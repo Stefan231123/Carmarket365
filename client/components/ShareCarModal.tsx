@@ -100,7 +100,7 @@ export function ShareCarModal({ car, isOpen, onClose }: ShareCarModalProps) {
       <DialogContent className="w-[calc(100%-2rem)] sm:w-full max-w-md p-0 overflow-hidden bg-white rounded-2xl sm:rounded-2xl border-0 shadow-2xl">
 
         {/* Header */}
-        <div className="bg-zinc-900 px-6 pt-6 pb-5">
+        <div className="bg-brand px-6 pt-6 pb-5">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2 text-white text-base font-semibold">
               <Share2 className="h-4 w-4" />

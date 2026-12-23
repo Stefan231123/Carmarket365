@@ -237,7 +237,7 @@ export default function DealerDashboard() {
                     aria-pressed={isActive}
                     className={`flex items-center gap-2 px-3 sm:px-4 py-2 min-h-[44px] rounded-full transition-colors whitespace-nowrap ${
                       isActive
-                        ? 'bg-black text-white'
+                        ? 'bg-primary text-white'
                         : 'bg-zinc-100 text-muted-foreground hover:bg-zinc-200'
                     }`}
                   >
@@ -258,11 +258,11 @@ export default function DealerDashboard() {
                 <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-3">
                   <CardTitle className="text-sm font-medium text-muted-foreground">{t('dealerDashboard.overview.stats.activeListings.title')}</CardTitle>
                   <div className="p-2 bg-blue-100 rounded-xl">
-                    <Car className="h-5 w-5 text-blue-600" />
+                    <Car className="h-5 w-5 text-primary" />
                   </div>
                 </CardHeader>
                 <CardContent>
-                  <div className="text-3xl font-bold text-gray-900">{stats?.activeListings || 0}</div>
+                  <div className="text-3xl font-bold text-foreground">{stats?.activeListings || 0}</div>
                   <div className="flex items-center gap-1 mt-2">
                     <TrendingUp className="h-4 w-4 text-green-600" />
                     <p className="text-sm text-green-600 font-medium">{t('dealerDashboard.overview.stats.activeListings.description')}</p>
@@ -278,7 +278,7 @@ export default function DealerDashboard() {
                   </div>
                 </CardHeader>
                 <CardContent>
-                  <div className="text-3xl font-bold text-gray-900">{stats?.totalViews?.toLocaleString() || 0}</div>
+                  <div className="text-3xl font-bold text-foreground">{stats?.totalViews?.toLocaleString() || 0}</div>
                   <div className="flex items-center gap-1 mt-2">
                     <TrendingUp className="h-4 w-4 text-green-600" />
                     <p className="text-sm text-green-600 font-medium">{t('dealerDashboard.overview.stats.totalViews.description')}</p>
@@ -294,7 +294,7 @@ export default function DealerDashboard() {
                   </div>
                 </CardHeader>
                 <CardContent>
-                  <div className="text-3xl font-bold text-gray-900">{stats?.totalInquiries || 0}</div>
+                  <div className="text-3xl font-bold text-foreground">{stats?.totalInquiries || 0}</div>
                   <div className="flex items-center gap-1 mt-2">
                     <TrendingUp className="h-4 w-4 text-green-600" />
                     <p className="text-sm text-green-600 font-medium">{t('dealerDashboard.overview.stats.inquiries.description')}</p>
@@ -310,7 +310,7 @@ export default function DealerDashboard() {
                   </div>
                 </CardHeader>
                 <CardContent>
-                  <div className="text-3xl font-bold text-gray-900">€{stats?.revenue?.toLocaleString() || 0}</div>
+                  <div className="text-3xl font-bold text-foreground">€{stats?.revenue?.toLocaleString() || 0}</div>
                   <div className="flex items-center gap-1 mt-2">
                     <TrendingUp className="h-4 w-4 text-green-600" />
                     <p className="text-sm text-green-600 font-medium">{t('dealerDashboard.overview.stats.revenue.description')}</p>
@@ -390,7 +390,7 @@ export default function DealerDashboard() {
             </div>
 
             <div className="flex flex-col items-center gap-2 mt-6">
-              <Button size="lg" onClick={() => setActiveTab("listings")} className="bg-black text-white hover:bg-black/90 px-8 h-12 rounded-full shadow-md">
+              <Button size="lg" onClick={() => setActiveTab("listings")} className="bg-primary text-white hover:bg-primary/90 px-8 h-12 rounded-full shadow-md">
                 <Plus className="h-4 w-4 mr-2" />
                 {t('dealerDashboard.overview.actions.addNewListing')}
               </Button>
@@ -604,7 +604,7 @@ export default function DealerDashboard() {
                       </div>
                       <Button
                         size="sm"
-                        className="bg-black text-white hover:bg-black/90 rounded-full h-12 shadow-md w-full sm:w-auto"
+                        className="bg-primary text-white hover:bg-primary/90 rounded-full h-12 shadow-md w-full sm:w-auto"
                         onClick={() => { setRespondingInquiry(inquiry); setResponseText(''); setResponseFailed(false); }}
                         disabled={inquiry.status === 'RESPONDED' || inquiry.status === 'CLOSED'}
                       >
@@ -914,7 +914,7 @@ export default function DealerDashboard() {
             <Button
               onClick={handleRespond}
               disabled={isResponding || !responseText.trim()}
-              className="bg-black text-white hover:bg-black/90 rounded-full"
+              className="bg-primary text-white hover:bg-primary/90 rounded-full"
             >
               {isResponding ? t('common.sending') : t('dealerDashboard.inquiries.respondModal.send')}
             </Button>

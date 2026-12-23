@@ -372,9 +372,9 @@ export default function EditListing() {
                         variant="outline"
                         role="combobox"
                         aria-expanded={locationOpen}
-                        className="w-full justify-between font-normal h-11 rounded-full bg-white border-gray-200 text-gray-900 hover:bg-gray-50"
+                        className="w-full justify-between font-normal h-11 rounded-full bg-white border-gray-200 text-foreground hover:bg-gray-50"
                       >
-                        <span className={location ? "text-gray-900" : "text-gray-400"}>
+                        <span className={location ? "text-foreground" : "text-gray-400"}>
                           {location || t('sell.placeholders.selectLocation')}
                         </span>
                         <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
@@ -566,7 +566,7 @@ export default function EditListing() {
                         onClick={() => setDoors(option.value)}
                         className={`flex-1 text-sm font-medium transition-colors ${
                           doors === option.value
-                            ? 'bg-black text-white'
+                            ? 'bg-primary text-white'
                             : 'bg-white text-gray-700 hover:bg-gray-50'
                         } ${option.value !== '' ? 'border-l border-input' : ''}`}
                       >
@@ -751,7 +751,7 @@ export default function EditListing() {
             <Button variant="outline" onClick={() => navigate(-1)} className="rounded-full flex-1" disabled={isSubmitting}>
               {t("common.cancel") || "Cancel"}
             </Button>
-            <Button onClick={handleSave} className="rounded-full flex-1 bg-black text-white hover:bg-black/90" disabled={isSubmitting}>
+            <Button onClick={handleSave} className="rounded-full flex-1 bg-primary text-white hover:bg-primary/90" disabled={isSubmitting}>
               {isSubmitting ? (
                 <>
                   <Loader2 className="h-4 w-4 mr-2 animate-spin" />

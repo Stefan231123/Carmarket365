@@ -25,7 +25,7 @@ export function ComparisonBar() {
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-4">
                 <div className="flex items-center gap-2">
-                  <Car className="h-5 w-5 text-blue-600" />
+                  <Car className="h-5 w-5 text-primary" />
                   <span className="font-semibold">
                     {t('advancedFeatures.comparison.bar.compareCars')}
                   </span>
@@ -63,7 +63,7 @@ export function ComparisonBar() {
                 <Button
                   onClick={openComparison}
                   size="sm"
-                  className="bg-blue-600 hover:bg-blue-700"
+                  className="bg-primary hover:bg-primary/90"
                 >
                   <Eye className="h-4 w-4 mr-2" />
                   {t('advancedFeatures.comparison.compareNow')}

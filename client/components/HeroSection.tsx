@@ -100,7 +100,7 @@ export function HeroSection({ onAdvancedSearchClick, onSearchCarsClick }: HeroSe
                     aria-pressed={isActive}
                     className={`flex-1 sm:flex-none flex items-center justify-center gap-1.5 sm:gap-2 px-2.5 sm:px-4 py-3 min-h-[44px] rounded-full transition-colors ${
                       isActive
-                        ? 'bg-black text-white'
+                        ? 'bg-primary text-white'
                         : 'bg-zinc-100 text-muted-foreground hover:bg-zinc-200'
                     }`}
                   >
@@ -233,7 +233,7 @@ export function HeroSection({ onAdvancedSearchClick, onSearchCarsClick }: HeroSe
           </div>
 
           <div className="flex flex-col items-center gap-2">
-            <Button size="lg" onClick={handleSearch} className="bg-black text-white hover:bg-black/90 px-8 h-12 rounded-full shadow-md">
+            <Button size="lg" onClick={handleSearch} className="bg-primary text-white hover:bg-primary/90 px-8 h-12 rounded-full shadow-md">
               <Search className="h-4 w-4 mr-2" />
               {t('hero.searchButton')}
             </Button>

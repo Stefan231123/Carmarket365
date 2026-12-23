@@ -230,7 +230,7 @@ export default function UserSignUp() {
               <Button
                 type="submit"
                 disabled={isLoading || !agreeToTerms}
-                className="w-full h-12 text-sm bg-black text-white hover:bg-black/90 rounded-full disabled:opacity-50"
+                className="w-full h-12 text-sm bg-primary text-white hover:bg-primary/90 rounded-full disabled:opacity-50"
               >
                 {isLoading ? (
                   <div className="flex items-center gap-2">

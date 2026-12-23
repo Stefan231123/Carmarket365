@@ -533,7 +533,7 @@ export function TradeInEstimatorModal({
                     <div className="flex items-center gap-1">
                       {estimate.marketTrend === "up" && <TrendingUp className="h-4 w-4 text-green-600" />}
                       {estimate.marketTrend === "down" && <TrendingDown className="h-4 w-4 text-red-600" />}
-                      {estimate.marketTrend === "stable" && <div className="h-2 w-2 bg-blue-600 rounded-full" />}
+                      {estimate.marketTrend === "stable" && <div className="h-2 w-2 bg-primary rounded-full" />}
                       <span className="text-sm text-muted-foreground capitalize">
                         {t('modals.tradeIn.results.market')}: {estimate.marketTrend}
                       </span>
@@ -588,7 +588,7 @@ export function TradeInEstimatorModal({
                   <ul className="text-sm space-y-2">
                     {estimate.recommendations.map((rec, index) => (
                       <li key={index} className="flex items-start gap-2">
-                        <Info className="h-3 w-3 mt-0.5 flex-shrink-0 text-blue-600" />
+                        <Info className="h-3 w-3 mt-0.5 flex-shrink-0 text-primary" />
                         {rec}
                       </li>
                     ))}

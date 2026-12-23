@@ -75,7 +75,7 @@ export function ProtectedRoute({ children, requiredRole, allowedRoles }: Protect
     return (
       <div className="min-h-screen flex items-center justify-center">
         <div className="text-center">
-          <h1 className="text-2xl font-bold text-gray-900 mb-2">{t('auth.accessDenied.title')}</h1>
+          <h1 className="text-2xl font-bold text-foreground mb-2">{t('auth.accessDenied.title')}</h1>
           <p className="text-gray-600">{t('auth.accessDenied.signInRequired')}</p>
         </div>
       </div>
@@ -87,7 +87,7 @@ export function ProtectedRoute({ children, requiredRole, allowedRoles }: Protect
     return (
       <div className="min-h-screen flex items-center justify-center">
         <div className="text-center">
-          <h1 className="text-2xl font-bold text-gray-900 mb-2">{t('auth.accessDenied.title')}</h1>
+          <h1 className="text-2xl font-bold text-foreground mb-2">{t('auth.accessDenied.title')}</h1>
           <p className="text-gray-600">{t('auth.accessDenied.insufficientPermissions')}</p>
           <p className="text-sm text-gray-500 mt-2">
             Redirecting to your dashboard...
@@ -101,7 +101,7 @@ export function ProtectedRoute({ children, requiredRole, allowedRoles }: Protect
     return (
       <div className="min-h-screen flex items-center justify-center">
         <div className="text-center">
-          <h1 className="text-2xl font-bold text-gray-900 mb-2">{t('auth.accessDenied.title')}</h1>
+          <h1 className="text-2xl font-bold text-foreground mb-2">{t('auth.accessDenied.title')}</h1>
           <p className="text-gray-600">{t('auth.accessDenied.insufficientPermissions')}</p>
           <p className="text-sm text-gray-500 mt-2">
             {t('auth.accessDenied.redirectingToDashboard')}

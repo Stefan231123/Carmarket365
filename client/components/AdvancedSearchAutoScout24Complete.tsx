@@ -540,18 +540,18 @@ export function AdvancedSearchAutoScout24Complete({ onSearch, onClose }: Advance
   return (
     <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
       <div className="bg-white rounded-lg max-w-7xl w-full max-h-[95vh] overflow-hidden">
-        <div className="flex items-center justify-between p-4 border-b bg-blue-600 text-white">
+        <div className="flex items-center justify-between p-4 border-b bg-primary text-white">
           <div className="flex items-center gap-2">
             <Filter className="h-5 w-5" />
             <h2 className="text-lg font-semibold">Erweiterte Suche - AutoScout24</h2>
             {getActiveFiltersCount() > 0 && (
-              <Badge variant="secondary" className="ml-2 bg-white text-blue-600">
+              <Badge variant="secondary" className="ml-2 bg-white text-primary">
                 {getActiveFiltersCount()} Filter
               </Badge>
             )}
           </div>
           <div className="flex items-center gap-2">
-            <Button variant="outline" onClick={clearAllFilters} className="bg-white text-blue-600 border-white hover:bg-gray-100">
+            <Button variant="outline" onClick={clearAllFilters} className="bg-white text-primary border-white hover:bg-gray-100">
               Alle Filter löschen
             </Button>
             <Button variant="ghost" size="sm" onClick={onClose} className="text-white hover:bg-blue-700">
@@ -1076,8 +1076,8 @@ export function AdvancedSearchAutoScout24Complete({ onSearch, onClose }: Advance
           {/* Main content area */}
           <div className="flex-1 p-6 bg-white">
             <div className="text-center py-16">
-              <Car className="h-20 w-20 mx-auto text-blue-600 mb-4" />
-              <h3 className="text-xl font-medium text-gray-900 mb-2">AutoScout24 Erweiterte Suche</h3>
+              <Car className="h-20 w-20 mx-auto text-primary mb-4" />
+              <h3 className="text-xl font-medium text-foreground mb-2">AutoScout24 Erweiterte Suche</h3>
               <p className="text-gray-600 mb-6">
                 Konfigurieren Sie Ihre Suchfilter links, um das perfekte Fahrzeug zu finden.
                 Sie haben {getActiveFiltersCount()} aktive Filter.
@@ -1122,7 +1122,7 @@ export function AdvancedSearchAutoScout24Complete({ onSearch, onClose }: Advance
               </Button>
               <Button 
                 onClick={() => onSearch(filters)}
-                className="bg-blue-600 hover:bg-blue-700 text-white"
+                className="bg-primary hover:bg-primary/90 text-white"
               >
                 <Search className="h-4 w-4 mr-2" />
                 Fahrzeuge suchen

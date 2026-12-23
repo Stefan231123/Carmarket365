@@ -280,7 +280,7 @@ export default function Financing() {
                   </div>
                 </div>
 
-                <Button className="w-full bg-black text-white hover:bg-black/90 rounded-full h-12" size="lg">
+                <Button className="w-full bg-primary text-white hover:bg-primary/90 rounded-full h-12" size="lg">
                   {t('hardcodedFixes.financing.contact.getPreApprovedNow')}
                 </Button>
               </CardContent>

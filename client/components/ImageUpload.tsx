@@ -178,11 +178,11 @@ const ImageUpload: React.FC<ImageUploadProps> = ({
         >
           <input {...getInputProps()} />
           <Upload className="mx-auto h-12 w-12 text-gray-400 mb-4" />
-          <p className="text-lg font-medium text-gray-900 mb-2">
+          <p className="text-lg font-medium text-foreground mb-2">
             {isDragActive ? t('imageUpload.dropActive') : t('imageUpload.drop')}
           </p>
           <p className="text-sm text-gray-500 mb-4">
-            {t('imageUpload.or')} <span className="text-blue-600 underline">{t('imageUpload.browse')}</span>
+            {t('imageUpload.or')} <span className="text-primary underline">{t('imageUpload.browse')}</span>
           </p>
           <p className="text-xs text-gray-400">
             {t('imageUpload.limit', { formats: formatList, size: maxSizePerFile })}

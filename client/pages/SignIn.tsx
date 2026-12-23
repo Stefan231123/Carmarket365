@@ -106,7 +106,7 @@ export default function SignIn() {
                   variant={userType === 'private' ? 'default' : 'ghost'}
                   className={`h-auto p-3 min-h-[60px] flex flex-col items-center gap-1 relative rounded-full transition-all overflow-hidden ${
                     userType === 'private'
-                      ? 'bg-black text-white shadow-sm'
+                      ? 'bg-primary text-white shadow-sm'
                       : 'bg-transparent text-muted-foreground hover:bg-zinc-200'
                   }`}
                   onClick={() => setUserType('private')}
@@ -124,7 +124,7 @@ export default function SignIn() {
                   variant={userType === 'dealer' ? 'default' : 'ghost'}
                   className={`h-auto p-3 min-h-[60px] flex flex-col items-center gap-1 relative rounded-full transition-all overflow-hidden ${
                     userType === 'dealer'
-                      ? 'bg-black text-white shadow-sm'
+                      ? 'bg-primary text-white shadow-sm'
                       : 'bg-transparent text-muted-foreground hover:bg-zinc-200'
                   }`}
                   onClick={() => setUserType('dealer')}
@@ -219,7 +219,7 @@ export default function SignIn() {
               <Button 
                 type="submit" 
                 disabled={isLoading}
-                className="w-full h-12 text-sm bg-black text-white hover:bg-black/90 rounded-full disabled:opacity-50"
+                className="w-full h-12 text-sm bg-primary text-white hover:bg-primary/90 rounded-full disabled:opacity-50"
               >
                 {isLoading ? t('auth.signingIn') : t('auth.signIn')}
               </Button>

@@ -601,7 +601,7 @@ export default function CarDetail() {
                 </div>
 
                 <div className="space-y-2">
-                  <Button onClick={handleCallDealer} className="w-full bg-black text-white hover:bg-black/90 rounded-full h-12" size="lg">
+                  <Button onClick={handleCallDealer} className="w-full bg-primary text-white hover:bg-primary/90 rounded-full h-12" size="lg">
                     <Phone className="h-4 w-4 mr-2" />
                     {t('carDetail.actions.callDealer')}
                   </Button>

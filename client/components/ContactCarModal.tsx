@@ -145,7 +145,7 @@ export function ContactCarModal({ car, isOpen, onClose }: ContactCarModalProps) 
       <DialogContent className="w-[calc(100%-2rem)] sm:w-full max-w-lg p-0 overflow-hidden bg-white rounded-2xl sm:rounded-2xl border-0 shadow-2xl">
 
         {/* Header */}
-        <div className="bg-zinc-900 px-6 pt-6 pb-5">
+        <div className="bg-brand px-6 pt-6 pb-5">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2 text-white text-base font-semibold">
               <Car className="h-4 w-4" />
@@ -200,7 +200,7 @@ export function ContactCarModal({ car, isOpen, onClose }: ContactCarModalProps) 
               <div className="w-16 h-16 bg-emerald-100 rounded-full flex items-center justify-center mx-auto mb-3">
                 <CheckCircle className="h-8 w-8 text-emerald-600" />
               </div>
-              <h3 className="font-semibold text-gray-900 text-base mb-1">{t('modals.contactCar.successTitle')}</h3>
+              <h3 className="font-semibold text-foreground text-base mb-1">{t('modals.contactCar.successTitle')}</h3>
               <p className="text-sm text-gray-500">{t('modals.contactCar.successDescription')}</p>
             </div>
           ) : (
@@ -326,7 +326,7 @@ export function ContactCarModal({ car, isOpen, onClose }: ContactCarModalProps) 
                   <Button
                     type="submit"
                     disabled={isSubmitting}
-                    className="flex-1 h-11 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-white font-medium"
+                    className="flex-1 h-11 rounded-xl bg-primary hover:bg-primary/90 text-white font-medium"
                   >
                     {isSubmitting ? t('common.sending') : t('forms.actions.sendMessage')}
                   </Button>

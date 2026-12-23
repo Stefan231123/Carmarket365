@@ -79,7 +79,7 @@ export default function SellVehicle() {
                     key={step}
                     className={`flex items-center justify-center w-10 h-10 rounded-full border-2 transition-all ${
                       step <= currentStep
-                        ? 'bg-black text-white border-black'
+                        ? 'bg-primary text-white border-primary'
                         : 'bg-zinc-100 text-muted-foreground border-zinc-200'
                     }`}
                   >
@@ -111,13 +111,13 @@ export default function SellVehicle() {
                         key={type.id}
                         className={`p-6 border-2 rounded-2xl cursor-pointer transition-all hover:shadow-lg hover:scale-105 ${
                           vehicleType === type.id
-                            ? 'border-black bg-zinc-50'
+                            ? 'border-primary bg-zinc-50'
                             : 'border-zinc-100 hover:border-zinc-200'
                         }`}
                         onClick={() => setVehicleType(type.id)}
                       >
                         <div className="text-center">
-                          <IconComponent className={`h-16 w-16 mx-auto mb-4 ${vehicleType === type.id ? 'text-black' : 'text-muted-foreground'}`} />
+                          <IconComponent className={`h-16 w-16 mx-auto mb-4 ${vehicleType === type.id ? 'text-primary' : 'text-muted-foreground'}`} />
                           <h3 className="font-semibold">{type.label}</h3>
                         </div>
                       </div>
@@ -125,7 +125,7 @@ export default function SellVehicle() {
                   })}
                 </div>
                 <div className="flex justify-end mt-6">
-                  <Button onClick={nextStep} className="bg-black text-white hover:bg-black/90 rounded-full px-6">{t('sell.buttons.nextStep')}</Button>
+                  <Button onClick={nextStep} className="bg-primary text-white hover:bg-primary/90 rounded-full px-6">{t('sell.buttons.nextStep')}</Button>
                 </div>
               </CardContent>
             </Card>
@@ -177,7 +177,7 @@ export default function SellVehicle() {
                 </div>
                 <div className="flex justify-between mt-6">
                   <Button variant="outline" onClick={prevStep} className="border-zinc-100 rounded-full px-6">{t('sell.buttons.previous')}</Button>
-                  <Button onClick={nextStep} className="bg-black text-white hover:bg-black/90 rounded-full px-6">{t('sell.buttons.nextStep')}</Button>
+                  <Button onClick={nextStep} className="bg-primary text-white hover:bg-primary/90 rounded-full px-6">{t('sell.buttons.nextStep')}</Button>
                 </div>
               </CardContent>
             </Card>
@@ -242,7 +242,7 @@ export default function SellVehicle() {
                 </div>
                 <div className="flex justify-between mt-6">
                   <Button variant="outline" onClick={prevStep} className="border-zinc-100 rounded-full px-6">{t('sell.buttons.previous')}</Button>
-                  <Button onClick={nextStep} className="bg-black text-white hover:bg-black/90 rounded-full px-6">{t('sell.buttons.nextStep')}</Button>
+                  <Button onClick={nextStep} className="bg-primary text-white hover:bg-primary/90 rounded-full px-6">{t('sell.buttons.nextStep')}</Button>
                 </div>
               </CardContent>
             </Card>
@@ -269,7 +269,7 @@ export default function SellVehicle() {
                       className="hidden"
                       id="photo-upload"
                     />
-                    <Button asChild className="bg-black text-white hover:bg-black/90 rounded-full px-6">
+                    <Button asChild className="bg-primary text-white hover:bg-primary/90 rounded-full px-6">
                       <label htmlFor="photo-upload" className="cursor-pointer">
                         {t('sell.placeholders.choosePhotos')}
                       </label>
@@ -317,7 +317,7 @@ export default function SellVehicle() {
                 </div>
                 <div className="flex justify-between mt-6">
                   <Button variant="outline" onClick={prevStep} className="border-zinc-100 rounded-full px-6">{t('sell.buttons.previous')}</Button>
-                  <Button onClick={handleSubmit} className="bg-black text-white hover:bg-black/90 rounded-full px-6">{t('sell.buttons.createListing')}</Button>
+                  <Button onClick={handleSubmit} className="bg-primary text-white hover:bg-primary/90 rounded-full px-6">{t('sell.buttons.createListing')}</Button>
                 </div>
               </CardContent>
             </Card>

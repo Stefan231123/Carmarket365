@@ -1130,7 +1130,7 @@ export default function AdvancedSearch() {
           
           {/* Real-time search status */}
           {isSearching && (
-            <div className="flex items-center justify-center gap-2 mt-4 text-blue-600">
+            <div className="flex items-center justify-center gap-2 mt-4 text-primary">
               <Loader2 className="h-4 w-4 animate-spin" />
               <span className="text-sm">{getAdvancedSearchText('searchingRealTime', 'Searching in real-time...')}</span>
             </div>
@@ -1163,7 +1163,7 @@ export default function AdvancedSearch() {
                   onClick={() => setLocalFilters(prev => ({ ...prev, vehicleType: id, make: '', model: '', bodyType: '' }))}
                   className={`flex items-center gap-2 px-5 py-3 rounded-full font-medium transition-all duration-200 ${
                     localFilters.vehicleType === id
-                      ? 'bg-black text-white shadow-md'
+                      ? 'bg-primary text-white shadow-md'
                       : 'bg-zinc-100 text-gray-600 hover:bg-zinc-200'
                   }`}
                 >
@@ -1177,7 +1177,7 @@ export default function AdvancedSearch() {
             <FilterSection
               title={getAdvancedSearchText('sections.vehicleDetails.title', 'Basic Information')}
               sectionKey="basic"
-              icon={<Car className="h-5 w-5 text-blue-600" />}
+              icon={<Car className="h-5 w-5 text-primary" />}
               description={getAdvancedSearchText('sections.vehicleDetails.description', 'Vehicle make, model, and basic properties')}
             >
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -1429,7 +1429,7 @@ export default function AdvancedSearch() {
             <FilterSection
               title={getAdvancedSearchText('sections.locationDistance.title', 'Location')}
               sectionKey="location"
-              icon={<Car className="h-5 w-5 text-blue-600" />}
+              icon={<Car className="h-5 w-5 text-primary" />}
               description={getAdvancedSearchText('sections.locationDistance.description', 'Search area and location preferences')}
             >
               <div className="space-y-6">
@@ -2231,7 +2231,7 @@ export default function AdvancedSearch() {
                   <Button 
                     onClick={handleSearchSubmit} 
                     disabled={isSearching}
-                    className="w-full bg-black text-white hover:bg-black/90 font-semibold py-3 rounded-full transition-all duration-200" 
+                    className="w-full bg-primary text-white hover:bg-primary/90 font-semibold py-3 rounded-full transition-all duration-200" 
                     size="lg"
                   >
                     {isSearching ? (
@@ -2274,10 +2274,10 @@ export default function AdvancedSearch() {
                   {searchResults && (
                     <div className="bg-blue-50 rounded-2xl p-4 mt-4">
                       <div className="text-center">
-                        <div className="text-2xl font-bold text-blue-600">
+                        <div className="text-2xl font-bold text-primary">
                           {(searchResults.totalCount ?? 0).toLocaleString()}
                         </div>
-                        <div className="text-sm text-blue-600 font-medium">
+                        <div className="text-sm text-primary font-medium">
                           {getAdvancedSearchText('carsFound', 'Cars Found')}
                         </div>
                         <div className="text-xs text-blue-500 mt-1">

@@ -161,7 +161,7 @@ export default function DealerProfileForm() {
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
-            <Button type="submit" className="rounded-full bg-black text-white hover:bg-black/90" disabled={busy}>
+            <Button type="submit" className="rounded-full bg-primary text-white hover:bg-primary/90" disabled={busy}>
               {t(busy ? 'dealerDashboard.profile.saving' : 'dealerDashboard.profile.save')}
             </Button>
             {status?.kind === 'saved' && <p role="status" className="text-sm text-green-700">{t('dealerDashboard.profile.saved')}</p>}

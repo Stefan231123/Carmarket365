@@ -114,7 +114,7 @@ export default function SavedCars() {
             <p className="text-muted-foreground mb-6">
               {getSavedCarsText('startBrowsing', 'Start browsing to save your favorite vehicles')}
             </p>
-            <Button onClick={() => navigate('/cars')} className="bg-black text-white hover:bg-black/90 rounded-full px-6 h-12">
+            <Button onClick={() => navigate('/cars')} className="bg-primary text-white hover:bg-primary/90 rounded-full px-6 h-12">
               {getSavedCarsText('browseVehicles', 'Browse Vehicles')}
             </Button>
           </div>
@@ -236,7 +236,7 @@ export default function SavedCars() {
                       {getSavedCarsText('contact', 'Contact')}
                     </Button>
                     <Button
-                      className="flex-1 bg-black text-white hover:bg-black/90 rounded-full"
+                      className="flex-1 bg-primary text-white hover:bg-primary/90 rounded-full"
                       size="sm"
                       onClick={() => navigate(`/cars/${car.id}`)}
                     >

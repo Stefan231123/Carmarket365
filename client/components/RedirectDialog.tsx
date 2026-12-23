@@ -62,7 +62,7 @@ export function RedirectDialog({
           </div>
           
           <div className="space-y-3">
-            <Button onClick={onAccept} className="w-full bg-black text-white hover:bg-black/90 rounded-full h-12">
+            <Button onClick={onAccept} className="w-full bg-primary text-white hover:bg-primary/90 rounded-full h-12">
               <ExternalLink className="h-4 w-4 mr-2" />
               {t('redirect.continueButton', { country: targetCountry.name })}
             </Button>

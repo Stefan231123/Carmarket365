@@ -114,7 +114,7 @@ export function Header({
   };
 
   return (
-    <header className="border-b border-white/10 bg-black sticky top-0 z-50 shadow-lg shadow-black/50 text-white">
+    <header className="border-b border-white/10 bg-brand sticky top-0 z-50 shadow-lg shadow-black/50 text-white">
       <div className="container mx-auto px-4">
         <div className="flex items-center justify-between h-16">
           {/* Logo and Primary Navigation */}
@@ -232,7 +232,7 @@ export function Header({
               </Button>
             )}
             
-            <Button size="sm" onClick={onExpressSellClick} className="bg-white text-black hover:bg-white/90 hover:shadow-lg hover:shadow-white/25 transition-all duration-200 rounded-full px-4">
+            <Button size="sm" onClick={onExpressSellClick} className="bg-white text-foreground hover:bg-white/90 hover:shadow-lg hover:shadow-white/25 transition-all duration-200 rounded-full px-4">
               <span className="hidden lg:inline">
                 {t('sell.expressTitle')}
               </span>
@@ -249,7 +249,7 @@ export function Header({
             <Button
               onClick={onSellClick}
               aria-label={t('header.sellCar')}
-              className="bg-white text-black hover:bg-white/90 rounded-full h-9 px-3 text-xs font-semibold min-h-[36px]"
+              className="bg-white text-foreground hover:bg-white/90 rounded-full h-9 px-3 text-xs font-semibold min-h-[36px]"
             >
               {t('header.sellCar')}
             </Button>
