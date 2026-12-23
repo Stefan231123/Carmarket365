@@ -292,6 +292,16 @@ export class Car {
   @Column({ default: 0 })
   viewCount: number;
 
+  /**
+   * Listings do not expire, so this is always null. Released versions of the
+   * mobile app ask for it on "My listings", and an unknown field makes the
+   * whole request fail.
+   */
+  @Field(() => Date, { nullable: true })
+  get expiresAt(): Date | null {
+    return null;
+  }
+
   @Field(() => Int)
   @Column({ default: 0 })
   favoriteCount: number;
