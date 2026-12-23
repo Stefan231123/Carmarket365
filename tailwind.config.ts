@@ -15,6 +15,7 @@ export default {
       colors: {
         border: "var(--color-border)",
         input: "var(--color-input)",
+        "input-background": "var(--color-input-background)",
         ring: "var(--color-ring)",
         background: "var(--color-background)",
         foreground: "var(--color-foreground)",
