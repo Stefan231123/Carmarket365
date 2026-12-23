@@ -1,3 +1,4 @@
+import { formatMessageTime } from "@/lib/format-date";
 import { useState, useEffect, useRef, useCallback } from "react";
 import { useNavigate } from "react-router-dom";
 import { apiClient } from "@shared/api-client";
@@ -36,13 +37,6 @@ const formatPrice = (price: number) =>
 const initials = (p?: Participant) =>
   (p?.name?.trim()?.split(/\s+/).map((s) => s[0]).slice(0, 2).join("") || "?").toUpperCase();
 
-const timeLabel = (iso: string) => {
-  const d = new Date(iso);
-  return d.toDateString() === new Date().toDateString()
-    ? d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
-    : d.toLocaleDateString([], { day: "2-digit", month: "short" });
-};
-
 /**
  * Facebook-style floating messenger: a corner bubble with an unread badge that
  * toggles a compact chat panel (conversation list ⇄ thread). Only rendered for
@@ -51,7 +45,7 @@ const timeLabel = (iso: string) => {
 export function MessengerWidget() {
   const { user, isAuthenticated } = useSafeAuth();
   const { activeListing, isMessengerOpen: open, setMessengerOpen: setOpen } = useActiveListing();
-  const { t } = useTranslation();
+  const { t, currentLanguage } = useTranslation();
   const navigate = useNavigate();
   const [unread, setUnread] = useState(0);
   const [conversations, setConversations] = useState<Conversation[]>([]);
@@ -270,7 +264,7 @@ export function MessengerWidget() {
                       <div className="min-w-0 flex-1">
                         <div className="flex items-center justify-between gap-2">
                           <span className="font-medium truncate text-sm">{o.name || t("messenger.user")}</span>
-                          <span className="text-[11px] text-muted-foreground shrink-0">{timeLabel(c.lastMessageAt)}</span>
+                          <span className="text-[11px] text-muted-foreground shrink-0">{formatMessageTime(c.lastMessageAt, currentLanguage)}</span>
                         </div>
                         <div className="flex items-center justify-between gap-2">
                           <span className="text-xs text-muted-foreground truncate">{c.car ? `${c.car.year} ${c.car.make} ${c.car.model}` : t("messenger.conversation")}</span>
@@ -326,7 +320,7 @@ export function MessengerWidget() {
                         <div key={m.id} className={`flex ${mine ? "justify-end" : "justify-start"}`}>
                           <div className={`max-w-[80%] rounded-2xl px-3 py-1.5 ${mine ? "bg-primary text-primary-foreground" : "bg-muted"}`}>
                             <p className="whitespace-pre-wrap break-words text-sm">{m.content}</p>
-                            <span className={`block text-[10px] mt-0.5 ${mine ? "text-white/90" : "text-muted-foreground"}`}>{timeLabel(m.createdAt)}</span>
+                            <span className={`block text-[10px] mt-0.5 ${mine ? "text-white/90" : "text-muted-foreground"}`}>{formatMessageTime(m.createdAt, currentLanguage)}</span>
                           </div>
                         </div>
                       );

@@ -26,6 +26,7 @@ export interface User {
   dealerAddress?: string;
   dealerCity?: string;
   dealerPhoneNumber?: string;
+  phone?: string;
   /** Not returned by the API — saved cars come from getUserSavedCars. */
   savedListingIds?: string[];
 }
@@ -66,6 +67,7 @@ export interface RegisterInput {
   dealerAddress?: string;
   dealerCity?: string;
   dealerPhoneNumber?: string;
+  dealerBusinessNumber?: string;
 }
 
 export interface OAuthLoginInput {
@@ -87,6 +89,7 @@ export interface AdminDealer {
   dealerName?: string;
   dealerPhoneNumber?: string;
   dealerCity?: string;
+  dealerBusinessNumber?: string;
   /** Null on accounts created before new dealers started as PENDING. */
   dealerStatus: DealerStatus | null;
 }
@@ -206,6 +209,8 @@ class ApiClient {
             email
             name
             role
+            avatarUrl
+            phone
             dealerName
             dealerLogoUrl
             dealerAddress
@@ -245,6 +250,8 @@ class ApiClient {
             email
             name
             role
+            avatarUrl
+            phone
             dealerName
             dealerLogoUrl
             dealerAddress
@@ -301,6 +308,7 @@ class ApiClient {
           name
           role
           avatarUrl
+          phone
           dealerName
           dealerLogoUrl
           dealerAddress
@@ -811,17 +819,10 @@ class ApiClient {
       }
     `;
 
-    try {
-      const response = await this.request<{ getUserSavedCars: any[] }>(query);
-      if (response.errors) {
-        console.warn('UserSavedCars GraphQL errors:', response.errors);
-        return [];
-      }
-      return response.data?.getUserSavedCars || [];
-    } catch (error) {
-      console.warn('Failed to fetch saved cars:', error);
-      return [];
-    }
+    // Failures must throw: an empty list means "nothing saved" and clears the local copy.
+    const response = await this.request<{ getUserSavedCars: any[] }>(query);
+    if (response.errors) throw new Error(response.errors[0].message);
+    return response.data?.getUserSavedCars || [];
   }
 
   async saveCar(carId: string): Promise<any> {
@@ -1039,6 +1040,7 @@ class ApiClient {
           dealerName
           dealerPhoneNumber
           dealerCity
+          dealerBusinessNumber
           dealerStatus
         }
       }
@@ -1147,6 +1149,8 @@ class ApiClient {
             email
             name
             role
+            avatarUrl
+            phone
             dealerName
             dealerLogoUrl
             dealerAddress
@@ -1320,6 +1324,24 @@ class ApiClient {
       console.warn('Failed to fetch express sale opportunities:', error);
       return [];
     }
+  }
+
+  async getMarketingPreferences(): Promise<{ marketingEmailsEnabled: boolean; smsNotificationsEnabled: boolean }> {
+    const response = await this.request<{ getCurrentUser: { marketingEmailsEnabled: boolean; smsNotificationsEnabled: boolean } }>(
+      `query MarketingPreferences { getCurrentUser { id marketingEmailsEnabled smsNotificationsEnabled } }`,
+    );
+    if (response.errors || !response.data?.getCurrentUser) {
+      throw new Error(response.errors?.[0]?.message || 'Not signed in');
+    }
+    return response.data.getCurrentUser;
+  }
+
+  async updateUserStatus(userId: string, status: 'active' | 'suspended'): Promise<void> {
+    const response = await this.request(
+      `mutation UpdateUserStatus($userId: String!, $status: String!) { updateUserStatus(userId: $userId, status: $status) { id isActive } }`,
+      { userId, status },
+    );
+    if (response.errors) throw new Error(response.errors[0].message);
   }
 
   async updateMarketingPreferences(marketingEmails: boolean, smsNotifications: boolean): Promise<void> {

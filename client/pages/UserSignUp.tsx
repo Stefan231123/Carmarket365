@@ -1,3 +1,4 @@
+import { describeServerError } from '@/lib/server-error';
 import React, { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { useGoogleReCaptcha } from 'react-google-recaptcha-v3';
@@ -74,7 +75,7 @@ export default function UserSignUp() {
       trackEvent('sign_up', { method: 'email' });
       navigate('/private-dashboard');
     } catch (err) {
-      setError(err instanceof Error ? err.message : t('auth.registrationFailed'));
+      setError(describeServerError(err, t, 'auth.registrationFailed'));
     } finally {
       setIsLoading(false);
     }

@@ -64,6 +64,27 @@ describe('Messaging', () => {
     expect(buyerUnread.body.data.getUnreadMessageCount).toBe(2);
   });
 
+  it("includes the listing's photos in the conversation", async () => {
+    const seller = await registerUser(t);
+    const buyer = await registerUser(t);
+    const car = await createCar(t, seller.token);
+    const url = 'https://example.com/photo.jpg';
+    const added = await t.gql(`mutation I($input: CreateCarImageInput!) { createCarImage(input: $input) { id } }`, {
+      token: seller.token,
+      variables: { input: { carId: car.id, url } },
+    });
+    expect(added.body.errors).toBeUndefined();
+
+    const start = await t.gql(
+      `mutation S($carId: String!, $content: String!) {
+         startConversation(carId: $carId, content: $content) { car { id images { url isMain } } }
+       }`,
+      { token: buyer.token, variables: { carId: car.id, content: 'Hello' } },
+    );
+    expect(start.body.errors).toBeUndefined();
+    expect(start.body.data.startConversation.car.images).toEqual([{ url, isMain: true }]);
+  });
+
   it('reuses the same conversation for repeat messages on one listing', async () => {
     const seller = await registerUser(t);
     const buyer = await registerUser(t);

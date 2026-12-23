@@ -12,6 +12,7 @@ interface SafeUser {
   dealerAddress?: string;
   dealerCity?: string;
   dealerPhoneNumber?: string;
+  phone?: string;
 }
 
 interface AuthState {
@@ -94,10 +95,12 @@ function authReducer(state: AuthState, action: AuthAction): AuthState {
 
 interface AuthContextType extends AuthState {
   login: (credentials: { email: string; password: string }, captchaToken?: string) => Promise<void>;
-  register: (userData: { email: string; password: string; name?: string; dealerName?: string; dealerAddress?: string; dealerCity?: string; dealerPhoneNumber?: string }, captchaToken?: string) => Promise<void>;
+  register: (userData: { email: string; password: string; name?: string; dealerName?: string; dealerAddress?: string; dealerCity?: string; dealerPhoneNumber?: string; dealerBusinessNumber?: string }, captchaToken?: string) => Promise<void>;
   loginWithOAuth: (input: { provider: 'google'; token: string; email?: string; name?: string }) => Promise<void>;
   logout: () => Promise<void>;
   clearError: () => void;
+  /** Applies profile changes the server has already saved. */
+  updateUser: (changes: Partial<SafeUser>) => void;
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
@@ -165,6 +168,8 @@ export function SafeAuthProvider({ children }: { children: React.ReactNode }) {
         email: result.user.email,
         name: result.user.name,
         role: result.user.role,
+        avatarUrl: result.user.avatarUrl,
+        phone: result.user.phone,
         dealerName: result.user.dealerName,
         dealerLogoUrl: result.user.dealerLogoUrl,
         dealerAddress: result.user.dealerAddress,
@@ -182,7 +187,7 @@ export function SafeAuthProvider({ children }: { children: React.ReactNode }) {
     }
   };
 
-  const register = async (userData: { email: string; password: string; name?: string; dealerName?: string; dealerAddress?: string; dealerCity?: string; dealerPhoneNumber?: string }, captchaToken?: string) => {
+  const register = async (userData: { email: string; password: string; name?: string; dealerName?: string; dealerAddress?: string; dealerCity?: string; dealerPhoneNumber?: string; dealerBusinessNumber?: string }, captchaToken?: string) => {
     dispatch({ type: 'AUTH_START' });
 
     try {
@@ -190,6 +195,12 @@ export function SafeAuthProvider({ children }: { children: React.ReactNode }) {
         email: userData.email,
         password: userData.password,
         name: userData.name,
+        // The backend makes the account a dealer when dealerName is present
+        dealerName: userData.dealerName,
+        dealerAddress: userData.dealerAddress,
+        dealerCity: userData.dealerCity,
+        dealerPhoneNumber: userData.dealerPhoneNumber,
+        dealerBusinessNumber: userData.dealerBusinessNumber,
       }, captchaToken);
 
       const user: SafeUser = {
@@ -197,6 +208,8 @@ export function SafeAuthProvider({ children }: { children: React.ReactNode }) {
         email: result.user.email,
         name: result.user.name,
         role: result.user.role,
+        avatarUrl: result.user.avatarUrl,
+        phone: result.user.phone,
         dealerName: result.user.dealerName,
         dealerLogoUrl: result.user.dealerLogoUrl,
         dealerAddress: result.user.dealerAddress,
@@ -225,6 +238,8 @@ export function SafeAuthProvider({ children }: { children: React.ReactNode }) {
         email: result.user.email,
         name: result.user.name,
         role: result.user.role,
+        avatarUrl: result.user.avatarUrl,
+        phone: result.user.phone,
         dealerName: result.user.dealerName,
         dealerLogoUrl: result.user.dealerLogoUrl,
         dealerAddress: result.user.dealerAddress,
@@ -258,7 +273,15 @@ export function SafeAuthProvider({ children }: { children: React.ReactNode }) {
     dispatch({ type: 'CLEAR_ERROR' });
   };
 
+  const updateUser = (changes: Partial<SafeUser>) => {
+    if (!state.user) return;
+    const user = { ...state.user, ...changes };
+    setCachedUser(user);
+    dispatch({ type: 'AUTH_SUCCESS', payload: user });
+  };
+
   const contextValue: AuthContextType = {
+    updateUser,
     ...state,
     login,
     register,

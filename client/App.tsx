@@ -1,6 +1,8 @@
-import { BrowserRouter, Routes, Route, useNavigate, Navigate } from "react-router-dom";
+import { ScrollToTop } from "@/components/ScrollToTop";
+import { BrowserRouter, Routes, Route, useNavigate, useLocation, Navigate } from "react-router-dom";
 import { Suspense } from "react";
 import { lazyWithRetry } from "@/lib/lazy-with-retry";
+import { SEO } from "@/components/SEO";
 import { HelmetProvider } from "react-helmet-async";
 import { GoogleReCaptchaProvider } from "react-google-recaptcha-v3";
 import { Header } from "@/components/Header";
@@ -58,7 +60,23 @@ const ResetPassword = lazyWithRetry(() => import("@/pages/ResetPassword"));
 const EditListing = lazyWithRetry(() => import("@/pages/EditListing"));
 const Messages = lazyWithRetry(() => import("@/pages/Messages"));
 
+/** Tab titles for pages that don't set their own through <SEO>. */
+const PAGE_TITLES: Record<string, string> = {
+  '/signin': 'header.signIn',
+  '/signup': 'auth.createAccount',
+  '/reset-password': 'auth.resetPassword',
+  '/dealer-signup': 'auth.dealerRegistration',
+  '/messages': 'header.messages',
+  '/private-dashboard': 'header.myAccount',
+  '/dealer-dashboard': 'footer.dealerDashboard',
+  '/privacy-policy': 'footer.privacyPolicy',
+  '/terms-of-service': 'footer.termsOfService',
+  '/cookie-policy': 'footer.cookiePolicy',
+  '/accessibility': 'footer.accessibility',
+};
+
 function AppContent() {
+  const { pathname } = useLocation();
   const navigate = useNavigate();
   const { t } = useTranslation();
 
@@ -73,6 +91,8 @@ function AppContent() {
 
   return (
     <div className="flex flex-col min-h-screen overflow-x-hidden">
+      <SEO title={PAGE_TITLES[pathname] && t(PAGE_TITLES[pathname])} />
+      <ScrollToTop />
       <Header
         onSignInClick={handleSignInClick}
         onHomeClick={handleHomeClick}

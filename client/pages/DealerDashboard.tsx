@@ -23,8 +23,9 @@
 
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Car, Users, Euro, TrendingUp, Plus, Search, Filter, Download, Eye, Edit, Trash2, MoreHorizontal, Zap, Heart, MapPin, Fuel, Gauge, Calendar, MessageSquare, Building2 } from 'lucide-react';
+import { Car, Users, Euro, TrendingUp, Plus, Search, Filter, Eye, Edit, Trash2, MoreHorizontal, Zap, MapPin, Fuel, Gauge, Calendar, MessageSquare, Building2, CheckCircle } from 'lucide-react';
 import { useTranslation } from '../hooks/useTranslation';
+import { useLocationName } from '@/hooks/useLocationName';
 import { Button } from '../components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '../components/ui/card';
 import { Input } from '../components/ui/input';
@@ -51,6 +52,7 @@ import type { CarInquiry } from '../lib/graphql/dealer-operations';
 
 export default function DealerDashboard() {
   const { t, currentLanguage } = useTranslation();
+  const locationName = useLocationName();
   const vehicleTranslator = new VehicleSpecTranslator(t);
   const navigate = useNavigate();
   const [activeTab, setActiveTab] = useState('overview');
@@ -65,7 +67,7 @@ export default function DealerDashboard() {
 
   // GraphQL queries
   const { stats, performance, recentInquiries, popularListings, loading: dashboardLoading, error: dashboardError } = useDealerDashboardData();
-  const { data: listingsData, loading: listingsLoading, error: listingsError, refetch: refetchListings } = useDealerListings(statusFilter !== 'all' ? statusFilter.toUpperCase() : undefined, searchTerm || undefined);
+  const { data: listingsData, loading: listingsLoading, error: listingsError, refetch: refetchListings } = useDealerListings();
   const { data: expressData, loading: expressLoading, error: expressError } = useExpressSaleOpportunities();
   const { data: inquiriesData, loading: inquiriesLoading, error: inquiriesError, refetch: refetchInquiries } = useDealerInquiries();
 
@@ -103,6 +105,7 @@ export default function DealerDashboard() {
 
   // Filter listings based on search term
   const filteredListings = listings.filter(listing => {
+    if (statusFilter !== 'all' && listing.status !== statusFilter.toUpperCase()) return false;
     if (!searchTerm) return true;
     return listing.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
            listing.carMake?.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
@@ -166,6 +169,19 @@ export default function DealerDashboard() {
       } catch (error) {
         console.error('Failed to delete listing:', error);
         alert(t('dealerDashboard.myListings.deleteFailed'));
+      }
+    }, 0);
+  };
+
+  const onToggleSold = (listingId: string, sold: boolean) => {
+    setTimeout(async () => {
+      if (sold && !confirm(t('privateDashboard.confirmMarkSold'))) return;
+      try {
+        await apiClient.updateCar(listingId, { isAvailable: !sold });
+        refetchListings();
+      } catch (error) {
+        console.error('Failed to update listing:', error);
+        alert(t('privateDashboard.updateListingFailed'));
       }
     }, 0);
   };
@@ -278,7 +294,7 @@ export default function DealerDashboard() {
                   </div>
                 </CardHeader>
                 <CardContent>
-                  <div className="text-3xl font-bold text-foreground">{stats?.totalViews?.toLocaleString() || 0}</div>
+                  <div className="text-3xl font-bold text-foreground">{stats?.totalViews?.toLocaleString('de-DE') || 0}</div>
                   <div className="flex items-center gap-1 mt-2">
                     <TrendingUp className="h-4 w-4 text-green-600" />
                     <p className="text-sm text-green-600 font-medium">{t('dealerDashboard.overview.stats.totalViews.description')}</p>
@@ -310,7 +326,7 @@ export default function DealerDashboard() {
                   </div>
                 </CardHeader>
                 <CardContent>
-                  <div className="text-3xl font-bold text-foreground">€{stats?.revenue?.toLocaleString() || 0}</div>
+                  <div className="text-3xl font-bold text-foreground">€{stats?.revenue?.toLocaleString('de-DE') || 0}</div>
                   <div className="flex items-center gap-1 mt-2">
                     <TrendingUp className="h-4 w-4 text-green-600" />
                     <p className="text-sm text-green-600 font-medium">{t('dealerDashboard.overview.stats.revenue.description')}</p>
@@ -437,11 +453,6 @@ export default function DealerDashboard() {
                   </SelectContent>
                 </Select>
               </div>
-              <Button variant="outline" size="sm" className="bg-zinc-100 border-none rounded-full h-12 hover:bg-zinc-200">
-                <Download className="h-4 w-4 mr-2" />
-                <span className="hidden sm:inline">{t('dealerDashboard.myListings.exportReport')}</span>
-                <span className="sm:hidden">{t('dealerDashboard.myListings.export')}</span>
-              </Button>
             </div>
 
             {/* Listings - Mobile Cards / Desktop Table */}
@@ -459,7 +470,7 @@ export default function DealerDashboard() {
                         <div className="flex items-start justify-between gap-2">
                           <div className="min-w-0">
                             <h3 className="font-medium text-sm truncate">{listing.title}</h3>
-                            <p className="text-lg font-bold text-primary">€{listing.price.toLocaleString()}</p>
+                            <p className="text-lg font-bold text-primary">€{listing.price.toLocaleString('de-DE')}</p>
                             <p className="text-xs text-muted-foreground">{listing.mileage?.toLocaleString('de-DE')} km • {listing.year}</p>
                           </div>
                           <div className="flex-shrink-0">
@@ -478,6 +489,10 @@ export default function DealerDashboard() {
                                 <DropdownMenuItem onClick={() => onEditListing(listing.id)}>
                                   <Edit className="h-4 w-4 mr-2" />
                                   {t('dealer.editListing')}
+                                </DropdownMenuItem>
+                                <DropdownMenuItem onSelect={() => onToggleSold(listing.id, listing.status === 'ACTIVE')}>
+                                  <CheckCircle className="h-4 w-4 mr-2" />
+                                  {t(listing.status === 'ACTIVE' ? 'privateDashboard.markSold' : 'privateDashboard.markActive')}
                                 </DropdownMenuItem>
                                 <DropdownMenuItem className="text-red-600" onSelect={() => onDeleteListing(listing.id)}>
                                   <Trash2 className="h-4 w-4 mr-2" />
@@ -528,7 +543,7 @@ export default function DealerDashboard() {
                           </div>
                         </div>
                       </TableCell>
-                      <TableCell>€{listing.price.toLocaleString()}</TableCell>
+                      <TableCell>€{listing.price.toLocaleString('de-DE')}</TableCell>
                       <TableCell>{getStatusBadge(listing.status)}</TableCell>
                       <TableCell>{listing.carMake?.name} {listing.carModel?.name}</TableCell>
                       <TableCell>{formatDate(listing.createdAt, currentLanguage)}</TableCell>
@@ -548,6 +563,10 @@ export default function DealerDashboard() {
                             <DropdownMenuItem onClick={() => onEditListing(listing.id)}>
                               <Edit className="h-4 w-4 mr-2" />
                               {t('dealerDashboard.myListings.actions.editListing')}
+                            </DropdownMenuItem>
+                            <DropdownMenuItem onSelect={() => onToggleSold(listing.id, listing.status === 'ACTIVE')}>
+                              <CheckCircle className="h-4 w-4 mr-2" />
+                              {t(listing.status === 'ACTIVE' ? 'privateDashboard.markSold' : 'privateDashboard.markActive')}
                             </DropdownMenuItem>
                             <DropdownMenuItem className="text-red-600" onSelect={() => onDeleteListing(listing.id)}>
                               <Trash2 className="h-4 w-4 mr-2" />
@@ -707,7 +726,7 @@ export default function DealerDashboard() {
                       <div className="absolute bottom-3 left-3">
                         <div className="bg-white/95 backdrop-blur-sm rounded-lg px-3 py-1">
                           <span className="text-lg font-bold text-foreground">
-                            €{listing.askingPrice.toLocaleString()}
+                            €{listing.askingPrice.toLocaleString('de-DE')}
                           </span>
                         </div>
                       </div>
@@ -738,7 +757,7 @@ export default function DealerDashboard() {
                     {/* Location */}
                     <div className="flex items-center gap-2 text-muted-foreground">
                       <MapPin className="h-4 w-4" />
-                      <span className="text-sm">{listing.location}</span>
+                      <span className="text-sm">{locationName(listing.location)}</span>
                     </div>
 
                     {/* Seller Contact Info */}
@@ -762,9 +781,6 @@ export default function DealerDashboard() {
                     <div className="flex gap-2 pt-2">
                       <Button className="flex-1" size="sm" onClick={(e) => { e.stopPropagation(); navigate(`/cars/${listing.id}`); }}>
                         {listing.status === 'ACTIVE' ? t('dealerDashboard.expressListings.actions.contact') : t('dealerDashboard.expressListings.actions.viewContact')}
-                      </Button>
-                      <Button variant="outline" size="sm" onClick={(e) => e.stopPropagation()}>
-                        <Heart className="h-4 w-4" />
                       </Button>
                     </div>
                   </div>
@@ -815,7 +831,7 @@ export default function DealerDashboard() {
                             <p className="text-xs text-muted-foreground">{listing.carMake?.name} {listing.carModel?.name}</p>
                           </div>
                         </div>
-                        <Badge variant="outline" className="rounded-full">€{listing.price.toLocaleString()}</Badge>
+                        <Badge variant="outline" className="rounded-full">€{listing.price.toLocaleString('de-DE')}</Badge>
                       </div>
                     )) : (
                       <div className="text-center py-4 text-muted-foreground">

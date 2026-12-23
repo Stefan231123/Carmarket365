@@ -66,9 +66,16 @@ export class UsersService {
     const saltRounds = 10;
     const hashedPassword = await bcrypt.hash(registerInput.password, saltRounds);
 
+    // The form sends one "name"; the table stores first and last name.
+    // Spreading "name" straight in was silently dropped, leaving users nameless.
+    const { name, ...fields } = registerInput;
+    const [firstName, ...rest] = (name ?? '').trim().split(/\s+/).filter(Boolean);
+
     // Create user with server-assigned role (never from client input)
     const user = this.userRepository.create({
-      ...registerInput,
+      ...fields,
+      firstName,
+      lastName: rest.join(' ') || undefined,
       password: hashedPassword,
       role,
       // Dealers wait for an admin to approve them
@@ -201,29 +208,43 @@ export class UsersService {
       relations: ['car'],
     });
 
-    // Strip sensitive internal fields
-    const { password, passwordResetToken, passwordResetExpires, emailVerificationToken, ...profileData } = user;
+    // Internal fields and loaded relations stay out of the profile block; each
+    // relation is exported below with only the fields that belong to this user.
+    const {
+      password,
+      passwordResetToken,
+      passwordResetExpires,
+      emailVerificationToken,
+      cars,
+      savedCars,
+      searchAlerts,
+      ...profileData
+    } = user;
 
     return {
       exportedAt: new Date().toISOString(),
       profile: profileData,
-      listings: (user.cars || []).map(car => ({
+      listings: (cars || []).map(car => ({
         id: car.id,
         make: car.make,
         model: car.model,
         year: car.year,
         price: car.price,
+        mileage: car.mileage,
+        description: car.description,
+        contactPhone: car.contactPhone,
+        contactEmail: car.contactEmail,
         location: car.location,
         createdAt: car.createdAt,
         images: (car.images || []).map(img => ({ url: img.url, isMain: img.isMain })),
       })),
-      savedCars: (user.savedCars || []).map(sc => ({
+      savedCars: (savedCars || []).map(sc => ({
         carId: sc.carId,
         make: sc.car?.make,
         model: sc.car?.model,
         savedAt: sc.createdAt,
       })),
-      searchAlerts: (user.searchAlerts || []).map(sa => ({
+      searchAlerts: (searchAlerts || []).map(sa => ({
         name: sa.name,
         make: sa.make,
         model: sa.model,
@@ -294,7 +315,13 @@ export class UsersService {
       // 4. Delete user's car listings
       await queryRunner.manager.delete(Car, { sellerId: userId });
 
-      // 5. SavedCars and SearchAlerts cascade automatically via onDelete: CASCADE
+      // 5. SavedCars and SearchAlerts cascade automatically via onDelete: CASCADE,
+      //    so take this user's saves out of the other sellers' counters first
+      await queryRunner.query(
+        `UPDATE "cars" SET "favoriteCount" = GREATEST("favoriteCount" - 1, 0)
+         WHERE "id" IN (SELECT "carId" FROM "saved_cars" WHERE "userId" = $1)`,
+        [userId],
+      );
 
       // 6. Delete the user account
       await queryRunner.manager.delete(User, { id: userId });

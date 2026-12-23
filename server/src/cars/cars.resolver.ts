@@ -1,7 +1,8 @@
-import { Resolver, Query, Mutation, Args, Int } from '@nestjs/graphql';
+import { Resolver, Query, Mutation, Args, Int, Parent, ResolveField } from '@nestjs/graphql';
 import { UseGuards } from '@nestjs/common';
 import { Throttle } from '@nestjs/throttler';
 import { Car } from './car.entity';
+import { CarImage } from './car-image.entity';
 import { CarsService } from './cars.service';
 import { CreateCarInput, UpdateCarInput, CarFilterInput } from './dto/car.input';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
@@ -16,6 +17,15 @@ import { CAR_MAKES, getModelsForMake } from '../shared/car-data';
 @Resolver(() => Car)
 export class CarsResolver {
   constructor(private readonly carsService: CarsService) {}
+
+  /**
+   * Loads the photos when the query that fetched the car didn't. Returning an
+   * empty list instead makes clients that cache by id forget the photos.
+   */
+  @ResolveField(() => [CarImage])
+  images(@Parent() car: Car): CarImage[] | Promise<CarImage[]> {
+    return car.images ?? this.carsService.findImages(car.id);
+  }
 
   @Throttle({ scrape: { limit: 60, ttl: 60000 } }) // Listing, search and car pages all fetch this
   @Query(() => [Car], { name: 'getCars', description: 'Browse available car listings with optional filters' })

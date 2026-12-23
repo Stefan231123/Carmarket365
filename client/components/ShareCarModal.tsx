@@ -7,6 +7,7 @@ import {
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { useTranslation } from "@/hooks/useTranslation";
+import { useLocationName } from '@/hooks/useLocationName';
 import {
   Share2,
   Copy,
@@ -37,6 +38,7 @@ interface ShareCarModalProps {
 
 export function ShareCarModal({ car, isOpen, onClose }: ShareCarModalProps) {
   const { t } = useTranslation();
+  const locationName = useLocationName();
   const [copySuccess, setCopySuccess] = useState(false);
 
   if (!car) return null;
@@ -127,7 +129,7 @@ export function ShareCarModal({ car, isOpen, onClose }: ShareCarModalProps) {
               <span className="text-white font-bold text-lg block mt-0.5">
                 {formatPrice(car.price)}
               </span>
-              <span className="text-zinc-400 text-xs">{car.location}</span>
+              <span className="text-zinc-400 text-xs">{locationName(car.location)}</span>
             </div>
           </div>
         </div>

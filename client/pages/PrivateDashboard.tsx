@@ -1,3 +1,4 @@
+import { describeServerError } from '@/lib/server-error';
 import { useState, useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
@@ -31,6 +32,7 @@ import {
   Eye,
   Trash2,
   Edit3,
+  CheckCircle2,
   MessageSquare,
   Shield,
   Download,
@@ -39,17 +41,21 @@ import {
 } from "lucide-react";
 import { ImageWithFallback } from '../components/ImageWithFallback';
 import { useTranslation } from '../hooks/useTranslation';
+import { useLocationName } from '@/hooks/useLocationName';
 import { AdminBreadcrumb } from '../components/AdminBreadcrumb';
 import { useSafeAuth } from '../contexts/AuthContextSafe';
 import { useFavorites } from '../contexts/FavoritesContext';
 import { apiClient } from '@shared/api-client';
 import { uploadImage } from "@/lib/image-upload";
 import { toast } from "sonner";
+import { formatDate } from '@/lib/format-date';
+import { openCookieSettings } from '@/components/CookieConsent';
 
 export default function PrivateDashboard() {
   const navigate = useNavigate();
-  const { t } = useTranslation();
-  const { user, logout } = useSafeAuth();
+  const { t, currentLanguage } = useTranslation();
+  const locationName = useLocationName();
+  const { user, logout, updateUser } = useSafeAuth();
   const { favorites, removeFromFavorites } = useFavorites();
   const [activeTab, setActiveTab] = useState("saved");
   const [myListings, setMyListings] = useState<any[]>([]);
@@ -68,14 +74,31 @@ export default function PrivateDashboard() {
   const [passwordError, setPasswordError] = useState('');
   const [passwordSuccess, setPasswordSuccess] = useState(false);
 
-  // Notification / privacy switch state
-  const [notifEmail, setNotifEmail] = useState(true);
-  const [notifNewListings, setNotifNewListings] = useState(true);
-  const [notifPriceDrop, setNotifPriceDrop] = useState(false);
-  const [notifInquiries, setNotifInquiries] = useState(true);
-  const [privacyProfile, setPrivacyProfile] = useState(false);
-  const [privacyContact, setPrivacyContact] = useState(true);
-  const [privacyAnalytics, setPrivacyAnalytics] = useState(true);
+  // Stored on the account; off unless the person opted in
+  const [marketingEmails, setMarketingEmails] = useState(false);
+  const [smsNotifications, setSmsNotifications] = useState(false);
+  const [preferencesLoaded, setPreferencesLoaded] = useState(false);
+
+  useEffect(() => {
+    apiClient.getMarketingPreferences()
+      .then((prefs) => {
+        setMarketingEmails(prefs.marketingEmailsEnabled);
+        setSmsNotifications(prefs.smsNotificationsEnabled);
+        setPreferencesLoaded(true);
+      })
+      .catch((error) => console.error('Failed to load preferences:', error));
+  }, []);
+
+  const handleMarketingChange = async (enabled: boolean) => {
+    setMarketingEmails(enabled);
+    try {
+      await apiClient.updateMarketingPreferences(enabled, smsNotifications);
+    } catch (error) {
+      console.error('Failed to save preferences:', error);
+      setMarketingEmails(!enabled);
+      toast.error(t('privateDashboard.preferencesFailed'));
+    }
+  };
 
   // Helper function to translate status values
   const translateStatus = (status: string) => {
@@ -106,9 +129,7 @@ export default function PrivateDashboard() {
     firstName: nameParts[0] || "",
     lastName: nameParts.slice(1).join(' ') || "",
     email: user?.email || "",
-    phone: user?.dealerPhoneNumber || "",
-    city: user?.dealerCity || "",
-    country: "",
+    phone: user?.phone || user?.dealerPhoneNumber || "",
     avatar: user?.avatarUrl || ""
   });
   const [isUploadingAvatar, setIsUploadingAvatar] = useState(false);
@@ -122,9 +143,7 @@ export default function PrivateDashboard() {
         firstName: parts[0] || "",
         lastName: parts.slice(1).join(' ') || "",
         email: user.email || "",
-        phone: user.dealerPhoneNumber || "",
-        city: user.dealerCity || "",
-        country: "",
+        phone: user.phone || user.dealerPhoneNumber || "",
         avatar: user.avatarUrl || ""
       });
     }
@@ -156,6 +175,7 @@ export default function PrivateDashboard() {
       if (!url) throw new Error('upload returned no URL');
       await apiClient.updateMyProfile({ avatarUrl: url });
       setUserProfile((p) => ({ ...p, avatar: url }));
+      updateUser({ avatarUrl: url });
       toast.success(t('privateDashboard.avatarSaved', 'Профилната слика е ажурирана.'));
     } catch (err: any) {
       console.error('avatar update failed', err);
@@ -221,9 +241,9 @@ export default function PrivateDashboard() {
     model: fav.model,
     year: fav.year,
     price: fav.price,
-    mileage: 0,
-    fuel: '',
-    location: '',
+    mileage: fav.mileage,
+    fuel: fav.fuelType || '',
+    location: fav.location || '',
     image: fav.image || fav.images?.[0] || '',
     savedDate: fav.dateAdded,
   }));
@@ -249,13 +269,15 @@ export default function PrivateDashboard() {
     setSavingProfile(true);
     setProfileSaveError('');
     try {
-      await apiClient.updateMyProfile({
-        firstName: userProfile.firstName || undefined,
-        lastName: userProfile.lastName || undefined,
-        phone: userProfile.phone || undefined,
+      const saved = await apiClient.updateMyProfile({
+        firstName: userProfile.firstName.trim(),
+        lastName: userProfile.lastName.trim(),
+        phone: userProfile.phone.trim(),
       });
+      updateUser({ name: saved.name, phone: saved.phone });
+      toast.success(t('privateDashboard.profileUpdatedSuccessfully'));
     } catch (err) {
-      setProfileSaveError(err instanceof Error ? err.message : t('common.error') || 'Failed to save');
+      setProfileSaveError(describeServerError(err, t));
     } finally {
       setSavingProfile(false);
     }
@@ -276,7 +298,7 @@ export default function PrivateDashboard() {
       await apiClient.changePassword(currentPassword, newPassword);
       setPasswordSuccess(true);
     } catch (err) {
-      setPasswordError(err instanceof Error ? err.message : t('common.error') || 'Failed to change password');
+      setPasswordError(describeServerError(err, t));
     } finally {
       setChangingPassword(false);
     }
@@ -302,7 +324,18 @@ export default function PrivateDashboard() {
       setMyListings(prev => prev.filter(l => l.id !== listingId));
     } catch (error) {
       console.error('Failed to delete listing:', error);
-      alert('Failed to delete listing. Please try again.');
+      alert(t('privateDashboard.deleteListingFailed'));
+    }
+  };
+
+  const handleToggleSold = async (listingId: string, sold: boolean) => {
+    if (sold && !confirm(t('privateDashboard.confirmMarkSold'))) return;
+    try {
+      await apiClient.updateCar(listingId, { isAvailable: !sold });
+      setMyListings(prev => prev.map(l => (l.id === listingId ? { ...l, isAvailable: !sold } : l)));
+    } catch (error) {
+      console.error('Failed to update listing:', error);
+      alert(t('privateDashboard.updateListingFailed'));
     }
   };
 
@@ -319,7 +352,7 @@ export default function PrivateDashboard() {
   };
 
   const onCreateListing = () => {
-    navigate('/sell-car');
+    navigate('/sell');
   };
 
   const tabConfigs = [
@@ -394,7 +427,7 @@ export default function PrivateDashboard() {
               <div className="text-center py-12">
                 <Heart className="h-12 w-12 mx-auto text-muted-foreground mb-4" />
                 <p className="text-muted-foreground">{t('privateDashboard.noSavedCars') || 'No saved cars yet. Browse listings and save your favorites!'}</p>
-                <Button onClick={() => navigate('/browse')} className="mt-4 bg-primary text-white hover:bg-primary/90 rounded-full px-6 h-12">
+                <Button onClick={() => navigate('/cars')} className="mt-4 bg-primary text-white hover:bg-primary/90 rounded-full px-6 h-12">
                   <Search className="h-4 w-4 mr-2" />
                   {t('privateDashboard.startBrowsing') || 'Start Browsing'}
                 </Button>
@@ -430,7 +463,7 @@ export default function PrivateDashboard() {
                             <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 mb-4">
                               <div className="flex items-center gap-2 text-sm text-muted-foreground bg-zinc-50 px-3 py-2 rounded-lg">
                                 <Gauge className="h-4 w-4 text-primary" />
-                                <span>{car.mileage.toLocaleString('de-DE')} km</span>
+                                <span>{car.mileage != null ? `${car.mileage.toLocaleString('de-DE')} km` : '—'}</span>
                               </div>
                               <div className="flex items-center gap-2 text-sm text-muted-foreground bg-zinc-50 px-3 py-2 rounded-lg">
                                 <Fuel className="h-4 w-4 text-green-600" />
@@ -438,14 +471,14 @@ export default function PrivateDashboard() {
                               </div>
                               <div className="flex items-center gap-2 text-sm text-muted-foreground bg-zinc-50 px-3 py-2 rounded-lg">
                                 <MapPin className="h-4 w-4 text-red-600" />
-                                <span>{car.location}</span>
+                                <span>{locationName(car.location)}</span>
                               </div>
                             </div>
                             <div className="text-2xl font-bold text-primary mb-2">
-                              €{car.price.toLocaleString()}
+                              €{car.price.toLocaleString('de-DE')}
                             </div>
                             <div className="text-sm text-muted-foreground bg-zinc-100 px-3 py-2 rounded-lg inline-block">
-{t('privateDashboard.savedOn')} {new Date(car.savedDate).toLocaleDateString()}
+{t('privateDashboard.savedOn')} {formatDate(car.savedDate, currentLanguage)}
                             </div>
                           </div>
                           <div className="flex flex-row sm:flex-col gap-3">
@@ -491,7 +524,7 @@ export default function PrivateDashboard() {
                 <h2 className="text-xl sm:text-2xl">{t('privateDashboard.lastSearches')}</h2>
                 <p className="text-muted-foreground text-sm">{t('privateDashboard.recentSearchHistory')}</p>
               </div>
-              <Button size="sm" onClick={() => navigate('/browse')} className="bg-primary text-white hover:bg-primary/90 rounded-full px-6 h-12 shadow-md">
+              <Button size="sm" onClick={() => navigate('/cars')} className="bg-primary text-white hover:bg-primary/90 rounded-full px-6 h-12 shadow-md">
                 <Search className="h-4 w-4 mr-2" />
 {t('privateDashboard.newSearch')}
               </Button>
@@ -500,7 +533,7 @@ export default function PrivateDashboard() {
             <div className="text-center py-12">
               <Search className="h-12 w-12 mx-auto text-muted-foreground mb-4" />
               <p className="text-muted-foreground">{t('privateDashboard.noRecentSearches') || 'No recent searches. Start browsing to see your search history here!'}</p>
-              <Button onClick={() => navigate('/browse')} className="mt-4 bg-primary text-white hover:bg-primary/90 rounded-full px-6 h-12">
+              <Button onClick={() => navigate('/cars')} className="mt-4 bg-primary text-white hover:bg-primary/90 rounded-full px-6 h-12">
                 <Search className="h-4 w-4 mr-2" />
                 {t('privateDashboard.startBrowsing') || 'Start Browsing'}
               </Button>
@@ -570,11 +603,11 @@ export default function PrivateDashboard() {
                               </span>
                               <span className="flex items-center">
                                 <MapPin className="h-3 w-3 mr-1" />
-                                {listing.location}
+                                {locationName(listing.location)}
                               </span>
                             </div>
                             <div className="text-xl font-semibold text-primary mt-2">
-                              €{listing.price.toLocaleString()}
+                              €{listing.price.toLocaleString('de-DE')}
                             </div>
                             <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-muted-foreground mt-2">
                               <span className="flex items-center">
@@ -585,7 +618,7 @@ export default function PrivateDashboard() {
                                 <MessageSquare className="h-3 w-3 mr-1" />
 {listing.inquiries} {t('privateDashboard.inquiries')}
                               </span>
-                              <span>{t('privateDashboard.listed')} {new Date(listing.createdDate).toLocaleDateString()}</span>
+                              <span>{t('privateDashboard.listed')} {formatDate(listing.createdDate, currentLanguage)}</span>
                             </div>
                           </div>
                           <div className="flex flex-wrap gap-2">
@@ -596,6 +629,15 @@ export default function PrivateDashboard() {
                             <Button size="sm" onClick={() => onViewListing(listing.id)} className="flex-1 sm:flex-none bg-primary text-white hover:bg-primary/90 rounded-full h-12 shadow-md">
                               <Eye className="h-4 w-4 mr-2" />
 {t('privateDashboard.view')}
+                            </Button>
+                            <Button
+                              size="sm"
+                              variant="outline"
+                              onClick={() => handleToggleSold(listing.id, listing.status === 'Active')}
+                              className="flex-1 sm:flex-none bg-zinc-100 border-none rounded-full h-12 hover:bg-zinc-200"
+                            >
+                              <CheckCircle2 className="h-4 w-4 mr-2" />
+                              {t(listing.status === 'Active' ? 'privateDashboard.markSold' : 'privateDashboard.markActive')}
                             </Button>
                             <Button 
                               size="sm" 
@@ -625,7 +667,7 @@ export default function PrivateDashboard() {
                 <h2 className="text-xl sm:text-2xl">{t('privateDashboard.expressSaleListings')}</h2>
                 <p className="text-muted-foreground text-sm">{t('privateDashboard.quickSaleRequests')}</p>
               </div>
-              <Button size="sm" onClick={() => navigate('/sell-car')} className="bg-primary text-white hover:bg-primary/90 rounded-full px-6 h-12 shadow-md">
+              <Button size="sm" onClick={() => navigate('/sell')} className="bg-primary text-white hover:bg-primary/90 rounded-full px-6 h-12 shadow-md">
                 <Zap className="h-4 w-4 mr-2" />
                 <span className="hidden sm:inline">{t('privateDashboard.newExpressSale')}</span>
                 <span className="sm:hidden">{t('privateDashboard.newExpress')}</span>
@@ -706,8 +748,8 @@ export default function PrivateDashboard() {
                     id="email"
                     type="email"
                     value={userProfile.email}
-                    onChange={(e) => setUserProfile({...userProfile, email: e.target.value})}
-                    className="h-12 bg-zinc-100 rounded-full border-none focus-visible:ring-0"
+                    readOnly
+                    className="h-12 bg-zinc-100 text-muted-foreground rounded-full border-none focus-visible:ring-0"
                   />
                 </div>
 
@@ -719,27 +761,6 @@ export default function PrivateDashboard() {
                     onChange={(e) => setUserProfile({...userProfile, phone: e.target.value})}
                     className="h-12 bg-zinc-100 rounded-full border-none focus-visible:ring-0"
                   />
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div className="space-y-2">
-                    <Label htmlFor="city" className="text-sm text-muted-foreground">{t('privateDashboard.city')}</Label>
-                    <Input
-                      id="city"
-                      value={userProfile.city}
-                      onChange={(e) => setUserProfile({...userProfile, city: e.target.value})}
-                      className="h-12 bg-zinc-100 rounded-full border-none focus-visible:ring-0"
-                    />
-                  </div>
-                  <div className="space-y-2">
-                    <Label htmlFor="country" className="text-sm text-muted-foreground">{t('privateDashboard.country')}</Label>
-                    <Input
-                      id="country"
-                      value={userProfile.country}
-                      onChange={(e) => setUserProfile({...userProfile, country: e.target.value})}
-                      className="h-12 bg-zinc-100 rounded-full border-none focus-visible:ring-0"
-                    />
-                  </div>
                 </div>
 
                 {profileSaveError && (
@@ -768,39 +789,20 @@ export default function PrivateDashboard() {
               <Card className="border-zinc-100 rounded-2xl">
                 <CardHeader>
                   <CardTitle>{t('privateDashboard.notifications')}</CardTitle>
-                  <CardDescription>{t('privateDashboard.configureNotifications')}</CardDescription>
+                  <CardDescription>{t('privateDashboard.serviceEmailsNote')}</CardDescription>
                 </CardHeader>
-                <CardContent className="space-y-4">
+                <CardContent>
                   <div className="flex items-center justify-between">
                     <div className="flex-1 pr-4">
-                      <div className="font-medium">{t('privateDashboard.emailNotifications')}</div>
-                      <div className="text-sm text-muted-foreground">{t('privateDashboard.receiveUpdatesViaEmail')}</div>
+                      <div id="marketing-emails-label" className="font-medium">{t('privateDashboard.marketingEmails')}</div>
+                      <div className="text-sm text-muted-foreground">{t('privateDashboard.marketingEmailsDescription')}</div>
                     </div>
-                    <Switch checked={notifEmail} onCheckedChange={setNotifEmail} />
-                  </div>
-                  <Separator />
-                  <div className="flex items-center justify-between">
-                    <div className="flex-1 pr-4">
-                      <div className="font-medium">{t('privateDashboard.newListingsAlerts')}</div>
-                      <div className="text-sm text-muted-foreground">{t('privateDashboard.notifyNewCarsMatching')}</div>
-                    </div>
-                    <Switch checked={notifNewListings} onCheckedChange={setNotifNewListings} />
-                  </div>
-                  <Separator />
-                  <div className="flex items-center justify-between">
-                    <div className="flex-1 pr-4">
-                      <div className="font-medium">{t('privateDashboard.priceDropAlerts')}</div>
-                      <div className="text-sm text-muted-foreground">{t('privateDashboard.notifyPriceDrops')}</div>
-                    </div>
-                    <Switch checked={notifPriceDrop} onCheckedChange={setNotifPriceDrop} />
-                  </div>
-                  <Separator />
-                  <div className="flex items-center justify-between">
-                    <div className="flex-1 pr-4">
-                      <div className="font-medium">{t('privateDashboard.inquiryNotifications')}</div>
-                      <div className="text-sm text-muted-foreground">{t('privateDashboard.notifyInquiries')}</div>
-                    </div>
-                    <Switch checked={notifInquiries} onCheckedChange={setNotifInquiries} />
+                    <Switch
+                      aria-labelledby="marketing-emails-label"
+                      checked={marketingEmails}
+                      disabled={!preferencesLoaded}
+                      onCheckedChange={handleMarketingChange}
+                    />
                   </div>
                 </CardContent>
               </Card>
@@ -808,32 +810,12 @@ export default function PrivateDashboard() {
               <Card className="border-zinc-100 rounded-2xl">
                 <CardHeader>
                   <CardTitle>{t('privateDashboard.privacySettings')}</CardTitle>
-                  <CardDescription>{t('privateDashboard.controlPrivacyPreferences')}</CardDescription>
+                  <CardDescription>{t('privateDashboard.analyticsNote')}</CardDescription>
                 </CardHeader>
-                <CardContent className="space-y-4">
-                  <div className="flex items-center justify-between">
-                    <div className="flex-1 pr-4">
-                      <div className="font-medium">{t('privateDashboard.profileVisibility')}</div>
-                      <div className="text-sm text-muted-foreground">{t('privateDashboard.makeProfileVisible')}</div>
-                    </div>
-                    <Switch checked={privacyProfile} onCheckedChange={setPrivacyProfile} />
-                  </div>
-                  <Separator />
-                  <div className="flex items-center justify-between">
-                    <div className="flex-1 pr-4">
-                      <div className="font-medium">{t('privateDashboard.showContactInfo')}</div>
-                      <div className="text-sm text-muted-foreground">{t('privateDashboard.displayContactOnListings')}</div>
-                    </div>
-                    <Switch checked={privacyContact} onCheckedChange={setPrivacyContact} />
-                  </div>
-                  <Separator />
-                  <div className="flex items-center justify-between">
-                    <div className="flex-1 pr-4">
-                      <div className="font-medium">{t('privateDashboard.dataAnalytics')}</div>
-                      <div className="text-sm text-muted-foreground">{t('privateDashboard.helpImproveService')}</div>
-                    </div>
-                    <Switch checked={privacyAnalytics} onCheckedChange={setPrivacyAnalytics} />
-                  </div>
+                <CardContent>
+                  <Button variant="outline" onClick={openCookieSettings} className="w-full bg-zinc-100 border-none rounded-full h-12 hover:bg-zinc-200">
+                    {t('footer.cookieSettings')}
+                  </Button>
                 </CardContent>
               </Card>
 
@@ -874,7 +856,7 @@ export default function PrivateDashboard() {
         </Card>
 
         <p className="text-center text-muted-foreground mt-8">
-          {t('privateDashboard.welcomeBackMessage').replace('{name}', userProfile.firstName)}
+          {t('privateDashboard.welcomeBackMessage').replace('{name}', userProfile.firstName || userProfile.email)}
         </p>
       </div>
     </section>

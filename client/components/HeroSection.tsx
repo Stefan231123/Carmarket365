@@ -4,6 +4,7 @@ import { Card } from "./ui/card";
 import { Search, Car, Bike, Truck } from "lucide-react";
 import React, { useState } from "react";
 import { useTranslation } from "@/hooks/useTranslation";
+import { useLocationName } from '@/hooks/useLocationName';
 import { CAR_MAKES_SORTED, POPULAR_MAKE_NAMES, CAR_MODELS_BY_MAKE, MOTORCYCLE_MAKES_SORTED, POPULAR_MOTORCYCLE_MAKES, MOTORCYCLE_MODELS_BY_MAKE, TRUCK_MAKES_SORTED, POPULAR_TRUCK_MAKES, TRUCK_MODELS_BY_MAKE } from "@shared/car-data";
 import { useCountry } from "@/contexts/CountryContext";
 import { getLocationsForCountry } from "@shared/locations";
@@ -26,6 +27,7 @@ interface HeroSectionProps {
 
 export function HeroSection({ onAdvancedSearchClick, onSearchCarsClick }: HeroSectionProps) {
   const { t } = useTranslation();
+  const locationName = useLocationName();
   const { country } = useCountry();
   const municipalities = getLocationsForCountry(country?.code || 'mk');
   
@@ -225,7 +227,7 @@ export function HeroSection({ onAdvancedSearchClick, onSearchCarsClick }: HeroSe
                 <SelectContent>
                   <SelectItem value="any-location">{t('hero.searchForm.anyLocation') || 'Која било локација'}</SelectItem>
                   {municipalities.map(m => (
-                    <SelectItem key={m.value} value={m.value}>{m.label}</SelectItem>
+                    <SelectItem key={m.value} value={m.value}>{locationName(m.value)}</SelectItem>
                   ))}
                 </SelectContent>
               </Select>

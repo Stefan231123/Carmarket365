@@ -212,6 +212,10 @@ export class CarsService {
     return this.findById(id);
   }
 
+  findImages(carId: string): Promise<CarImage[]> {
+    return this.carImageRepository.find({ where: { carId }, order: { sortOrder: 'ASC' } });
+  }
+
   async update(id: string, updateCarInput: UpdateCarInput, user: User): Promise<Car> {
     const car = await this.findById(id);
 

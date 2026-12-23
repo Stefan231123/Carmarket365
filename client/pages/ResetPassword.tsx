@@ -1,3 +1,4 @@
+import { describeServerError } from '@/lib/server-error';
 import { useState } from 'react';
 import { useSearchParams, useNavigate } from 'react-router-dom';
 import { useGoogleReCaptcha } from 'react-google-recaptcha-v3';
@@ -39,7 +40,7 @@ export default function ResetPassword() {
     }
 
     if (!token || !email) {
-      setError('Invalid reset link. Please request a new password reset.');
+      setError(t('auth.resetLinkInvalid'));
       return;
     }
 
@@ -50,7 +51,7 @@ export default function ResetPassword() {
       await apiClient.resetPassword(token, email, password, captchaToken);
       setIsSuccess(true);
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Failed to reset password');
+      setError(describeServerError(err, t));
     } finally {
       setIsLoading(false);
     }

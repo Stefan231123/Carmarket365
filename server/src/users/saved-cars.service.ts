@@ -22,11 +22,23 @@ export class SavedCarsService {
     }
 
     const savedCar = this.savedCarRepository.create({ userId, carId });
-    return this.savedCarRepository.save(savedCar);
+    const saved = await this.savedCarRepository.save(savedCar);
+    await this.updateFavoriteCount([carId]);
+    return saved;
+  }
+
+  /** Recounts how many people saved each car. Raw SQL so `updatedAt` stays the seller's last edit. */
+  private async updateFavoriteCount(carIds: string[]): Promise<void> {
+    await this.savedCarRepository.query(
+      `UPDATE "cars" SET "favoriteCount" = (SELECT COUNT(*) FROM "saved_cars" WHERE "carId" = "cars"."id")
+       WHERE "id" = ANY($1::uuid[])`,
+      [carIds],
+    );
   }
 
   async unsaveCar(userId: string, carId: string): Promise<boolean> {
     const result = await this.savedCarRepository.delete({ userId, carId });
+    await this.updateFavoriteCount([carId]);
     return result.affected > 0;
   }
 
@@ -99,7 +111,9 @@ export class SavedCarsService {
   }
 
   async clearUserSavedCars(userId: string): Promise<boolean> {
+    const saved = await this.savedCarRepository.find({ where: { userId }, select: ['id', 'carId'] });
     const result = await this.savedCarRepository.delete({ userId });
+    await this.updateFavoriteCount(saved.map(({ carId }) => carId));
     return result.affected > 0;
   }
 

@@ -1,3 +1,4 @@
+import { describeServerError } from '@/lib/server-error';
 import { useState } from 'react';
 import { useGoogleReCaptcha } from 'react-google-recaptcha-v3';
 import { apiClient } from '@shared/api-client';
@@ -46,7 +47,7 @@ export function ForgotPasswordModal({ isOpen, onClose }: ForgotPasswordModalProp
       await apiClient.requestPasswordReset(email, captchaToken);
       setIsSuccess(true);
     } catch (err) {
-      setError(err instanceof Error ? err.message : t('common.error'));
+      setError(describeServerError(err, t));
     } finally {
       setIsLoading(false);
     }

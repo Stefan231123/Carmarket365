@@ -24,7 +24,7 @@ const en: LegalContent = {
         title: '2. What data we collect',
         items: [
           'Account: name, email address, password (stored only as a one-way hash), and optionally phone number and profile photo. If you sign in with Google or Apple, we receive your name, email address and, for Google, your profile photo.',
-          'Dealer accounts: business name, business address, city, contact person and phone number.',
+          'Dealer accounts: business name, tax number, business address, city, contact person and phone number.',
           'Listings: vehicle details, price, photos, city and the contact details you choose to show.',
           'Messages and enquiries: messages you exchange with other users, and enquiries you send about a listing (name, email, phone, message).',
           'Activity: saved cars, search alerts, listings you viewed, and your language and notification settings.',

@@ -19,8 +19,11 @@ export function useTranslationDynamic(): UseTranslationReturn {
   
   const { currentLanguage } = context;
   const [isLoading, setIsLoading] = useState(false);
-  const [isTranslationReady, setIsTranslationReady] = useState(false);
-  const [currentTranslations, setCurrentTranslations] = useState<TranslationStrings | null>(null);
+  // Start from the cache: starting empty made every new page flash English first
+  const [currentTranslations, setCurrentTranslations] = useState<TranslationStrings | null>(
+    () => dynamicTranslationLoader.getTranslationSync(currentLanguage as SupportedLanguage)
+  );
+  const [isTranslationReady, setIsTranslationReady] = useState(currentTranslations !== null);
   
   // Load translations when language changes
   useEffect(() => {

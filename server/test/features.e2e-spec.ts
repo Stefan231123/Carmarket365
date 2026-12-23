@@ -56,6 +56,11 @@ describe('Core features', () => {
     });
     expect(saved.body.data.isCarSaved).toBe(true);
 
+    const favoriteCount = async () =>
+      (await t.gql(`query C($id: String!) { getCarById(id: $id) { favoriteCount } }`, { variables: { id: car.id } }))
+        .body.data.getCarById.favoriteCount;
+    expect(await favoriteCount()).toBe(1);
+
     const list = await t.gql(`query { getUserSavedCars { id } }`, { token: buyer.token });
     expect(list.body.data.getUserSavedCars.length).toBe(1);
 
@@ -68,6 +73,7 @@ describe('Core features', () => {
       variables: { carId: car.id },
     });
     expect(after.body.data.isCarSaved).toBe(false);
+    expect(await favoriteCount()).toBe(0);
   });
 
   it('updates the current user\'s profile', async () => {

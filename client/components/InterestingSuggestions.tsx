@@ -5,6 +5,7 @@ import { ImageWithFallback } from "@/components/ImageWithFallback";
 import { Heart, Fuel, Calendar, Gauge, Sparkles, Clock } from "lucide-react";
 import React from "react";
 import { useTranslation } from "@/hooks/useTranslation";
+import { useLocationName } from '@/hooks/useLocationName';
 import { useVehicleSpecTranslator } from '../utils/vehicleSpecTranslations';
 import { useFavorites } from "@/hooks/useFavorites";
 import { useNavigate } from "react-router-dom";
@@ -19,6 +20,7 @@ interface InterestingSuggestionsProps {
 
 export function InterestingSuggestions({ onCarClick }: InterestingSuggestionsProps) {
   const { t } = useTranslation();
+  const locationName = useLocationName();
   const vehicleTranslator = useVehicleSpecTranslator(t);
   const { isFavorite, toggleFavorite } = useFavorites();
   const navigate = useNavigate();
@@ -64,6 +66,9 @@ export function InterestingSuggestions({ onCarClick }: InterestingSuggestionsPro
       model: car.model,
       year: car.year,
       price: car.price,
+      mileage: car.mileage,
+      fuelType: car.fuelType,
+      location: car.location,
       image: getMainImage(car.images),
     });
   };
@@ -183,7 +188,7 @@ export function InterestingSuggestions({ onCarClick }: InterestingSuggestionsPro
 
                   {car.location && (
                     <div className="text-xs text-muted-foreground mb-3">
-                      📍 {car.location}
+                      📍 {locationName(car.location)}
                     </div>
                   )}
                 </CardContent>

@@ -53,6 +53,12 @@ export class RegisterInput {
   @IsOptional()
   @IsString()
   dealerPhoneNumber?: string;
+
+  @Field({ nullable: true })
+  @IsOptional()
+  @IsString()
+  @MaxLength(32)
+  dealerBusinessNumber?: string;
 }
 
 @InputType()

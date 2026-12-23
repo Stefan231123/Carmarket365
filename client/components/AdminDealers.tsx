@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { Building2, Calendar, Mail, MapPin, Phone } from 'lucide-react';
 import { apiClient, type AdminDealer, type DealerStatus } from '@shared/api-client';
 import { useTranslation } from '../hooks/useTranslation';
+import { useLocationName } from '@/hooks/useLocationName';
 import { Badge } from './ui/badge';
 import { Button } from './ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from './ui/card';
@@ -48,6 +49,7 @@ const SOLID_BUTTON = 'bg-primary text-white hover:bg-primary/90';
 
 export function AdminDealers() {
   const { t } = useTranslation();
+  const locationName = useLocationName();
   const [dealers, setDealers] = useState<AdminDealer[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [loadFailed, setLoadFailed] = useState(false);
@@ -165,8 +167,13 @@ export function AdminDealers() {
                       )}
                       <span className="flex items-center gap-1">
                         <MapPin className="h-3.5 w-3.5 shrink-0" />
-                        {dealer.dealerCity || '—'}
+                        {locationName(dealer.dealerCity) || '—'}
                       </span>
+                      {dealer.dealerBusinessNumber && (
+                        <span className="flex items-center gap-1">
+                          {t('auth.vatNumber')}: {dealer.dealerBusinessNumber}
+                        </span>
+                      )}
                       <span className="flex items-center gap-1">
                         <Calendar className="h-3.5 w-3.5 shrink-0" />
                         {t('adminDashboard.dealers.signedUp', { date: signUpDate(dealer) })}

@@ -8,6 +8,7 @@ import ImageGallery from "@/components/ImageGallery";
 import { ContactCarModal } from "@/components/ContactCarModal";
 import { useFavorites } from "@/hooks/useFavorites";
 import { useTranslation } from "@/hooks/useTranslation";
+import { useLocationName } from '@/hooks/useLocationName';
 import { useVehicleSpecTranslator } from "@/utils/vehicleSpecTranslations";
 
 import { Car } from '@/lib/graphql/operations';
@@ -36,6 +37,7 @@ interface CarCardProps {
 export function CarCard({ car, layout }: CarCardProps) {
   const { isFavorite, toggleFavorite } = useFavorites();
   const { t } = useTranslation();
+  const locationName = useLocationName();
   const vehicleTranslator = useVehicleSpecTranslator(t);
   const [isContactModalOpen, setIsContactModalOpen] = useState(false);
 
@@ -78,6 +80,9 @@ export function CarCard({ car, layout }: CarCardProps) {
       model: carModel,
       year: car.year,
       price: car.price,
+      mileage: car.mileage,
+      fuelType: car.fuelType,
+      location: car.location,
       image: displayImages[0] || '',
       images: displayImages,
     });
@@ -194,7 +199,7 @@ export function CarCard({ car, layout }: CarCardProps) {
         {/* Location */}
         <div className="flex items-center gap-2 text-car-gray">
           <MapPin className="h-4 w-4" />
-          <span className="text-sm">{car.location}</span>
+          <span className="text-sm">{locationName(car.location)}</span>
         </div>
 
         {/* Actions */}

@@ -24,7 +24,7 @@ const sq: LegalContent = {
         title: '2. Cilat të dhëna mbledhim',
         items: [
           'Llogaria: emri, adresa e email-it, fjalëkalimi (ruhet vetëm në formë të koduar në një drejtim) dhe, nëse dëshironi, numri i telefonit dhe fotoja e profilit. Nëse hyni me Google ose Apple, marrim emrin, email-in dhe, te Google, foton e profilit.',
-          'Llogaritë e tregtarëve: emri i biznesit, adresa, qyteti, personi i kontaktit dhe numri i telefonit.',
+          'Llogaritë e tregtarëve: emri i biznesit, numri tatimor, adresa, qyteti, personi i kontaktit dhe numri i telefonit.',
           'Shpalljet: të dhënat e automjetit, çmimi, fotot, qyteti dhe të dhënat e kontaktit që zgjidhni t\u2019i shfaqni.',
           'Mesazhet dhe kërkesat: mesazhet që shkëmbeni me përdorues të tjerë dhe kërkesat që dërgoni për një shpallje (emri, email-i, telefoni, mesazhi).',
           'Aktiviteti: makinat e ruajtura, njoftimet e kërkimit, shpalljet që keni parë dhe cilësimet tuaja të gjuhës dhe njoftimeve.',
