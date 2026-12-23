@@ -85,7 +85,7 @@ export const fallbackTranslations: Partial<TranslationStrings> = {
   
   hero: {
     title: 'Find Your Perfect Car',
-    subtitle: 'Browse thousands of quality vehicles from trusted dealers',
+    subtitle: 'Quality used vehicles from private sellers and dealers',
     searchButton: 'Search Cars',
     advancedSearch: 'Advanced Search',
     availableCars: 'Available Cars',

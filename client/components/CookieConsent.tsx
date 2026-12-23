@@ -5,6 +5,12 @@ import { UPDATE_COOKIE_CONSENT } from "@/lib/graphql/operations";
 
 const COOKIE_CONSENT_KEY = "carmarket365_cookie_consent";
 export const COOKIE_CONSENT_EVENT = "cm365:cookie-consent";
+const OPEN_SETTINGS_EVENT = "cm365:open-cookie-settings";
+
+/** Show the cookie banner again so the visitor can change or withdraw their choice. */
+export function openCookieSettings() {
+  try { window.dispatchEvent(new Event(OPEN_SETTINGS_EVENT)); } catch {}
+}
 
 export function hasAnsweredCookieConsent(): boolean {
   try {
@@ -42,6 +48,12 @@ export function CookieConsent() {
     }
   }, []);
 
+  useEffect(() => {
+    const open = () => setIsVisible(true);
+    window.addEventListener(OPEN_SETTINGS_EVENT, open);
+    return () => window.removeEventListener(OPEN_SETTINGS_EVENT, open);
+  }, []);
+
   const syncConsentToBackend = (accepted: boolean) => {
     apolloClient.mutate({
       mutation: UPDATE_COOKIE_CONSENT,
@@ -67,7 +79,7 @@ export function CookieConsent() {
   if (!isVisible || !isTranslationReady) return null;
 
   return (
-    <div style={{
+    <div role="region" aria-label={t('cookieBanner.title')} style={{
       position: 'fixed',
       bottom: 0,
       left: 0,
@@ -92,9 +104,9 @@ export function CookieConsent() {
           <p style={{ fontSize: '14px', fontWeight: 600, marginBottom: '4px', color: '#071A36' }}>
             🍪 {t('cookieBanner.title')}
           </p>
-          <p style={{ fontSize: '12px', color: '#71717a' }}>
+          <p style={{ fontSize: '12px', color: '#52525b' }}>
             {t('cookieBanner.body')}{' '}
-            <a href="/cookie-policy" style={{ textDecoration: 'underline' }}>{t('cookieBanner.learnMore')}</a>
+            <a href="/cookie-policy" style={{ textDecoration: 'underline', color: '#0A5FE0' }}>{t('cookieBanner.learnMore')}</a>
           </p>
         </div>
         <div style={{ display: 'flex', gap: '8px', flexShrink: 0 }}>

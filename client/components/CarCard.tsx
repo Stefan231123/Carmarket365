@@ -141,8 +141,11 @@ export function CarCard({ car, layout }: CarCardProps) {
             variant="ghost"
             className="absolute top-3 right-3 bg-white/90 hover:bg-white text-car-gray hover:text-red-500 shadow-sm pointer-events-auto transition-colors"
             onClick={handleFavoriteClick}
+            aria-label={isFavorite(car.id) ? t('savedCars.removeFromSaved') : t('carDetail.saveCar')}
+            aria-pressed={isFavorite(car.id)}
           >
             <Heart
+              aria-hidden="true"
               className={`h-4 w-4 transition-colors ${isFavorite(car.id) ? 'fill-red-500 text-red-500' : 'hover:text-red-500'}`}
             />
           </Button>

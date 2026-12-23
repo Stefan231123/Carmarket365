@@ -28,6 +28,33 @@ function SelectValue({
   return <SelectPrimitive.Value data-slot="select-value" {...props} />;
 }
 
+/**
+ * A combobox doesn't take its name from its text, so screen readers announce an
+ * unnamed "combobox" unless it is labelled. Most of our dropdowns sit under a
+ * visible label that isn't wired to them; link that label, or fall back to the
+ * placeholder text, whenever the caller didn't label the trigger itself.
+ */
+function useAutoLabel(ref: React.RefObject<HTMLButtonElement | null>, labelled: boolean) {
+  React.useEffect(() => {
+    const el = ref.current;
+    if (!el || labelled) return;
+    if (el.id && document.querySelector(`label[for="${CSS.escape(el.id)}"]`)) return;
+    let node: HTMLElement | null = el;
+    for (let depth = 0; depth < 3 && node; depth++) {
+      const parent: HTMLElement | null = node.parentElement;
+      const label = parent?.querySelector<HTMLElement>(':scope > label, :scope > [data-slot="label"]');
+      if (label && label.textContent?.trim() && !label.contains(el)) {
+        if (!label.id) label.id = `select-label-${Math.random().toString(36).slice(2, 9)}`;
+        el.setAttribute("aria-labelledby", label.id);
+        return;
+      }
+      node = parent;
+    }
+    const text = el.textContent?.trim();
+    if (text) el.setAttribute("aria-label", text);
+  }, [ref, labelled]);
+}
+
 function SelectTrigger({
   className,
   size = "default",
@@ -36,19 +63,28 @@ function SelectTrigger({
 }: React.ComponentProps<typeof SelectPrimitive.Trigger> & {
   size?: "sm" | "default";
 }) {
+  const innerRef = React.useRef<HTMLButtonElement | null>(null);
+  const { ref: forwardedRef, ...rest } = props as typeof props & { ref?: React.Ref<HTMLButtonElement> };
+  useAutoLabel(innerRef, Boolean(props["aria-label"] || props["aria-labelledby"]));
+  const setRef = React.useCallback((node: HTMLButtonElement | null) => {
+    innerRef.current = node;
+    if (typeof forwardedRef === "function") forwardedRef(node);
+    else if (forwardedRef) (forwardedRef as React.MutableRefObject<HTMLButtonElement | null>).current = node;
+  }, [forwardedRef]);
   return (
     <SelectPrimitive.Trigger
+      ref={setRef}
       data-slot="select-trigger"
       data-size={size}
       className={cn(
         "border-input data-[placeholder]:text-muted-foreground focus-visible:border-ring focus-visible:ring-ring/50 flex h-11 w-full items-center justify-between gap-2 rounded-2xl border bg-input-background px-4 py-2 text-sm text-foreground outline-none disabled:cursor-not-allowed disabled:opacity-50 data-[size=sm]:h-8",
         className,
       )}
-      {...props}
+      {...rest}
     >
       {children}
       <SelectPrimitive.Icon asChild>
-        <ChevronDown className="size-4 opacity-50" />
+        <ChevronDown className="size-4 opacity-50" aria-hidden="true" />
       </SelectPrimitive.Icon>
     </SelectPrimitive.Trigger>
   );

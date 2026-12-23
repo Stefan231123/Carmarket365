@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
+import { COOKIE_CONSENT_EVENT } from "@/components/CookieConsent";
 
 const GA_MEASUREMENT_ID = import.meta.env.VITE_GA_MEASUREMENT_ID;
 const COOKIE_CONSENT_KEY = "carmarket365_cookie_consent";
@@ -30,6 +31,20 @@ function loadGoogleAnalytics(measurementId: string) {
   });
 }
 
+/** Stop Google Analytics and remove its cookies after consent is withdrawn. */
+function disableGoogleAnalytics(measurementId: string) {
+  (window as any)[`ga-disable-${measurementId}`] = true;
+  const host = window.location.hostname;
+  const domains = ["", host, `.${host}`, `.${host.replace(/^www\./, "")}`];
+  for (const cookie of document.cookie.split(";")) {
+    const name = cookie.split("=")[0].trim();
+    if (!name.startsWith("_ga")) continue;
+    for (const d of domains) {
+      document.cookie = `${name}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/${d ? `; domain=${d}` : ""}`;
+    }
+  }
+}
+
 /**
  * Track a custom GA4 event. No-ops if GA isn't loaded or cookies weren't accepted.
  */
@@ -58,6 +73,21 @@ export function Analytics() {
     if (consent === "accepted") {
       loadGoogleAnalytics(GA_MEASUREMENT_ID);
     }
+
+    // React to the visitor changing their choice without a page reload.
+    const onConsentChange = () => {
+      let choice: string | null = null;
+      try { choice = localStorage.getItem(COOKIE_CONSENT_KEY); } catch {}
+      if (choice === "accepted") {
+        (window as any)[`ga-disable-${GA_MEASUREMENT_ID}`] = false;
+        loadGoogleAnalytics(GA_MEASUREMENT_ID);
+        window.gtag?.("event", "page_view", { page_path: window.location.pathname + window.location.search, page_title: document.title });
+      } else {
+        disableGoogleAnalytics(GA_MEASUREMENT_ID);
+      }
+    };
+    window.addEventListener(COOKIE_CONSENT_EVENT, onConsentChange);
+    return () => window.removeEventListener(COOKIE_CONSENT_EVENT, onConsentChange);
   }, []);
 
   // Track page views on route change

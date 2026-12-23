@@ -12,6 +12,8 @@ import { useNavigate } from 'react-router-dom';
 import { useTranslation } from '../hooks/useTranslation';
 import { useSafeAuth } from '../contexts/AuthContextSafe';
 import { trackEvent } from '../components/Analytics';
+import apolloClient from '../lib/apollo-client';
+import { UPDATE_MARKETING_PREFERENCES } from '../lib/graphql/operations';
 
 interface DealerFormData {
   // Business Information
@@ -167,6 +169,13 @@ export default function DealerSignUp({ onBackToSignIn, onSignUpSuccess }: Dealer
         dealerCity: formData.city,
         dealerPhoneNumber: formData.phone,
       }, captchaToken);
+
+      // The optional newsletter box used to be ignored; record the choice on the new account.
+      if (formData.marketingAccepted) {
+        await apolloClient
+          .mutate({ mutation: UPDATE_MARKETING_PREFERENCES, variables: { marketingEmails: true, smsNotifications: false } })
+          .catch(() => { /* the account exists either way; the user can opt in later in settings */ });
+      }
 
       trackEvent('sign_up', { method: 'email_dealer' });
       navigate('/dealer-dashboard');
@@ -496,6 +505,8 @@ export default function DealerSignUp({ onBackToSignIn, onSignUpSuccess }: Dealer
                         size="sm"
                         className="absolute right-0 top-0 h-12 px-3 rounded-full"
                         onClick={() => setShowPassword(!showPassword)}
+                    aria-label={showPassword ? t('auth.hidePassword', 'Hide password') : t('auth.showPassword', 'Show password')}
+                    aria-pressed={showPassword}
                       >
                         {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                       </Button>
@@ -520,6 +531,8 @@ export default function DealerSignUp({ onBackToSignIn, onSignUpSuccess }: Dealer
                         size="sm"
                         className="absolute right-0 top-0 h-12 px-3 rounded-full"
                         onClick={() => setShowConfirmPassword(!showConfirmPassword)}
+                    aria-label={showConfirmPassword ? t('auth.hidePassword', 'Hide password') : t('auth.showPassword', 'Show password')}
+                    aria-pressed={showConfirmPassword}
                       >
                         {showConfirmPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                       </Button>

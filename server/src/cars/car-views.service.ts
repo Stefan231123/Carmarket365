@@ -1,7 +1,9 @@
-import { Injectable, ForbiddenException, NotFoundException } from '@nestjs/common';
+import { Injectable, ForbiddenException, NotFoundException, Logger } from '@nestjs/common';
+import { Cron, CronExpression } from '@nestjs/schedule';
 import { InjectRepository } from '@nestjs/typeorm';
-import { IsNull, MoreThan, Repository } from 'typeorm';
+import { IsNull, LessThan, MoreThan, Not, Repository } from 'typeorm';
 import { CarView } from './car-view.entity';
+import { CarInquiry } from './car-inquiry.entity';
 import { Car } from './car.entity';
 import { User, UserRole } from '../users/user.entity';
 
@@ -16,14 +18,49 @@ export interface CreateCarViewData {
   city?: string;
 }
 
+/** Days after which IP address and browser details are removed from views and enquiries. */
+export const VISITOR_DATA_RETENTION_DAYS = 90;
+
 @Injectable()
 export class CarViewsService {
+  private readonly logger = new Logger(CarViewsService.name);
+
   constructor(
     @InjectRepository(CarView)
     private readonly carViewRepository: Repository<CarView>,
     @InjectRepository(Car)
     private readonly carRepository: Repository<Car>,
+    @InjectRepository(CarInquiry)
+    private readonly carInquiryRepository: Repository<CarInquiry>,
   ) {}
+
+  /**
+   * IP addresses and browser details are only needed briefly (counting a view
+   * once per visitor per day, spotting abuse). The privacy policy promises they
+   * are cleared after VISITOR_DATA_RETENTION_DAYS; this job keeps that promise.
+   */
+  @Cron(CronExpression.EVERY_DAY_AT_3AM)
+  async handleVisitorDataRetention(): Promise<void> {
+    try {
+      const cleared = await this.scrubOldVisitorData();
+      if (cleared > 0) this.logger.log(`Cleared visitor IP/browser data from ${cleared} old records`);
+    } catch (err) {
+      this.logger.error(`Visitor-data retention job failed: ${(err as Error).message}`);
+    }
+  }
+
+  async scrubOldVisitorData(now: Date = new Date()): Promise<number> {
+    const cutoff = new Date(now.getTime() - VISITOR_DATA_RETENTION_DAYS * 24 * 60 * 60 * 1000);
+    const views = await this.carViewRepository.update(
+      { createdAt: LessThan(cutoff), ipAddress: Not(IsNull()) },
+      { ipAddress: null, userAgent: null, sessionId: null } as any,
+    );
+    const inquiries = await this.carInquiryRepository.update(
+      { createdAt: LessThan(cutoff), ipAddress: Not(IsNull()) },
+      { ipAddress: null, userAgent: null } as any,
+    );
+    return (views.affected || 0) + (inquiries.affected || 0);
+  }
 
   /**
    * Store a view and add it to the listing's counter. Signed-in visitors count
