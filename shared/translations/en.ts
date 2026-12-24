@@ -1296,6 +1296,7 @@ export const enTranslations: TranslationStrings = {
 
   business: {
     qualityUsedCars: 'Quality used cars from',
+    inNorthMacedonia: 'in North Macedonia',
     registeredDealers: 'registered dealers',
   },
 

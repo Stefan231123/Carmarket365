@@ -488,7 +488,7 @@ export const mkTranslations: TranslationStrings = {
       maxPrice: 'Макс цена',
       minYear: 'Мин година',
       anyYear: 'Која било година',
-      anyMileage: 'Кој било километража',
+      anyMileage: 'Која било километража',
       maxMileage: 'Макс километража',
       noMin: 'Без мин',
       noMax: 'Без макс',
@@ -623,7 +623,7 @@ export const mkTranslations: TranslationStrings = {
     yearMax: 'Макс година',
     mileageMax: 'Макс километража',
     mileageRange: 'Километража',
-    anyMileage: 'Кој било километража',
+    anyMileage: 'Која било километража',
     location: 'Локација',
     fuelTypes: 'Тип на гориво',
     transmissionTypes: 'Менувач',
@@ -1284,6 +1284,7 @@ export const mkTranslations: TranslationStrings = {
   },
   business: {
     qualityUsedCars: 'Квалитетни употребувани автомобили од',
+    inNorthMacedonia: 'во Северна Македонија',
     registeredDealers: 'регистрирани дилери'
   },
   redirect: {

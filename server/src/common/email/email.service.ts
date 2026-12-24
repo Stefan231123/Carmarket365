@@ -1,6 +1,7 @@
 import { Injectable, Logger } from '@nestjs/common';
 import { Resend } from 'resend';
 import { priceDropEmail } from './price-drop.email';
+import { passwordResetEmail } from './password-reset.email';
 
 export interface EmailTemplate {
   to: string;
@@ -294,42 +295,15 @@ export class EmailService {
     });
   }
 
-  async sendPasswordResetEmail(email: string, name: string, resetToken: string): Promise<boolean> {
+  async sendPasswordResetEmail(
+    email: string,
+    name: string,
+    resetToken: string,
+    language?: string,
+  ): Promise<boolean> {
     const resetUrl = `${this.frontendUrl}/reset-password?token=${resetToken}&email=${encodeURIComponent(email)}`;
-    const safeName = this.escapeHtml(name);
 
-    return this.sendEmail({
-      to: email,
-      subject: 'Reset Your CarMarket365 Password',
-      html: `
-        <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
-          <div style="background: #000; padding: 24px; text-align: center;">
-            <h1 style="color: #fff; margin: 0; font-size: 24px;">CarMarket365</h1>
-          </div>
-          <div style="padding: 32px 24px;">
-            <h2 style="color: #111;">Reset Your Password</h2>
-            <p style="color: #555; line-height: 1.6;">
-              Hi${safeName ? ' ' + safeName : ''},
-            </p>
-            <p style="color: #555; line-height: 1.6;">
-              We received a request to reset your password. Click the button below to create a new password:
-            </p>
-            <div style="text-align: center; margin: 32px 0;">
-              <a href="${resetUrl}" style="display: inline-block; background: #000; color: #fff; padding: 14px 40px; border-radius: 24px; text-decoration: none; font-weight: bold;">
-                Reset Password
-              </a>
-            </div>
-            <p style="color: #999; font-size: 13px; line-height: 1.6;">
-              This link will expire in 1 hour. If you didn't request a password reset, you can safely ignore this email.
-            </p>
-          </div>
-          <div style="background: #f5f5f5; padding: 16px 24px; text-align: center; color: #999; font-size: 12px;">
-            &copy; ${new Date().getFullYear()} CarMarket365. All rights reserved.
-          </div>
-        </div>
-      `,
-      text: `Reset your CarMarket365 password: ${resetUrl}\n\nThis link expires in 1 hour. If you didn't request this, ignore this email.`,
-    });
+    return this.sendEmail({ to: email, ...passwordResetEmail(language, this.escapeHtml(name), resetUrl) });
   }
 
   async sendListingLiveEmail(email: string, name: string, carTitle: string, carId: string): Promise<boolean> {

@@ -243,6 +243,10 @@ type Conversation {
 }
 
 input CreateCarImageInput {
+  """
+  Put the CarMarket365 logo on this uploaded photo. For the mobile app; the website does it before uploading.
+  """
+  addWatermark: Boolean! = false
   caption: String
   carId: String!
   fileName: String

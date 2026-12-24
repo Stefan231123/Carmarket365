@@ -14,13 +14,16 @@ import { CarImagesResolver } from './car-images.resolver';
 import { CarViewsResolver } from './car-views.resolver';
 import { CarInquiriesResolver } from './car-inquiries.resolver';
 import { UsersModule } from '../users/users.module';
+import { S3Module } from '../common/s3/s3.module';
+import { ListingPhotoService } from './listing-photo.service';
 
 @Module({
-  imports: [TypeOrmModule.forFeature([Car, CarImage, CarView, CarInquiry, SavedCar]), UsersModule],
+  imports: [TypeOrmModule.forFeature([Car, CarImage, CarView, CarInquiry, SavedCar]), UsersModule, S3Module],
   providers: [
     CarsService,
     CarsResolver,
     CarImagesService,
+    ListingPhotoService,
     CarImagesResolver,
     CarViewsService,
     CarViewsResolver,

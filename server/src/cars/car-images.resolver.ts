@@ -2,6 +2,7 @@ import { Resolver, Query, Mutation, Args, Int } from '@nestjs/graphql';
 import { UseGuards, ForbiddenException } from '@nestjs/common';
 import { CarImage } from './car-image.entity';
 import { CarImagesService } from './car-images.service';
+import { ListingPhotoService } from './listing-photo.service';
 import { CarsService } from './cars.service';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 import { CurrentUser } from '../auth/decorators/current-user.decorator';
@@ -51,6 +52,13 @@ class CreateCarImageInput {
   @Field({ defaultValue: false })
   @IsBoolean()
   isPrimary: boolean;
+
+  @Field({
+    defaultValue: false,
+    description: 'Put the CarMarket365 logo on this uploaded photo. For the mobile app; the website does it before uploading.',
+  })
+  @IsBoolean()
+  addWatermark: boolean;
 }
 
 @InputType()
@@ -107,6 +115,7 @@ export class CarImagesResolver {
   constructor(
     private readonly carImagesService: CarImagesService,
     private readonly carsService: CarsService,
+    private readonly listingPhotoService: ListingPhotoService,
   ) {}
 
   private async validateCarOwnership(carId: string, user: User): Promise<void> {
@@ -143,6 +152,9 @@ export class CarImagesResolver {
       sortOrder: createCarImageInput.sortOrder,
       isMain: createCarImageInput.isPrimary,
     };
+    if (createCarImageInput.addWatermark) {
+      Object.assign(entityData, await this.listingPhotoService.watermark(createCarImageInput.url, user.id));
+    }
     return this.carImagesService.create(entityData);
   }
 

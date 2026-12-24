@@ -298,7 +298,7 @@ export class AuthService {
     await this.usersService.setPasswordResetToken(user.id, hashedToken, expires);
 
     // Send email with the raw token (user will present it back to verify)
-    this.emailService.sendPasswordResetEmail(user.email, user.name || '', rawToken).catch(err =>
+    this.emailService.sendPasswordResetEmail(user.email, user.name || '', rawToken, user.languagePreference).catch(err =>
       this.logger.warn(`Failed to send password reset email: ${err.message}`),
     );
 
