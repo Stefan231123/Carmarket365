@@ -54,6 +54,26 @@ describe('Private user and listing data', () => {
     expect(res.body.data.getCarById.seller.email).toBeNull();
   });
 
+  it('exports only data that belongs to the person asking', async () => {
+    const seller = await registerUser(t);
+    const buyer = await registerUser(t);
+    const car = await createCar(t, seller.token, { contactEmail: 'export-seller@test.example' });
+    const own = await createCar(t, buyer.token, { contactEmail: 'export-own@test.example' });
+    await t.gql(`mutation S($id: String!) { saveCar(carId: $id) { id } }`, { token: buyer.token, variables: { id: car.id } });
+
+    const res = await t.gql(`query { exportMyData }`, { token: buyer.token });
+    expect(res.body.errors).toBeUndefined();
+    const data = res.body.data.exportMyData;
+    expect(data.profile.email).toBe(buyer.email);
+    expect(data.listings).toEqual([expect.objectContaining({ id: own.id, contactEmail: 'export-own@test.example' })]);
+    expect(data.savedCars).toEqual([expect.objectContaining({ carId: car.id })]);
+
+    const text = JSON.stringify(data);
+    expect(text).not.toContain(seller.email);
+    expect(text).not.toContain('export-seller@test.example');
+    expect(text).not.toMatch(/password|\$2[aby]\$/i);
+  });
+
   it('shows the owner their own data, including right after signing in', async () => {
     const seller = await registerUser(t);
     const car = await createCar(t, seller.token, { contactEmail: 'mine@test.example' });
