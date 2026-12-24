@@ -90,7 +90,7 @@ export function ProtectedRoute({ children, requiredRole, allowedRoles }: Protect
           <h1 className="text-2xl font-bold text-foreground mb-2">{t('auth.accessDenied.title')}</h1>
           <p className="text-gray-600">{t('auth.accessDenied.insufficientPermissions')}</p>
           <p className="text-sm text-gray-500 mt-2">
-            Redirecting to your dashboard...
+            {t('auth.accessDenied.redirectingToDashboard')}
           </p>
         </div>
       </div>

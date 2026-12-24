@@ -27,6 +27,9 @@ import { POPULAR_MAKE_NAMES, POPULAR_MOTORCYCLE_MAKES, POPULAR_TRUCK_MAKES } fro
 import { useFavorites } from "@/hooks/useFavorites";
 import { ContactCarModal } from "@/components/ContactCarModal";
 import { useTranslation } from "@/hooks/useTranslation";
+import { useLocationName } from '@/hooks/useLocationName';
+import { resolveLocation } from '@shared/locations';
+import { matchesKeywords } from '@/lib/car-search';
 import { VehicleSpecTranslator } from '@/utils/vehicleSpecTranslations';
 import { SEO } from "@/components/SEO";
 
@@ -85,6 +88,7 @@ interface CarFilterParams {
 
 export default function BrowseCars() {
   const { t } = useTranslation();
+  const locationName = useLocationName();
   const specs = useMemo(() => new VehicleSpecTranslator(t), [t]);
   const navigate = useNavigate();
   const location = useLocation();
@@ -246,7 +250,7 @@ export default function BrowseCars() {
     }
 
     if (locationFilter) {
-      apiFilters.location = locationFilter;
+      apiFilters.location = resolveLocation(locationFilter);
     }
 
     if (fuelTypeFilter) {
@@ -269,7 +273,8 @@ export default function BrowseCars() {
   }, [makeFilter, modelFilter, priceFromFilter, priceToFilter, yearFromFilter, mileageFilter, locationFilter, fuelTypeFilter, transmissionFilter, carriedFilters]);
 
   // Fetch cars and makes from API
-  const { cars, isLoading, error, refetch } = useCars(filters);
+  const { cars: allCars, isLoading, error, refetch } = useCars(filters);
+  const cars = useMemo(() => allCars.filter((car) => matchesKeywords(car, searchQuery)), [allCars, searchQuery]);
   const { makes: rawMakes, isLoading: makesLoading } = useCarMakes();
   const isMotorbikeFilter = vehicleTypeFilter === 'motorbikes' || vehicleTypeFilter === 'MOTORCYCLE';
   const isTruckFilter = vehicleTypeFilter === 'trucks' || vehicleTypeFilter === 'TRUCK';
@@ -302,6 +307,9 @@ export default function BrowseCars() {
       model: car.model,
       year: car.year,
       price: car.price,
+      mileage: car.mileage,
+      fuelType: car.fuelType,
+      location: car.location,
       image: imageUrls[0] || '',
       images: imageUrls,
     });
@@ -694,7 +702,7 @@ placeholder={t('browseCars.filters.anyLocation')}
                               </div>
                               <div className="flex items-center gap-2">
                                 <MapPin className="h-4 w-4 text-red-600" />
-<span>{car.location || t('browseCars.filters.anyLocation')}</span>
+<span>{locationName(car.location) || t('browseCars.filters.anyLocation')}</span>
                               </div>
                             </div>
                           </div>

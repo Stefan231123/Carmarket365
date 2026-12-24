@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useParams, Link, useNavigate } from "react-router-dom";
 import { useQuery } from "@apollo/client/react";
 import { useTranslation } from "@/hooks/useTranslation";
+import { useLocationName } from '@/hooks/useLocationName';
 import { SEO } from "@/components/SEO";
 import { useFavorites } from "@/hooks/useFavorites";
 import { useCar } from "@/hooks/useCars";
@@ -50,6 +51,7 @@ export default function CarDetail() {
   const { id } = useParams();
   const navigate = useNavigate();
   const { t, currentLanguage } = useTranslation();
+  const locationName = useLocationName();
   const equipLang: EquipmentLang = (['en', 'mk', 'sq'].includes(currentLanguage) ? currentLanguage : 'en') as EquipmentLang;
   const { car, isLoading, error } = useCar(id || '');
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
@@ -169,7 +171,7 @@ export default function CarDetail() {
       NEW: t('sell.conditions.new'),
       CERTIFIED: t('sell.conditions.excellent'),
       USED: t('sell.conditions.good'),
-      DAMAGED: t('sell.conditions.fair'),
+      DAMAGED: t('sell.conditions.damaged'),
     };
     return map[value] || value;
   };
@@ -293,6 +295,9 @@ export default function CarDetail() {
       model: carData.model,
       year: carData.year,
       price: carData.price,
+      mileage: car.mileage,
+      fuelType: car.fuelType,
+      location: car.location,
       image: imageUrls[0] || '',
       images: imageUrls,
     });
@@ -581,7 +586,7 @@ export default function CarDetail() {
                     </CardTitle>
                     <CardDescription className="flex items-center gap-1.5 mt-1.5 text-sm text-foreground/80 font-medium">
                       <MapPin className="h-4 w-4 text-primary" />
-                      {carData.location}
+                      {locationName(carData.location)}
                     </CardDescription>
                   </div>
                   <Button variant="ghost" size="icon" onClick={handleFavoriteClick} aria-label={t('carDetail.saveCar')} className="rounded-full h-10 w-10 flex-shrink-0 transition-colors -mt-1 -mr-2">
@@ -744,7 +749,7 @@ export default function CarDetail() {
                       <MapPin className="h-4 w-4 text-muted-foreground mt-0.5" />
                       <div className="text-sm">
                         {dealerAddress && <div>{dealerAddress}</div>}
-                        {dealerCity && <div>{dealerCity}</div>}
+                        {dealerCity && <div>{locationName(dealerCity)}</div>}
                       </div>
                     </div>
                   )}
@@ -769,9 +774,9 @@ export default function CarDetail() {
       {sellerOtherCars.length > 0 && (
         <div className="border-t border-zinc-100 bg-white">
           <div className="container mx-auto px-4 py-8">
-            <div className="flex items-center justify-between mb-6">
+            <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 mb-6">
               <h2 className="text-xl font-semibold">{t('carDetail.moreFromSeller')}</h2>
-              <Button variant="ghost" onClick={handleViewDealerCars} className="text-sm text-muted-foreground hover:text-foreground">
+              <Button variant="ghost" onClick={handleViewDealerCars} className="h-auto max-w-full whitespace-normal px-0 text-left text-sm sm:px-4 text-muted-foreground hover:text-foreground">
                 {t('carDetail.actions.viewAllDealerCars')} →
               </Button>
             </div>

@@ -1,3 +1,4 @@
+import { describeServerError } from '@/lib/server-error';
 import React, { useState } from 'react';
 import { ArrowLeft, Car, Bike, Truck, Upload, Euro, Camera, Check, User, AlertCircle } from 'lucide-react';
 import { Button } from '../components/ui/button';
@@ -16,6 +17,8 @@ import { apiClient } from '@shared/api-client';
 import { uploadImage } from '../lib/image-upload';
 import { CAR_MAKES_SORTED, POPULAR_MAKE_NAMES, getModelsForMake, MOTORCYCLE_MAKES_SORTED, POPULAR_MOTORCYCLE_MAKES, getMotorcycleModelsForMake, TRUCK_MAKES_SORTED, POPULAR_TRUCK_MAKES, getTruckModelsForMake } from '@shared/car-data';
 import { useCountry } from '../contexts/CountryContext';
+import { useSafeAuth } from '@/contexts/AuthContextSafe';
+import { resolveLocation } from '@shared/locations';
 
 type ExpressVehicleType = 'car' | 'motorbike' | 'truck';
 
@@ -42,6 +45,7 @@ interface CarData {
 export default function ExpressSell() {
   const navigate = useNavigate();
   const { t } = useTranslation();
+  const { user } = useSafeAuth();
   const { country } = useCountry();
   const [currentStep, setCurrentStep] = useState(1);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -110,11 +114,10 @@ export default function ExpressSell() {
 
   const mapCondition = (cond: string): string => {
     const map: Record<string, string> = {
+      new: 'NEW',
       excellent: 'CERTIFIED',
-      'very-good': 'USED',
       good: 'USED',
-      fair: 'DAMAGED',
-      'needs-work': 'DAMAGED',
+      damaged: 'DAMAGED',
     };
     return map[cond] || 'USED';
   };
@@ -145,6 +148,19 @@ export default function ExpressSell() {
       setIsSubmitting(false);
       return;
     }
+    // Without this, empty choices were saved as petrol, manual and the current year
+    const missing = [
+      !carData.year && t('sell.fields.year'),
+      !carData.fuel && t('sell.fields.fuelType'),
+      !carData.transmission && t('sell.fields.transmission'),
+      !carData.condition && t('sell.fields.condition'),
+      !carData.contact.phone.trim() && t('sell.fields.phoneNumber'),
+    ].filter(Boolean);
+    if (missing.length > 0) {
+      setSubmitError(t('sell.validation.missingFields', { fields: missing.join(', ') }));
+      setIsSubmitting(false);
+      return;
+    }
 
     try {
       const input = {
@@ -158,8 +174,8 @@ export default function ExpressSell() {
         transmission: mapTransmission(carData.transmission),
         condition: mapCondition(carData.condition),
         description: carData.description || undefined,
-        location: carData.location,
-        city: carData.location,
+        location: resolveLocation(carData.location),
+        city: resolveLocation(carData.location),
         countryCode: country?.code || 'global',
         contactPhone: carData.contact.phone || undefined,
         contactEmail: carData.contact.email || undefined,
@@ -218,14 +234,14 @@ export default function ExpressSell() {
       });
 
       if (failedImages.length > 0) {
-        setSubmitError(`Listing created! Image upload failed: ${imageErrors.join('; ')}`);
+        setSubmitError(t('sell.photosFailedToUpload', { count: failedImages.length, errors: imageErrors.join('; ') }));
       } else if (carData.images.length > 0 && imagesToUpload.length === 0) {
-        setSubmitError('Listing created, but images could not be processed. Please add images from your dashboard.');
+        setSubmitError(t('sell.photosNotProcessed'));
       } else {
-        navigate('/private-dashboard');
+        navigate(user?.role === 'DEALER' ? '/dealer-dashboard' : '/private-dashboard');
       }
     } catch (error) {
-      setSubmitError(error instanceof Error ? error.message : 'Failed to create listing');
+      setSubmitError(describeServerError(error, t, 'sell.createFailed'));
     } finally {
       setIsSubmitting(false);
       setUploadProgress('');
@@ -379,11 +395,10 @@ export default function ExpressSell() {
                     <SelectValue placeholder={t('finalFixes.expressSell.conditionPlaceholder')} />
                   </SelectTrigger>
                   <SelectContent>
+                    <SelectItem value="new">{t('sell.conditions.new')}</SelectItem>
                     <SelectItem value="excellent">{t('sell.conditions.excellent')}</SelectItem>
-                    <SelectItem value="very-good">{t('sell.conditions.veryGood')}</SelectItem>
                     <SelectItem value="good">{t('sell.conditions.good')}</SelectItem>
-                    <SelectItem value="fair">{t('sell.conditions.fair')}</SelectItem>
-                    <SelectItem value="needs-work">{t('sell.conditions.needsWork')}</SelectItem>
+                    <SelectItem value="damaged">{t('sell.conditions.damaged')}</SelectItem>
                   </SelectContent>
                 </Select>
               </div>

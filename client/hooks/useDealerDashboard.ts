@@ -36,7 +36,7 @@ function useApiQuery<T>(fetcher: () => Promise<T>, deps: any[] = []) {
 }
 
 // Hook for getting dealer's listings
-export const useDealerListings = (_status?: string, _searchTerm?: string) => {
+export const useDealerListings = () => {
   return useApiQuery<{ getDealerListings: CarListing[] }>(async () => {
     // getAllListings is an admin-only query -- a dealer calling it gets a
     // GraphQL authorization error that the client swallows into an empty
@@ -58,7 +58,7 @@ export const useDealerListings = (_status?: string, _searchTerm?: string) => {
       carModel: { id: '', name: l.model || '' },
     }));
     return { getDealerListings: mapped };
-  }, [_status, _searchTerm]);
+  });
 };
 
 // Hook for getting dealer dashboard stats — derived from the dealer's own

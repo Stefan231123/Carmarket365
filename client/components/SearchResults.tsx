@@ -165,7 +165,7 @@ export function SearchResults({
             <span className="text-lg font-semibold text-foreground">
               {searchResults ? (
                 <>
-                  {(searchResults.totalCount ?? 0).toLocaleString()} {' '}
+                  {(searchResults.totalCount ?? 0).toLocaleString('de-DE')} {' '}
                   {searchResults.totalCount === 1 
                     ? t('advancedSearch.carFound', 'car found')
                     : t('advancedSearch.carsFound', 'cars found')

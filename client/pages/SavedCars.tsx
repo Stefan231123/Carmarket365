@@ -1,3 +1,4 @@
+import { formatDate } from "@/lib/format-date";
 import { useState, useMemo } from "react";
 import { useQuery } from "@apollo/client/react";
 import { Card, CardContent } from "@/components/ui/card";
@@ -209,7 +210,7 @@ export default function SavedCars() {
                     {car.year} {car.make} {car.model}
                   </h3>
                   <p className="text-2xl font-bold text-primary mb-3">
-                    €{car.price.toLocaleString()}
+                    €{car.price.toLocaleString('de-DE')}
                   </p>
 
                   <div className="flex items-center gap-4 text-sm text-muted-foreground mb-3">
@@ -221,7 +222,7 @@ export default function SavedCars() {
 
                   <div className="flex justify-between items-center text-sm mb-3">
                     <span className="text-muted-foreground">
-                      {getSavedCarsText('savedDate', 'Saved on')} {new Date(car.dateAdded).toLocaleDateString()}
+                      {getSavedCarsText('savedDate', 'Saved on')} {formatDate(car.dateAdded, currentLanguage)}
                     </span>
                   </div>
 

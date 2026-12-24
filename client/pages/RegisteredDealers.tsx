@@ -5,12 +5,14 @@ import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { ImageWithFallback } from '@/components/ImageWithFallback';
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "@/hooks/useTranslation";
+import { useLocationName } from "@/hooks/useLocationName";
 import { SEO } from "@/components/SEO";
 import { apiClient } from "@shared/api-client";
 
 export default function RegisteredDealers() {
   const navigate = useNavigate();
   const { t } = useTranslation();
+  const locationName = useLocationName();
   const [dealers, setDealers] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
   const [hasError, setHasError] = useState(false);
@@ -99,7 +101,7 @@ export default function RegisteredDealers() {
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {dealers.map((dealer) => {
                 const displayName = dealer.dealerName || `${dealer.firstName || ''} ${dealer.lastName || ''}`.trim();
-                const location = [dealer.dealerCity, dealer.dealerCountry].filter(Boolean).join(', ');
+                const location = [locationName(dealer.dealerCity), dealer.dealerCountry].filter(Boolean).join(', ');
                 const phone = dealer.dealerPhoneNumber;
                 const verifiedYear = new Date(dealer.createdAt).getFullYear();
 

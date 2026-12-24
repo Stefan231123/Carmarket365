@@ -4,6 +4,7 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { FilterCarsInput } from '../lib/graphql/operations';
 import { useTranslation } from '../hooks/useTranslation';
+import { useLocationName } from '@/hooks/useLocationName';
 import { getEquipmentLabel, type EquipmentLang } from '@shared/equipmentOptions';
 
 interface FilterChipsProps {
@@ -24,6 +25,7 @@ interface FilterChip {
 
 export function FilterChips({ filters, onRemoveFilter, onClearAll, className = '', optionLabel }: FilterChipsProps) {
   const { t, currentLanguage } = useTranslation();
+  const locationName = useLocationName();
   const equipLang: EquipmentLang = (['en', 'mk', 'sq'].includes(currentLanguage) ? currentLanguage : 'en') as EquipmentLang;
 
   // Convert filters to chip data
@@ -82,7 +84,7 @@ export function FilterChips({ filters, onRemoveFilter, onClearAll, className = '
     if (filters.priceMin && filters.priceMin > 0) {
       chips.push({
         key: 'priceMin',
-        label: `${t('advancedSearch.priceFrom')}: €${filters.priceMin.toLocaleString()}`,
+        label: `${t('advancedSearch.priceFrom')}: €${filters.priceMin.toLocaleString('de-DE')}`,
         removable: true
       });
     }
@@ -90,7 +92,7 @@ export function FilterChips({ filters, onRemoveFilter, onClearAll, className = '
     if (filters.priceMax && filters.priceMax < 200000) {
       chips.push({
         key: 'priceMax',
-        label: `${t('advancedSearch.priceTo')}: €${filters.priceMax.toLocaleString()}`,
+        label: `${t('advancedSearch.priceTo')}: €${filters.priceMax.toLocaleString('de-DE')}`,
         removable: true
       });
     }
@@ -161,7 +163,7 @@ export function FilterChips({ filters, onRemoveFilter, onClearAll, className = '
     if (filters.cityZipCode) {
       chips.push({
         key: 'cityZipCode',
-        label: `${t('advancedSearch.location')}: ${filters.cityZipCode}`,
+        label: `${t('advancedSearch.location')}: ${locationName(filters.cityZipCode)}`,
         removable: true
       });
     }

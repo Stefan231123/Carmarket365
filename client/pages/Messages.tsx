@@ -1,3 +1,4 @@
+import { formatMessageTime } from "@/lib/format-date";
 import { useState, useEffect, useRef, useCallback } from "react";
 import { useSearchParams, useNavigate } from "react-router-dom";
 import { apiClient } from "@shared/api-client";
@@ -49,18 +50,9 @@ function initials(p?: Participant): string {
   return n.split(/\s+/).map((s) => s[0]).slice(0, 2).join("").toUpperCase();
 }
 
-function timeLabel(iso: string): string {
-  const d = new Date(iso);
-  const now = new Date();
-  const sameDay = d.toDateString() === now.toDateString();
-  return sameDay
-    ? d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
-    : d.toLocaleDateString([], { day: "2-digit", month: "short" });
-}
-
 export default function Messages() {
   const { user } = useSafeAuth();
-  const { t } = useTranslation();
+  const { t, currentLanguage } = useTranslation();
   const navigate = useNavigate();
   const [params, setParams] = useSearchParams();
   const [conversations, setConversations] = useState<Conversation[]>([]);
@@ -194,7 +186,7 @@ export default function Messages() {
                       <div className="min-w-0 flex-1">
                         <div className="flex items-center justify-between gap-2">
                           <span className="font-medium truncate">{o.name || t("messenger.user")}</span>
-                          <span className="text-xs text-muted-foreground shrink-0">{timeLabel(c.lastMessageAt)}</span>
+                          <span className="text-xs text-muted-foreground shrink-0">{formatMessageTime(c.lastMessageAt, currentLanguage)}</span>
                         </div>
                         <div className="flex items-center justify-between gap-2">
                           <span className="text-sm text-muted-foreground truncate">
@@ -265,7 +257,7 @@ export default function Messages() {
                             >
                               <p className="whitespace-pre-wrap break-words text-sm">{m.content}</p>
                               <span className={`block text-[10px] mt-1 ${mine ? "text-white/90" : "text-muted-foreground"}`}>
-                                {timeLabel(m.createdAt)}
+                                {formatMessageTime(m.createdAt, currentLanguage)}
                               </span>
                             </div>
                           </div>

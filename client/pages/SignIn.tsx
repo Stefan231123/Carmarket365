@@ -1,3 +1,4 @@
+import { describeServerError } from '@/lib/server-error';
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -150,7 +151,7 @@ export default function SignIn() {
               <Alert variant="destructive">
                 <AlertCircle className="h-4 w-4" />
                 <AlertDescription>
-                  {error}
+                  {describeServerError(new Error(error), t)}
                 </AlertDescription>
               </Alert>
             )}

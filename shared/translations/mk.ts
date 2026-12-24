@@ -633,6 +633,18 @@ export const mkTranslations: TranslationStrings = {
     clearFilters: 'Исчисти филтри'
   },
 
+  serverErrors: {
+    invalidCredentials: 'Погрешна е-пошта или лозинка.',
+    tooManyAttempts: 'Премногу обиди. Почекај малку и обиди се повторно.',
+    accountSuspended: 'Оваа сметка е суспендирана. Пиши ни на info@carmarket365.com.',
+    emailExists: 'Веќе постои сметка со оваа е-пошта. Најави се или побарај нова лозинка.',
+    resetLinkExpired: 'Линкот за нова лозинка е искористен или истечен. Побарај нов.',
+    wrongCurrentPassword: 'Сегашната лозинка не е точна.',
+    captcha: 'Безбедносната проверка не успеа. Освежи ја страницата и обиди се повторно.',
+    signInAgain: 'Најави се повторно за да продолжиш.',
+    offline: 'Нема врска со серверот. Провери го интернетот и обиди се повторно.',
+    unknown: 'Нешто тргна наопаку. Обиди се повторно.',
+  },
   auth: {
     showPassword: 'Прикажи лозинка',
     hidePassword: 'Скриј лозинка',
@@ -740,12 +752,15 @@ export const mkTranslations: TranslationStrings = {
 
     // Social login
     socialLogin: {
+      agree: 'Со продолжување ги прифаќате:',
       errorTitle: 'Грешка при најава со Google',
       tipConnection: 'Проверете ја интернет-врската',
       tipAdBlock: 'Исклучете ги блокаторите на реклами за оваа страница',
       tipRefresh: 'Обидете се да ја освежите страницата',
       signingIn: 'Најавување...',
       google: {
+        title: 'Најава со Google',
+        subtitle: 'Продолжете со вашиот Google профил на CarMarket365',
         description: 'Користете го вашиот Google профил за брзо најавување или создавање нов профил.'
       },
       facebook: {
@@ -836,7 +851,7 @@ export const mkTranslations: TranslationStrings = {
     passwordRequired: 'Лозинката е задолжителна',
     confirmPasswordRequired: 'Ве молиме потврдете ја лозинката',
     validEmailRequired: 'Ве молиме внесете валидна е-пошта адреса',
-    validVatNumber: 'Ве молиме внесете валиден ДДВ број (нпр. MK1234567890123)',
+    validVatNumber: 'Ве молиме внесете валиден даночен број (нпр. MK1234567890123 или K12345678A)',
     passwordMinEightChars: 'Лозинката мора да содржи најмалку 8 знаци',
     acceptTermsRequired: 'Морате да ги прифатите условите и одредбите',
     acceptPrivacyRequired: 'Морате да ја прифатите политиката за приватност',
@@ -1084,6 +1099,7 @@ export const mkTranslations: TranslationStrings = {
 
     // Conditions
     conditions: {
+      damaged: 'Оштетена',
       new: 'Нова',
       likeNew: 'Како нова',
       excellent: 'Одлична',
@@ -1191,6 +1207,7 @@ export const mkTranslations: TranslationStrings = {
 
     // Validation errors on the sell / express-sell forms
     validation: {
+      missingFields: 'Пополнете ги и овие полиња: {fields}',
       makeModelRequired: 'Марката и моделот се задолжителни',
       priceRequired: 'Внесете важечка цена',
       mileageRequired: 'Внесете важечка километража',
@@ -2854,6 +2871,7 @@ export const mkTranslations: TranslationStrings = {
 
     // User Management tab
     userManagement: {
+      confirmSuspend: 'Да се суспендира корисникот? Веднаш губи пристап до сметката.',
       title: 'User Management',
       description: 'View and manage all platform users',
       searchPlaceholder: 'Search by email or name...',
@@ -3102,6 +3120,16 @@ export const mkTranslations: TranslationStrings = {
   // Продај возило
   // Private Dashboard
   privateDashboard: {
+    markSold: 'Означи како продаден',
+    markActive: 'Врати го огласот',
+    confirmMarkSold: 'Да се означи возилото како продадено? Огласот повеќе нема да се прикажува во пребарувањето.',
+    updateListingFailed: 'Огласот не се ажурираше. Обидете се повторно.',
+    serviceEmailsNote: 'Известувањата за барања, пораки и пониски цени на зачуваните возила секогаш се праќаат по е-пошта.',
+    marketingEmails: 'Новости и понуди',
+    marketingEmailsDescription: 'Добивајте новости и понуди од CarMarket365 по е-пошта. Можете да се одјавите во секое време.',
+    preferencesFailed: 'Поставката не се зачува. Обидете се повторно.',
+    analyticsNote: 'Изберете дали дозволувате аналитички колачиња.',
+    deleteListingFailed: 'Огласот не се избриша. Обидете се повторно.',
     title: 'Мој контролен панел',
     subtitle: 'Управувај со твоите огласи за возила и корисничка сметка',
     welcome: 'Добредојде',
@@ -3235,6 +3263,11 @@ export const mkTranslations: TranslationStrings = {
   },
 
   savedCars: {
+    savedLocally: {
+      title: 'Зачувано на овој уред',
+      description: 'Најавете се за да ги имате зачуваните автомобили на сите уреди.',
+      signIn: 'Најави се',
+    },
     title: 'Зачувани автомобили',
     subtitle: 'Управувај со твоите омилени автомобили и листата на желби',
     filterBySavedDate: 'Филтрирај по датум на зачувување',

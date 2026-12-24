@@ -1,11 +1,10 @@
+import { describeServerError } from '@/lib/server-error';
 import React, { useState } from 'react';
 import { useGoogleReCaptcha } from 'react-google-recaptcha-v3';
 import { ArrowLeft, Building2, User, MapPin, Eye, EyeOff, FileText, Shield, Loader2 } from 'lucide-react';
 import { Button } from '../components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '../components/ui/card';
 import { Input } from '../components/ui/input';
-import { Textarea } from '../components/ui/textarea';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../components/ui/select';
 import { Checkbox } from '../components/ui/checkbox';
 import { Alert, AlertDescription } from '../components/ui/alert';
 import { useNavigate } from 'react-router-dom';
@@ -14,20 +13,16 @@ import { useSafeAuth } from '../contexts/AuthContextSafe';
 import { trackEvent } from '../components/Analytics';
 import apolloClient from '../lib/apollo-client';
 import { UPDATE_MARKETING_PREFERENCES } from '../lib/graphql/operations';
+import { isValidDealerTaxNumber, normalizeTaxNumber } from '../lib/dealer-tax-number';
 
 interface DealerFormData {
   // Business Information
   businessName: string;
-  businessType: string;
   vatNumber: string;
-  taxId: string;
-  yearEstablished: string;
-  businessDescription: string;
   
   // Contact Person
   firstName: string;
   lastName: string;
-  position: string;
   email: string;
   phone: string;
   
@@ -61,16 +56,11 @@ export default function DealerSignUp({ onBackToSignIn, onSignUpSuccess }: Dealer
   const [formData, setFormData] = useState<DealerFormData>({
     // Business Information
     businessName: '',
-    businessType: '',
     vatNumber: '',
-    taxId: '',
-    yearEstablished: '',
-    businessDescription: '',
     
     // Contact Person
     firstName: '',
     lastName: '',
-    position: '',
     email: '',
     phone: '',
     
@@ -103,7 +93,6 @@ export default function DealerSignUp({ onBackToSignIn, onSignUpSuccess }: Dealer
 
     // Required field validation
     if (!formData.businessName) newErrors.businessName = t('auth.businessNameRequired');
-    if (!formData.businessType) newErrors.businessType = t('auth.businessTypeRequired');
     if (!formData.vatNumber) newErrors.vatNumber = t('auth.vatNumberRequired');
     if (!formData.firstName) newErrors.firstName = t('auth.firstNameRequired');
     if (!formData.lastName) newErrors.lastName = t('auth.lastNameRequired');
@@ -120,8 +109,8 @@ export default function DealerSignUp({ onBackToSignIn, onSignUpSuccess }: Dealer
       newErrors.email = t('auth.validEmailRequired');
     }
 
-    // VAT number validation (basic format check)
-    if (formData.vatNumber && !/^[A-Z]{2}[0-9A-Z]{2,12}$/.test(formData.vatNumber)) {
+    // Tax number validation
+    if (formData.vatNumber && !isValidDealerTaxNumber(formData.vatNumber)) {
       newErrors.vatNumber = t('auth.validVatNumber');
     }
 
@@ -168,9 +157,10 @@ export default function DealerSignUp({ onBackToSignIn, onSignUpSuccess }: Dealer
         dealerAddress: fullAddress,
         dealerCity: formData.city,
         dealerPhoneNumber: formData.phone,
+        dealerBusinessNumber: normalizeTaxNumber(formData.vatNumber),
       }, captchaToken);
 
-      // The optional newsletter box used to be ignored; record the choice on the new account.
+      // Accounts start opted out; record the choice when the box is ticked.
       if (formData.marketingAccepted) {
         await apolloClient
           .mutate({ mutation: UPDATE_MARKETING_PREFERENCES, variables: { marketingEmails: true, smsNotifications: false } })
@@ -180,7 +170,7 @@ export default function DealerSignUp({ onBackToSignIn, onSignUpSuccess }: Dealer
       trackEvent('sign_up', { method: 'email_dealer' });
       navigate('/dealer-dashboard');
     } catch (err) {
-      setSubmitError(err instanceof Error ? err.message : t('auth.registrationFailed'));
+      setSubmitError(describeServerError(err, t, 'auth.registrationFailed'));
     } finally {
       setIsLoading(false);
     }
@@ -244,28 +234,6 @@ export default function DealerSignUp({ onBackToSignIn, onSignUpSuccess }: Dealer
                     )}
                   </div>
                   <div>
-                    <label className="block text-sm mb-2 text-muted-foreground">{t('auth.businessType')} *</label>
-                    <Select onValueChange={(value) => updateFormData('businessType', value)}>
-                      <SelectTrigger className="h-12 bg-zinc-100 rounded-full border-none focus-visible:ring-0">
-                        <SelectValue placeholder={t('auth.selectBusinessType')} />
-                      </SelectTrigger>
-                      <SelectContent>
-                        <SelectItem value="dealership">{t('auth.carDealership')}</SelectItem>
-                        <SelectItem value="used-car-lot">{t('auth.usedCarLot')}</SelectItem>
-                        <SelectItem value="auto-trader">{t('auth.autoTrader')}</SelectItem>
-                        <SelectItem value="broker">{t('auth.carBroker')}</SelectItem>
-                        <SelectItem value="rental">{t('auth.rentalCompany')}</SelectItem>
-                        <SelectItem value="other">{t('auth.other')}</SelectItem>
-                      </SelectContent>
-                    </Select>
-                    {errors.businessType && (
-                      <p className="text-sm text-destructive mt-1">{errors.businessType}</p>
-                    )}
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <div>
                     <label className="block text-sm mb-2 text-muted-foreground">{t('auth.vatNumber')} *</label>
                     <Input
                       placeholder={t('auth.vatNumberPlaceholder')}
@@ -277,47 +245,6 @@ export default function DealerSignUp({ onBackToSignIn, onSignUpSuccess }: Dealer
                       <p className="text-sm text-destructive mt-1">{errors.vatNumber}</p>
                     )}
                   </div>
-                  <div>
-                    <label className="block text-sm mb-2 text-muted-foreground">{t('auth.taxId')}</label>
-                    <Input
-                      placeholder={t('auth.optional')}
-                      value={formData.taxId}
-                      onChange={(e) => updateFormData('taxId', e.target.value)}
-                      className="h-12 bg-zinc-100 rounded-full border-none focus-visible:ring-0"
-                    />
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <div>
-                    <label className="block text-sm mb-2 text-muted-foreground">{t('auth.yearEstablished')}</label>
-                    <Select onValueChange={(value) => updateFormData('yearEstablished', value)}>
-                      <SelectTrigger className="h-12 bg-zinc-100 rounded-full border-none focus-visible:ring-0">
-                        <SelectValue placeholder={t('auth.selectYear')} />
-                      </SelectTrigger>
-                      <SelectContent>
-                        {Array.from({ length: 50 }, (_, i) => {
-                          const year = new Date().getFullYear() - i;
-                          return (
-                            <SelectItem key={year} value={year.toString()}>
-                              {year}
-                            </SelectItem>
-                          );
-                        })}
-                      </SelectContent>
-                    </Select>
-                  </div>
-                </div>
-
-                <div>
-                  <label className="block text-sm mb-2 text-muted-foreground">{t('auth.businessDescription')}</label>
-                  <Textarea
-                    placeholder={t('auth.businessDescriptionPlaceholder')}
-                    rows={3}
-                    value={formData.businessDescription}
-                    onChange={(e) => updateFormData('businessDescription', e.target.value)}
-                    className="bg-zinc-100 rounded-2xl border-none focus-visible:ring-0"
-                  />
                 </div>
               </CardContent>
             </Card>
@@ -362,15 +289,6 @@ export default function DealerSignUp({ onBackToSignIn, onSignUpSuccess }: Dealer
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <div>
-                    <label className="block text-sm mb-2 text-muted-foreground">{t('auth.position')}</label>
-                    <Input
-                      placeholder={t('auth.positionPlaceholder')}
-                      value={formData.position}
-                      onChange={(e) => updateFormData('position', e.target.value)}
-                      className="h-12 bg-zinc-100 rounded-full border-none focus-visible:ring-0"
-                    />
-                  </div>
                   <div>
                     <label className="block text-sm mb-2 text-muted-foreground">{t('auth.phoneNumber')} *</label>
                     <Input

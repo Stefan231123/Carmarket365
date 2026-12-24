@@ -49,6 +49,7 @@ type Car {
   drivetrain: DrivetrainType
   emissionClass: String
   engineSize: Int
+  expiresAt: DateTime
   favoriteCount: Int!
   featuredUntil: DateTime
   features: [String!]!
@@ -693,6 +694,7 @@ input RecordCarViewInput {
 
 input RegisterInput {
   dealerAddress: String
+  dealerBusinessNumber: String
   dealerCity: String
   dealerName: String
   dealerPhoneNumber: String

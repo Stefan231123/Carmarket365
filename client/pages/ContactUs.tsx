@@ -1,3 +1,4 @@
+import { describeServerError } from '@/lib/server-error';
 import { useState } from "react";
 import { useGoogleReCaptcha } from "react-google-recaptcha-v3";
 import { apiClient } from "@shared/api-client";
@@ -48,7 +49,7 @@ export default function ContactUs() {
       }, captchaToken);
       setIsSubmitted(true);
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Failed to send message');
+      setError(describeServerError(err, t));
     } finally {
       setIsLoading(false);
     }
@@ -256,7 +257,7 @@ export default function ContactUs() {
                     </div>
 
                     {error && (
-                      <div className="bg-red-50 border border-red-200 rounded-lg p-3 text-sm text-red-700">
+                      <div role="alert" className="bg-red-50 border border-red-200 rounded-lg p-3 text-sm text-red-700">
                         {error}
                       </div>
                     )}
@@ -285,18 +286,6 @@ export default function ContactUs() {
               </CardHeader>
               <CardContent>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <Button variant="outline" className="h-auto p-4 justify-start rounded-2xl">
-                    <div className="text-left">
-                      <div className="font-medium">{t('contact.quickHelp.options.buyingGuide.title')}</div>
-                      <div className="text-sm text-muted-foreground">{t('contact.quickHelp.options.buyingGuide.description')}</div>
-                    </div>
-                  </Button>
-                  <Button variant="outline" className="h-auto p-4 justify-start rounded-2xl">
-                    <div className="text-left">
-                      <div className="font-medium">{t('contact.quickHelp.options.sellingGuide.title')}</div>
-                      <div className="text-sm text-muted-foreground">{t('contact.quickHelp.options.sellingGuide.description')}</div>
-                    </div>
-                  </Button>
                   <Button variant="outline" className="h-auto p-4 justify-start rounded-2xl" onClick={() => navigate('/faq')}>
                     <div className="text-left">
                       <div className="font-medium">{t('contact.quickHelp.options.faq.title')}</div>

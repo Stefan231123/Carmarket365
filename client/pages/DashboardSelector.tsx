@@ -204,7 +204,7 @@ export default function DashboardSelector() {
           <Card className="text-center border-zinc-200 rounded-2xl">
             <CardContent className="p-4">
               <div className="text-2xl font-bold text-foreground">
-                {isLoading ? '...' : (adminStats.totalUsers || 2847).toLocaleString()}
+                {isLoading ? '...' : (adminStats.totalUsers || 0).toLocaleString()}
               </div>
               <div className="text-sm text-gray-600">Total Users</div>
             </CardContent>
@@ -212,7 +212,7 @@ export default function DashboardSelector() {
           <Card className="text-center border-zinc-200 rounded-2xl">
             <CardContent className="p-4">
               <div className="text-2xl font-bold text-foreground">
-                {isLoading ? '...' : (adminStats.activeListings || 1284).toLocaleString()}
+                {isLoading ? '...' : (adminStats.activeListings || 0).toLocaleString()}
               </div>
               <div className="text-sm text-gray-600">Active Listings</div>
             </CardContent>
@@ -220,7 +220,7 @@ export default function DashboardSelector() {
           <Card className="text-center border-zinc-200 rounded-2xl">
             <CardContent className="p-4">
               <div className="text-2xl font-bold text-foreground">
-                {isLoading ? '...' : (adminStats.totalDealers || 156).toLocaleString()}
+                {isLoading ? '...' : (adminStats.totalDealers || 0).toLocaleString()}
               </div>
               <div className="text-sm text-gray-600">Dealers</div>
             </CardContent>
@@ -228,7 +228,7 @@ export default function DashboardSelector() {
           <Card className="text-center border-zinc-200 rounded-2xl">
             <CardContent className="p-4">
               <div className="text-2xl font-bold text-foreground">
-                {isLoading ? '...' : `€${Math.floor((adminStats.totalRevenue || 89240) / 1000)}k`}
+                {isLoading ? '...' : `€${(adminStats.totalRevenue || 0).toLocaleString('de-DE')}`}
               </div>
               <div className="text-sm text-gray-600">Revenue</div>
             </CardContent>

@@ -6,6 +6,7 @@ import { Heart, Fuel, Calendar, Gauge, Search } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { useState, useEffect } from "react";
 import { useTranslation } from "@/hooks/useTranslation";
+import { useLocationName } from '@/hooks/useLocationName';
 import { useVehicleSpecTranslator } from '../utils/vehicleSpecTranslations';
 import { useFavorites } from "@/hooks/useFavorites";
 
@@ -111,6 +112,7 @@ interface LastSearchProps {
 
 export function LastSearch({ onCarClick }: LastSearchProps) {
   const { t } = useTranslation();
+  const locationName = useLocationName();
   const vehicleTranslator = useVehicleSpecTranslator(t);
   const { isFavorite, toggleFavorite } = useFavorites();
   // Show top 4 most relevant cars from last search
@@ -224,7 +226,7 @@ export function LastSearch({ onCarClick }: LastSearchProps) {
                 </div>
                 
                 <div className="text-xs text-muted-foreground mb-3">
-                  📍 {car.location}
+                  📍 {locationName(car.location)}
                 </div>
               </CardContent>
             </Card>

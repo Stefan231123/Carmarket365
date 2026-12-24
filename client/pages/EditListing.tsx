@@ -1,3 +1,4 @@
+import { describeServerError } from '@/lib/server-error';
 import React, { useState, useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
@@ -9,11 +10,12 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { ArrowLeft, Save, Loader2, AlertCircle, CheckCircle, Check, ChevronsUpDown } from "lucide-react";
 import { useTranslation } from "@/hooks/useTranslation";
+import { useLocationName } from '@/hooks/useLocationName';
 import { useCountry } from "@/contexts/CountryContext";
 import { useCar } from "@/hooks/useCars";
 import { apiClient } from "@shared/api-client";
 import { CAR_MAKES_SORTED, POPULAR_MAKE_NAMES, getModelsForMake, MOTORCYCLE_MAKES_SORTED, POPULAR_MOTORCYCLE_MAKES, getMotorcycleModelsForMake, TRUCK_MAKES_SORTED, POPULAR_TRUCK_MAKES, getTruckModelsForMake, CAR_BODY_TYPES, MOTORCYCLE_BODY_TYPES, TRUCK_BODY_TYPES, GEARS_OPTIONS, MOTORCYCLE_COOLING_TYPES, MOTORCYCLE_STARTER_TYPES, MOTORCYCLE_LICENSE_CLASSES, MOTORCYCLE_CYLINDER_TYPES } from "@shared/car-data";
-import { getLocationsForCountry } from "@shared/locations";
+import { getLocationsForCountry, locationKeywords } from "@shared/locations";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Command, CommandInput, CommandList, CommandEmpty, CommandGroup, CommandItem } from "@/components/ui/command";
 import { cn } from "@/lib/utils";
@@ -24,6 +26,7 @@ export default function EditListing() {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
   const { t } = useTranslation();
+  const locationName = useLocationName();
   const { country } = useCountry();
   const { car, isLoading: isLoadingCar, error: loadError } = useCar(id || "");
   const [locationOpen, setLocationOpen] = useState(false);
@@ -247,7 +250,7 @@ export default function EditListing() {
       setUploadProgress("");
       setTimeout(() => navigate(-1), 1500);
     } catch (error) {
-      setSubmitError(error instanceof Error ? error.message : t("sell.updateFailed"));
+      setSubmitError(describeServerError(error, t, 'sell.updateFailed'));
     } finally {
       setIsSubmitting(false);
       setUploadProgress("");
@@ -375,7 +378,7 @@ export default function EditListing() {
                         className="w-full justify-between font-normal h-11 rounded-full bg-white border-gray-200 text-foreground hover:bg-gray-50"
                       >
                         <span className={location ? "text-foreground" : "text-gray-400"}>
-                          {location || t('sell.placeholders.selectLocation')}
+                          {locationName(location) || t('sell.placeholders.selectLocation')}
                         </span>
                         <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
                       </Button>
@@ -390,6 +393,7 @@ export default function EditListing() {
                               <CommandItem
                                 key={loc.value}
                                 value={loc.value}
+                                keywords={locationKeywords(loc)}
                                 onSelect={(value) => {
                                   setLocation(value);
                                   setLocationOpen(false);
@@ -397,7 +401,7 @@ export default function EditListing() {
                                 className="bg-white hover:bg-gray-50 cursor-pointer"
                               >
                                 <Check className={cn("mr-2 h-4 w-4", location === loc.value ? "opacity-100" : "opacity-0")} />
-                                {loc.label}
+                                {locationName(loc.value)}
                               </CommandItem>
                             ))}
                           </CommandGroup>
@@ -448,7 +452,7 @@ export default function EditListing() {
                       <SelectItem value="NEW">{t("sell.conditions.new") || "New"}</SelectItem>
                       <SelectItem value="CERTIFIED">{t("sell.conditions.excellent")}</SelectItem>
                       <SelectItem value="USED">{t("sell.conditions.good")}</SelectItem>
-                      <SelectItem value="DAMAGED">{t("sell.conditions.fair")}</SelectItem>
+                      <SelectItem value="DAMAGED">{t("sell.conditions.damaged")}</SelectItem>
                     </SelectContent>
                   </Select>
                 </div>

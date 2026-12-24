@@ -675,6 +675,18 @@ export const enTranslations: TranslationStrings = {
     clearFilters: 'Clear Filters',
   },
 
+  serverErrors: {
+    invalidCredentials: 'Wrong e-mail or password.',
+    tooManyAttempts: 'Too many attempts. Wait a little and try again.',
+    accountSuspended: 'This account is suspended. Write to info@carmarket365.com.',
+    emailExists: 'An account with this e-mail already exists. Sign in or ask for a new password.',
+    resetLinkExpired: 'This password link has been used or has expired. Ask for a new one.',
+    wrongCurrentPassword: 'Your current password is not correct.',
+    captcha: 'The security check failed. Refresh the page and try again.',
+    signInAgain: 'Sign in again to continue.',
+    offline: 'Cannot reach the server. Check your internet and try again.',
+    unknown: 'Something went wrong. Please try again.',
+  },
   auth: {
     showPassword: 'Show password',
     hidePassword: 'Hide password',
@@ -782,12 +794,15 @@ export const enTranslations: TranslationStrings = {
     
     // Social login
     socialLogin: {
+      agree: 'By continuing, you agree to our:',
       errorTitle: 'Google sign-in error',
       tipConnection: 'Check your internet connection',
       tipAdBlock: 'Turn off ad blockers for this site',
       tipRefresh: 'Try refreshing the page',
       signingIn: 'Signing in...',
       google: {
+        title: 'Sign in with Google',
+        subtitle: 'Continue to CarMarket365 with your Google account',
         description: 'Use your Google account to quickly sign in or create a new account.',
       },
       facebook: {
@@ -820,7 +835,7 @@ export const enTranslations: TranslationStrings = {
     rentalCompany: 'Rental Company',
     other: 'Other',
     vatNumber: 'VAT Number',
-    vatNumberPlaceholder: 'US123456789',
+    vatNumberPlaceholder: 'MK1234567890123',
     taxId: 'Tax ID',
     optional: 'Optional',
     yearEstablished: 'Year Established',
@@ -878,7 +893,7 @@ export const enTranslations: TranslationStrings = {
     passwordRequired: 'Password required',
     confirmPasswordRequired: 'Please confirm password',
     validEmailRequired: 'Please enter a valid email address',
-    validVatNumber: 'Please enter a valid VAT number (e.g. US123456789)',
+    validVatNumber: 'Please enter a valid tax number (e.g. MK1234567890123 or K12345678A)',
     passwordMinEightChars: 'Password must contain at least 8 characters',
     acceptTermsRequired: 'You must accept terms and conditions',
     acceptPrivacyRequired: 'You must accept the privacy policy',
@@ -892,6 +907,7 @@ export const enTranslations: TranslationStrings = {
 
   sell: {
     validation: {
+      missingFields: 'Please also fill in: {fields}',
       makeModelRequired: 'Make and model are required',
       priceRequired: 'Enter a valid price',
       mileageRequired: 'Enter a valid mileage',
@@ -1164,6 +1180,7 @@ export const enTranslations: TranslationStrings = {
     
     // Conditions
     conditions: {
+      damaged: 'Damaged',
       needsWork: 'Needs work',
       new: 'New',
       likeNew: 'Like New',
@@ -2154,6 +2171,16 @@ export const enTranslations: TranslationStrings = {
 
   // Private Dashboard
   privateDashboard: {
+    markSold: 'Mark as sold',
+    markActive: 'Make active again',
+    confirmMarkSold: 'Mark this vehicle as sold? The listing will no longer appear in search.',
+    updateListingFailed: 'The listing was not updated. Please try again.',
+    serviceEmailsNote: 'Notices about enquiries, messages and price drops on saved cars are always sent by e-mail.',
+    marketingEmails: 'News and offers',
+    marketingEmailsDescription: 'Receive news and offers from CarMarket365 by e-mail. You can opt out at any time.',
+    preferencesFailed: 'The setting was not saved. Please try again.',
+    analyticsNote: 'Choose whether to allow analytics cookies.',
+    deleteListingFailed: 'The listing was not deleted. Please try again.',
     statusActive: 'Active',
     statusUnderReview: 'Under review',
     statusSold: 'Sold',
@@ -2277,6 +2304,11 @@ export const enTranslations: TranslationStrings = {
 
   // Saved cars
   savedCars: {
+    savedLocally: {
+      title: 'Saved on this device',
+      description: 'Sign in to keep your saved cars on all your devices.',
+      signIn: 'Sign in',
+    },
     title: 'Saved Cars',
     subtitle: 'Manage your saved vehicles and wishlist',
     filterBySavedDate: 'Filter by saved date',
@@ -2938,6 +2970,7 @@ export const enTranslations: TranslationStrings = {
 
     // User Management tab
     userManagement: {
+      confirmSuspend: 'Suspend this user? They lose access to their account immediately.',
       title: 'User Management',
       description: 'View and manage all platform users',
       searchPlaceholder: 'Search by email or name...',

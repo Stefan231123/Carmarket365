@@ -1,7 +1,9 @@
+import { describeServerError } from '@/lib/server-error';
 import React, { useState, useEffect, useRef } from "react";
 import { Button } from "@/components/ui/button";
 import { useCountry } from "@/contexts/CountryContext";
 import { useTranslation } from "@/hooks/useTranslation";
+import { useLocationName } from '@/hooks/useLocationName';
 import { SEO } from "@/components/SEO";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -17,11 +19,12 @@ import { trackEvent } from "@/components/Analytics";
 import { apiClient } from '@shared/api-client';
 import { uploadImage } from '@/lib/image-upload';
 import { CAR_MAKES_SORTED, POPULAR_MAKE_NAMES, getModelsForMake, MOTORCYCLE_MAKES_SORTED, POPULAR_MOTORCYCLE_MAKES, getMotorcycleModelsForMake, MOTORCYCLE_BODY_TYPES, TRUCK_MAKES_SORTED, POPULAR_TRUCK_MAKES, getTruckModelsForMake, TRUCK_BODY_TYPES, CAR_BODY_TYPES, GEARS_OPTIONS, MOTORCYCLE_COOLING_TYPES, MOTORCYCLE_STARTER_TYPES, MOTORCYCLE_LICENSE_CLASSES, MOTORCYCLE_CYLINDER_TYPES } from '@shared/car-data';
-import { getLocationsForCountry } from '@shared/locations';
+import { getLocationsForCountry, locationKeywords } from '@shared/locations';
 import { EQUIPMENT_CATEGORIES, EQUIPMENT_CATEGORY_LABELS, getEquipmentLabel, type EquipmentLang } from '@shared/equipmentOptions';
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Command, CommandInput, CommandList, CommandEmpty, CommandGroup, CommandItem } from "@/components/ui/command";
 import { cn } from "@/lib/utils";
+import { useSafeAuth } from '@/contexts/AuthContextSafe';
 
 type VehicleType = 'car' | 'truck' | 'motorbike' | null;
 
@@ -94,6 +97,8 @@ export default function SellCar() {
   const navigate = useNavigate();
   const { country } = useCountry();
   const { t, currentLanguage } = useTranslation();
+  const { user } = useSafeAuth();
+  const locationName = useLocationName();
   const equipLang: EquipmentLang = (['en', 'mk', 'sq'].includes(currentLanguage) ? currentLanguage : 'en') as EquipmentLang;
   const [currentStep, setCurrentStep] = useState(1);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -244,7 +249,7 @@ export default function SellCar() {
     : [];
   const fuelTypes = [t('sell.fuelTypes.gasoline'), t('sell.fuelTypes.electric'), t('sell.fuelTypes.hybrid'), t('sell.fuelTypes.diesel')];
   const transmissions = [t('sell.transmissions.automatic'), t('sell.transmissions.semiAutomatic'), t('sell.transmissions.manual')];
-  const conditions = [t('sell.conditions.excellent'), t('sell.conditions.veryGood'), t('sell.conditions.good'), t('sell.conditions.fair')];
+  const conditions = [t('sell.conditions.new'), t('sell.conditions.excellent'), t('sell.conditions.good'), t('sell.conditions.damaged')];
 
   const colorOptions = [
     { value: 'Black', label: t('sell.colors.black') },
@@ -338,10 +343,10 @@ export default function SellCar() {
 
   const mapCondition = (cond: string): string => {
     const map: Record<string, string> = {
+      [t('sell.conditions.new')]: 'NEW',
       [t('sell.conditions.excellent')]: 'CERTIFIED',
-      [t('sell.conditions.veryGood')]: 'USED',
       [t('sell.conditions.good')]: 'USED',
-      [t('sell.conditions.fair')]: 'DAMAGED',
+      [t('sell.conditions.damaged')]: 'DAMAGED',
     };
     return map[cond] || 'USED';
   };
@@ -382,6 +387,19 @@ export default function SellCar() {
     }
     if (!vehicleDetails.location) {
       setSubmitError(t('sell.validation.locationRequired') || 'Location is required');
+      setIsSubmitting(false);
+      return;
+    }
+    // Without this, empty choices were saved as petrol, manual and the current year
+    const missing = [
+      !vehicleDetails.year && t('sell.fields.year'),
+      !vehicleDetails.condition && t('sell.fields.condition'),
+      !vehicleDetails.fuelType && t('sell.fields.fuelType'),
+      !vehicleDetails.transmission && t('sell.fields.transmission'),
+      !vehicleDetails.contactPhone.trim() && t('sell.fields.phoneNumber'),
+    ].filter(Boolean);
+    if (missing.length > 0) {
+      setSubmitError(t('sell.validation.missingFields', { fields: missing.join(', ') }));
       setIsSubmitting(false);
       return;
     }
@@ -498,10 +516,10 @@ export default function SellCar() {
       } else if (vehicleDetails.images.length > 0 && imagesToUpload.length === 0) {
         setSubmitError(t('sell.photosNotProcessed'));
       } else {
-        navigate('/private-dashboard');
+        navigate(user?.role === 'DEALER' ? '/dealer-dashboard' : '/private-dashboard');
       }
     } catch (error) {
-      setSubmitError(error instanceof Error ? error.message : t('sell.createFailed'));
+      setSubmitError(describeServerError(error, t, 'sell.createFailed'));
     } finally {
       setIsSubmitting(false);
       setUploadProgress('');
@@ -745,7 +763,7 @@ export default function SellCar() {
                       </div>
 
                       <div>
-                        <label className="block text-sm font-medium text-gray-700 mb-2">{t('sell.fields.fuelType')}</label>
+                        <label className="block text-sm font-medium text-gray-700 mb-2">{t('sell.fields.fuelType')} *</label>
                         <Select value={vehicleDetails.fuelType} onValueChange={(value) => setVehicleDetails({...vehicleDetails, fuelType: value})}>
                           <SelectTrigger>
                             <SelectValue placeholder={t('sell.placeholders.selectFuelType')} />
@@ -1016,7 +1034,7 @@ export default function SellCar() {
 
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                       <div>
-                        <label className="block text-sm font-medium text-gray-700 mb-2">{t('sell.fields.transmission')}</label>
+                        <label className="block text-sm font-medium text-gray-700 mb-2">{t('sell.fields.transmission')} *</label>
                         <Select value={vehicleDetails.transmission} onValueChange={(value) => setVehicleDetails({...vehicleDetails, transmission: value})}>
                           <SelectTrigger>
                             <SelectValue placeholder={t('sell.placeholders.selectTransmission')} />
@@ -1333,7 +1351,7 @@ export default function SellCar() {
                               className="w-full justify-between font-normal h-11 rounded-2xl bg-white border-gray-200 text-foreground hover:bg-gray-50"
                             >
                               <span className={vehicleDetails.location ? "text-foreground" : "text-gray-400"}>
-                                {vehicleDetails.location || t('sell.placeholders.selectLocation')}
+                                {locationName(vehicleDetails.location) || t('sell.placeholders.selectLocation')}
                               </span>
                               <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
                             </Button>
@@ -1348,6 +1366,7 @@ export default function SellCar() {
                                     <CommandItem
                                       key={loc.value}
                                       value={loc.value}
+                                      keywords={locationKeywords(loc)}
                                       onSelect={(value) => {
                                         setVehicleDetails({...vehicleDetails, location: value});
                                         setLocationOpen(false);
@@ -1355,7 +1374,7 @@ export default function SellCar() {
                                       className="bg-white hover:bg-gray-50 cursor-pointer"
                                     >
                                       <Check className={cn("mr-2 h-4 w-4", vehicleDetails.location === loc.value ? "opacity-100" : "opacity-0")} />
-                                      {loc.label}
+                                      {locationName(loc.value)}
                                     </CommandItem>
                                   ))}
                                 </CommandGroup>

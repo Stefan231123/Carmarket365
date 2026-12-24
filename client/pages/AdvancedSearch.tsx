@@ -11,6 +11,7 @@ import { useAdvancedSearch, useSearchAnalytics } from '../hooks/useAdvancedSearc
 import { FilterChips } from '../components/FilterChips';
 import { SearchResults } from '../components/SearchResults';
 import { useTranslation } from '../hooks/useTranslation';
+import { useLocationName } from '@/hooks/useLocationName';
 import { mkTranslations } from '../../shared/translations/mk';
 import { sqTranslations } from '../../shared/translations/sq';
 import { AdvancedSearchFiltersInput } from '../lib/graphql/operations';
@@ -253,6 +254,7 @@ function FilterSection({ title, children, sectionKey, icon, description }: Filte
 export default function AdvancedSearch() {
   const navigate = useNavigate();
   const { t, currentLanguage } = useTranslation();
+  const locationName = useLocationName();
   const { country } = useCountry();
   const municipalities = getLocationsForCountry(country?.code || 'mk');
 
@@ -678,9 +680,9 @@ export default function AdvancedSearch() {
     { value: 'private', label: getSimpleText('Приватен продавач', 'Shitës privat', 'Private seller') },
     { value: 'dealer', label: getSimpleText('Дилер', 'Diler', 'Dealer') },
   ];
-  // Same scale as the sell form (excellent -> CERTIFIED, good -> USED, fair -> DAMAGED).
+  // Same scale as the sell form.
   const conditionOptions = opt([
-    ['CERTIFIED', 'sell.conditions.excellent'], ['USED', 'sell.conditions.good'], ['DAMAGED', 'sell.conditions.fair'],
+    ['NEW', 'sell.conditions.new'], ['CERTIFIED', 'sell.conditions.excellent'], ['USED', 'sell.conditions.good'], ['DAMAGED', 'sell.conditions.damaged'],
   ]);
   const colorOptions = opt(
     ['Black', 'White', 'Silver', 'Gray', 'Red', 'Blue', 'Green', 'Brown', 'Gold', 'Orange', 'Purple', 'Yellow', 'Beige']
@@ -1392,7 +1394,7 @@ export default function AdvancedSearch() {
                       <SelectContent>
                         <SelectItem value="0">€0</SelectItem>
                         {priceRanges.slice(1).map(price => (
-                          <SelectItem key={price} value={price.toString()}>€{price.toLocaleString()}</SelectItem>
+                          <SelectItem key={price} value={price.toString()}>€{price.toLocaleString('de-DE')}</SelectItem>
                         ))}
                       </SelectContent>
                     </Select>
@@ -1416,7 +1418,7 @@ export default function AdvancedSearch() {
                       </SelectTrigger>
                       <SelectContent>
                         {priceRanges.map(price => (
-                          <SelectItem key={price} value={price.toString()}>€{price.toLocaleString()}</SelectItem>
+                          <SelectItem key={price} value={price.toString()}>€{price.toLocaleString('de-DE')}</SelectItem>
                         ))}
                       </SelectContent>
                     </Select>
@@ -1443,7 +1445,7 @@ export default function AdvancedSearch() {
                       <SelectContent>
                         <SelectItem value="any-location">{getAdvancedSearchText('placeholders.any', 'Any')}</SelectItem>
                         {municipalities.map(m => (
-                          <SelectItem key={m.value} value={m.value}>{m.label}</SelectItem>
+                          <SelectItem key={m.value} value={m.value}>{locationName(m.value)}</SelectItem>
                         ))}
                       </SelectContent>
                     </Select>
@@ -2275,7 +2277,7 @@ export default function AdvancedSearch() {
                     <div className="bg-blue-50 rounded-2xl p-4 mt-4">
                       <div className="text-center">
                         <div className="text-2xl font-bold text-primary">
-                          {(searchResults.totalCount ?? 0).toLocaleString()}
+                          {(searchResults.totalCount ?? 0).toLocaleString('de-DE')}
                         </div>
                         <div className="text-sm text-primary font-medium">
                           {getAdvancedSearchText('carsFound', 'Cars Found')}

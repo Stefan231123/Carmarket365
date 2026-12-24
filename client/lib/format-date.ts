@@ -12,3 +12,11 @@ export function formatDateTime(value: string | Date, language: string): string {
   const date = new Date(value);
   return `${formatDate(date, language)} ${pad(date.getHours())}:${pad(date.getMinutes())}`;
 }
+
+/** Label for a message: the time today, otherwise the date. */
+export function formatMessageTime(value: string | Date, language: string, now = new Date()): string {
+  const date = new Date(value);
+  return date.toDateString() === now.toDateString()
+    ? `${pad(date.getHours())}:${pad(date.getMinutes())}`
+    : formatDate(date, language);
+}

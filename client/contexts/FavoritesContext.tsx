@@ -1,6 +1,8 @@
-import { createContext, useContext, useEffect, useState } from "react";
+import { createContext, useContext, useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 import { apiClient } from '@shared/api-client';
+import { useSafeAuth } from '@/contexts/AuthContextSafe';
+import { useTranslation } from '@/hooks/useTranslation';
 
 // One-shot per session: after showing the "sign in to keep favorites" nudge
 // once, don't nag the user again on subsequent hearts.
@@ -14,7 +16,12 @@ interface FavoriteCar {
   price: number;
   image?: string;
   images?: string[];
+  mileage?: number;
+  fuelType?: string;
+  location?: string;
   dateAdded: string;
+  /** Saved while signed out; copied to the account at the next sign-in. */
+  localOnly?: boolean;
 }
 
 interface FavoritesContextType {
@@ -37,8 +44,10 @@ interface FavoritesProviderProps {
 export function FavoritesProvider({ children }: FavoritesProviderProps) {
   const [favorites, setFavorites] = useState<FavoriteCar[]>([]);
   const [isLoaded, setIsLoaded] = useState(false);
+  const { user, isLoading: authLoading } = useSafeAuth();
+  const { t } = useTranslation();
 
-  // Load favorites from localStorage on mount, then try to sync with backend
+  // Load favorites from localStorage on mount
   useEffect(() => {
     try {
       const stored = localStorage.getItem(FAVORITES_STORAGE_KEY);
@@ -51,33 +60,50 @@ export function FavoritesProvider({ children }: FavoritesProviderProps) {
     } finally {
       setIsLoaded(true);
     }
-
-    // Try to sync with backend (only succeeds for logged-in users).
-    // A successful response is authoritative — including an empty list, which
-    // means every previously-saved car has been deleted/hidden/sold. Overwrite
-    // localStorage in that case too, otherwise stale entries pointing at gone
-    // listings keep rendering as broken cards.
-    apiClient.getUserSavedCars().then((savedCars) => {
-      const list = Array.isArray(savedCars) ? savedCars : [];
-      const backendFavorites: FavoriteCar[] = list.map((sc: any) => ({
-        id: sc.car?.id || sc.id,
-        make: sc.car?.make || '',
-        model: sc.car?.model || '',
-        year: sc.car?.year || 0,
-        price: sc.car?.price || 0,
-        image: sc.car?.images?.[0]?.url || sc.car?.images?.[0]?.thumbnailUrl || '',
-        images: sc.car?.images?.map((img: any) => img.url) || [],
-        dateAdded: sc.createdAt || new Date().toISOString(),
-      }));
-      setFavorites(backendFavorites);
-      localStorage.setItem(FAVORITES_STORAGE_KEY, JSON.stringify(backendFavorites));
-    }).catch((err) => {
-      // Not logged in or network error — localStorage data is used as fallback
-      if (err?.message && !err.message.includes('401') && !err.message.includes('Unauthorized')) {
-        console.warn('Favorites backend sync failed:', err.message);
-      }
-    });
   }, []);
+
+  // The account's saved cars are authoritative for a signed-in user, including an
+  // empty list (every saved car was deleted, hidden or sold). Visitors keep theirs
+  // in this browser; those move to the account at sign-in.
+  const userId = user?.id;
+  const previousUserId = useRef(userId);
+  useEffect(() => {
+    if (!isLoaded || authLoading) return;
+    const signedOut = !!previousUserId.current && !userId;
+    previousUserId.current = userId;
+    if (!userId) {
+      if (signedOut) setFavorites([]); // don't show them to the next person on this device
+      return;
+    }
+
+    let cancelled = false;
+    (async () => {
+      try {
+        const local = favorites.filter((fav) => fav.localOnly);
+        await Promise.allSettled(local.map((fav) => apiClient.saveCar(fav.id)));
+        const list = await apiClient.getUserSavedCars();
+        if (cancelled) return;
+        setFavorites(list.map((sc: any) => ({
+          id: sc.car?.id || sc.id,
+          make: sc.car?.make || '',
+          model: sc.car?.model || '',
+          year: sc.car?.year || 0,
+          price: sc.car?.price || 0,
+          mileage: sc.car?.mileage,
+          fuelType: sc.car?.fuelType,
+          location: sc.car?.location,
+          image: sc.car?.images?.[0]?.url || sc.car?.images?.[0]?.thumbnailUrl || '',
+          images: sc.car?.images?.map((img: any) => img.url) || [],
+          dateAdded: sc.createdAt || new Date().toISOString(),
+        })));
+      } catch (err) {
+        console.warn('Favorites sync failed, keeping the local copy:', err);
+      }
+    })();
+    return () => { cancelled = true; };
+    // Runs once per account, not on every heart
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [userId, authLoading, isLoaded]);
 
   // Save favorites to localStorage whenever favorites change
   useEffect(() => {
@@ -102,6 +128,7 @@ export function FavoritesProvider({ children }: FavoritesProviderProps) {
       const newFavorite: FavoriteCar = {
         ...car,
         dateAdded: new Date().toISOString(),
+        ...(user ? {} : { localOnly: true }),
       };
       return [newFavorite, ...prev];
     });
@@ -116,10 +143,10 @@ export function FavoritesProvider({ children }: FavoritesProviderProps) {
         try {
           if (!sessionStorage.getItem(NUDGE_KEY)) {
             sessionStorage.setItem(NUDGE_KEY, "1");
-            toast("Зачувано локално", {
-              description: "Најави се за да ги задржиш омилените на сите уреди.",
+            toast(t('savedCars.savedLocally.title'), {
+              description: t('savedCars.savedLocally.description'),
               action: {
-                label: "Најави се",
+                label: t('savedCars.savedLocally.signIn'),
                 onClick: () => { window.location.href = "/signin"; },
               },
               duration: 6000,

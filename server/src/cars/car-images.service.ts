@@ -31,7 +31,11 @@ export class CarImagesService {
   }
 
   async create(carImageData: Partial<CarImage>): Promise<CarImage> {
-    const carImage = this.carImageRepository.create(carImageData);
+    // The first photo is the main one unless the seller says otherwise.
+    const isMain =
+      carImageData.isMain ||
+      !(await this.carImageRepository.existsBy({ carId: carImageData.carId, isMain: true }));
+    const carImage = this.carImageRepository.create({ ...carImageData, isMain });
     return this.carImageRepository.save(carImage);
   }
 

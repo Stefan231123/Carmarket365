@@ -129,6 +129,19 @@ export default function AdminDashboard() {
     }, 0);
   };
 
+  const onSetUserStatus = (userId: string, status: 'active' | 'suspended') => {
+    setTimeout(async () => {
+      if (status === 'suspended' && !confirm(t('adminDashboard.userManagement.confirmSuspend'))) return;
+      try {
+        await apiClient.updateUserStatus(userId, status);
+        setAllUsers(prev => prev.map(u => (u.id === userId ? { ...u, isActive: status === 'active' } : u)));
+      } catch (error) {
+        console.error('Failed to update user:', error);
+        alert(error instanceof Error ? error.message : t('common.error'));
+      }
+    }, 0);
+  };
+
   const getRoleBadge = (role: string) => {
     switch (role) {
       case 'admin':
@@ -470,7 +483,7 @@ export default function AdminDashboard() {
                               <Eye className="h-4 w-4 mr-2" />
                               {t('adminDashboard.allListings.actions.viewListing')}
                             </DropdownMenuItem>
-                            <DropdownMenuItem>
+                            <DropdownMenuItem onClick={() => navigate(`/edit-listing/${listing.id}`)}>
                               <Edit className="h-4 w-4 mr-2" />
                               {t('adminDashboard.allListings.actions.editListing')}
                             </DropdownMenuItem>
@@ -544,7 +557,7 @@ export default function AdminDashboard() {
                                   <Eye className="h-4 w-4 mr-2" />
                                   {t('adminDashboard.allListings.actions.viewListing')}
                                 </DropdownMenuItem>
-                                <DropdownMenuItem>
+                                <DropdownMenuItem onClick={() => navigate(`/edit-listing/${listing.id}`)}>
                                   <Edit className="h-4 w-4 mr-2" />
                                   {t('adminDashboard.allListings.actions.editListing')}
                                 </DropdownMenuItem>
@@ -644,21 +657,13 @@ export default function AdminDashboard() {
                                 </Button>
                               </DropdownMenuTrigger>
                               <DropdownMenuContent>
-                                <DropdownMenuItem>
-                                  <UserCheck className="h-4 w-4 mr-2" />
-                                  {t('adminDashboard.userManagement.actions.viewProfile')}
-                                </DropdownMenuItem>
-                                <DropdownMenuItem>
-                                  <Edit className="h-4 w-4 mr-2" />
-                                  {t('adminDashboard.userManagement.actions.editUser')}
-                                </DropdownMenuItem>
                                 {user.isActive ? (
-                                  <DropdownMenuItem className="text-red-600">
+                                  <DropdownMenuItem className="text-red-600" onSelect={() => onSetUserStatus(user.id, 'suspended')}>
                                     <Ban className="h-4 w-4 mr-2" />
                                     {t('adminDashboard.userManagement.actions.suspendUser')}
                                   </DropdownMenuItem>
                                 ) : (
-                                  <DropdownMenuItem>
+                                  <DropdownMenuItem onSelect={() => onSetUserStatus(user.id, 'active')}>
                                     <UserCheck className="h-4 w-4 mr-2" />
                                     {t('adminDashboard.userManagement.actions.activateUser')}
                                   </DropdownMenuItem>

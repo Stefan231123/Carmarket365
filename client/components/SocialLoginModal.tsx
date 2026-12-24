@@ -1,4 +1,6 @@
+import { describeServerError } from '@/lib/server-error';
 import { Button } from '@/components/ui/button';
+import { decodeJwtPayload } from '@/lib/jwt-payload';
 import * as DialogPrimitive from '@radix-ui/react-dialog';
 import { X } from 'lucide-react';
 import { cn } from '@/lib/utils';
@@ -70,7 +72,7 @@ export function SocialLoginModal({ isOpen, onClose, provider }: SocialLoginModal
     setIsLoading(true);
     setError(null);
     try {
-      const payload = JSON.parse(atob(response.credential.split('.')[1]));
+      const payload = decodeJwtPayload<{ email: string; name?: string }>(response.credential);
 
       await loginWithOAuth({
         provider: 'google',
@@ -83,7 +85,7 @@ export function SocialLoginModal({ isOpen, onClose, provider }: SocialLoginModal
       navigate('/');
     } catch (error) {
       console.error('Google OAuth callback error:', error);
-      setError(error instanceof Error ? error.message : 'Google login failed');
+      setError(describeServerError(error, t));
     } finally {
       setIsLoading(false);
     }
@@ -137,11 +139,11 @@ export function SocialLoginModal({ isOpen, onClose, provider }: SocialLoginModal
           )}
         >
           <DialogPrimitive.Title className="sr-only">
-            Sign in with Google
+            {t('auth.socialLogin.google.title')}
           </DialogPrimitive.Title>
           <DialogPrimitive.Close className="absolute right-4 top-4 rounded-sm opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 disabled:pointer-events-none">
             <X className="h-4 w-4 text-gray-500 hover:text-gray-700" />
-            <span className="sr-only">Close</span>
+            <span className="sr-only">{t('a11y.close')}</span>
           </DialogPrimitive.Close>
           <div className="space-y-6">
             <div className="text-center space-y-2">
@@ -151,10 +153,10 @@ export function SocialLoginModal({ isOpen, onClose, provider }: SocialLoginModal
                 </div>
               </div>
               <h2 className="text-2xl font-bold text-foreground">
-                Sign in with Google
+                {t('auth.socialLogin.google.title')}
               </h2>
               <p className="text-gray-600">
-                Continue with your Google account to access CarMarket365
+                {t('auth.socialLogin.google.subtitle')}
               </p>
             </div>
 
@@ -179,7 +181,7 @@ export function SocialLoginModal({ isOpen, onClose, provider }: SocialLoginModal
               <div className="flex items-start gap-2 text-blue-700">
                 <Info className="h-4 w-4 mt-0.5" />
                 <div className="text-sm">
-                  <p className="font-medium mb-1">Sign in with Google</p>
+                  <p className="font-medium mb-1">{t('auth.socialLogin.google.title')}</p>
                   <p className="text-primary">
                     {t('auth.socialLogin.google.description')}
                   </p>
@@ -215,17 +217,17 @@ export function SocialLoginModal({ isOpen, onClose, provider }: SocialLoginModal
                   disabled={isLoading}
                   className="text-gray-500 hover:text-gray-700 hover:bg-gray-50 px-6 py-2 rounded-lg"
                 >
-                  Cancel
+                  {t('common.cancel')}
                 </Button>
               </div>
             </div>
 
             <div className="text-center text-xs text-gray-500 border-t pt-4">
-              <p>By continuing, you agree to CarMarket365's</p>
+              <p>{t('auth.socialLogin.agree')}</p>
               <p>
-                <a href="/terms" className="underline hover:text-gray-700">Terms of Service</a>
+                <a href="/terms-of-service" className="underline hover:text-gray-700">{t('footer.termsOfService')}</a>
                 {' '}&{' '}
-                <a href="/privacy" className="underline hover:text-gray-700">Privacy Policy</a>
+                <a href="/privacy-policy" className="underline hover:text-gray-700">{t('footer.privacyPolicy')}</a>
               </p>
             </div>
           </div>

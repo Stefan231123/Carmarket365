@@ -555,6 +555,18 @@ export const sqTranslations: TranslationStrings = {
     clearFilters: 'Pastro filtrat',
   },
 
+  serverErrors: {
+    invalidCredentials: 'Email-i ose fjalëkalimi është i gabuar.',
+    tooManyAttempts: 'Shumë përpjekje. Prisni pak dhe provoni përsëri.',
+    accountSuspended: 'Kjo llogari është pezulluar. Na shkruani në info@carmarket365.com.',
+    emailExists: 'Ekziston tashmë një llogari me këtë email. Kyçuni ose kërkoni një fjalëkalim të ri.',
+    resetLinkExpired: 'Lidhja për fjalëkalimin e ri është përdorur ose ka skaduar. Kërkoni një të re.',
+    wrongCurrentPassword: 'Fjalëkalimi aktual nuk është i saktë.',
+    captcha: 'Kontrolli i sigurisë dështoi. Rifreskoni faqen dhe provoni përsëri.',
+    signInAgain: 'Kyçuni përsëri për të vazhduar.',
+    offline: 'Nuk ka lidhje me serverin. Kontrolloni internetin dhe provoni përsëri.',
+    unknown: 'Diçka shkoi keq. Provoni përsëri.',
+  },
   auth: {
     showPassword: 'Shfaq fjalëkalimin',
     hidePassword: 'Fshih fjalëkalimin',
@@ -574,11 +586,14 @@ export const sqTranslations: TranslationStrings = {
       insufficientPermissions: 'Nuk keni leje për të hyrë në këtë faqe.',
     },
     socialLogin: {
+      agree: 'Duke vazhduar, ju pranoni:',
       errorTitle: 'Gabim gjatë kyçjes me Google',
       tipConnection: 'Kontrolloni lidhjen me internetin',
       tipAdBlock: 'Çaktivizoni bllokuesit e reklamave për këtë faqe',
       tipRefresh: 'Provoni ta rifreskoni faqen',
       google: {
+        title: 'Hyr me Google',
+        subtitle: 'Vazhdoni në CarMarket365 me llogarinë tuaj Google',
         description: 'Përdorni llogarinë tuaj Google për t\'u kyçur shpejt ose për të krijuar një llogari të re.',
       },
       signingIn: 'Po kyçeni...',
@@ -733,7 +748,7 @@ export const sqTranslations: TranslationStrings = {
     passwordRequired: 'Fjalëkalimi është i detyrueshëm',
     confirmPasswordRequired: 'Ju lutem konfirmoni fjalëkalimin',
     validEmailRequired: 'Ju lutem vendosni një email të vlefshëm',
-    validVatNumber: 'Ju lutem vendosni një numër TVSH-je të vlefshëm (p.sh. MK1234567890123)',
+    validVatNumber: 'Ju lutem vendosni një numër tatimor të vlefshëm (p.sh. MK1234567890123 ose K12345678A)',
     passwordMinEightChars: 'Fjalëkalimi duhet të ketë të paktën 8 karaktere',
     acceptTermsRequired: 'Duhet të pranoni kushtet e përgjithshme',
     acceptPrivacyRequired: 'Duhet të pranoni politikën e privatësisë',
@@ -997,6 +1012,7 @@ export const sqTranslations: TranslationStrings = {
 
     // Conditions
     conditions: {
+      damaged: 'E dëmtuar',
       new: 'E re',
       likeNew: 'Si e re',
       excellent: 'E shkëlqyer',
@@ -1088,6 +1104,7 @@ export const sqTranslations: TranslationStrings = {
 
     // Validation errors on the sell / express-sell forms
     validation: {
+      missingFields: 'Plotësoni edhe këto fusha: {fields}',
       makeModelRequired: 'Marka dhe modeli janë të detyrueshme',
       priceRequired: 'Vendosni një çmim të vlefshëm',
       mileageRequired: 'Vendosni kilometrat e vlefshme',
@@ -1801,6 +1818,7 @@ export const sqTranslations: TranslationStrings = {
 
   carSpecs: {
     conditions: {
+      damaged: 'I dëmtuar',
       new: 'I ri',
       likeNew: 'Si i ri',
       excellent: 'I shkëlqyer',
@@ -2748,6 +2766,16 @@ export const sqTranslations: TranslationStrings = {
 
   // Paneli privat
   privateDashboard: {
+    markSold: 'Shëno si të shitur',
+    markActive: 'Riaktivizo shpalljen',
+    confirmMarkSold: 'Ta shënojmë automjetin si të shitur? Shpallja nuk do të shfaqet më në kërkim.',
+    updateListingFailed: 'Shpallja nuk u përditësua. Provoni përsëri.',
+    serviceEmailsNote: 'Njoftimet për kërkesat, mesazhet dhe uljet e çmimit të makinave të ruajtura dërgohen gjithmonë me e-mail.',
+    marketingEmails: 'Lajme dhe oferta',
+    marketingEmailsDescription: 'Merrni lajme dhe oferta nga CarMarket365 me e-mail. Mund të çabonoheni në çdo kohë.',
+    preferencesFailed: 'Cilësimi nuk u ruajt. Provoni përsëri.',
+    analyticsNote: 'Zgjidhni nëse lejoni cookies analitike.',
+    deleteListingFailed: 'Shpallja nuk u fshi. Provoni përsëri.',
     title: 'Paneli im',
     subtitle: 'Menaxho listat e automjeteve dhe llogari',
     welcome: 'Mirë se erdhe përsëri',
@@ -2882,6 +2910,11 @@ export const sqTranslations: TranslationStrings = {
 
   // Automjetet e ruajtura
   savedCars: {
+    savedLocally: {
+      title: 'U ruajt në këtë pajisje',
+      description: 'Hyni në llogari për t\'i pasur makinat e ruajtura në të gjitha pajisjet.',
+      signIn: 'Hyr',
+    },
     title: 'Automjetet e ruajtura',
     subtitle: 'Menaxho automjetet e tua të preferuara dhe listën e dëshirave',
     filterBySavedDate: 'Filtro sipas datës së ruajtjes',
@@ -3722,6 +3755,7 @@ export const sqTranslations: TranslationStrings = {
     
     // Skeda Menaxhimit të Përdoruesve
     userManagement: {
+      confirmSuspend: 'Ta pezullojmë përdoruesin? Ai humb menjëherë qasjen në llogari.',
       title: 'Menaxhimi i Përdoruesve',
       description: 'Shikoni dhe menaxhoni të gjithë përdoruesit e platformës',
       
