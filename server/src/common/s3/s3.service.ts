@@ -84,6 +84,18 @@ export class S3Service {
     return { uploadUrl, key, publicUrl: this.publicUrlFor(key) };
   }
 
+  /** Store bytes made on the server and return their public URL. */
+  async putObject(folder: string, body: Buffer, contentType: string): Promise<string> {
+    if (!this.client) {
+      throw new InternalServerErrorException('S3 is not configured on the server');
+    }
+    const key = `${folder}/${randomUUID()}.${this.extensionFor(contentType)}`;
+    await this.client.send(
+      new PutObjectCommand({ Bucket: this.bucket, Key: key, Body: body, ContentType: contentType }),
+    );
+    return this.publicUrlFor(key);
+  }
+
   async deleteObject(key: string): Promise<void> {
     if (!this.client) return;
     try {
